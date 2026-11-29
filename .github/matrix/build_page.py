@@ -113,6 +113,13 @@ FAQ = [
     ("Which PyTorch version does vLLM %s need?" % LATEST["v"],
      "<code>torch==%s</code>. The pin is exact (<code>==</code>) in every release from v0.8.0 to v%s; the table above lists each one. "
      "pip and uv will not install a prebuilt vLLM wheel next to any other PyTorch version." % (LATEST["torch"], LATEST["v"])),
+    # Read on 2026-11-30 (PyPI torch/vllm JSON, requirements/cuda.txt and xpu.txt at v0.34.0 and main, PRs). Re-check when a release moves the pin.
+    ("Does any vLLM release support PyTorch 2.15?",
+     "Not for NVIDIA GPUs, as of 2026-11-30. PyTorch 2.15.0 was published on 2026-10-28, but every CUDA build of vLLM up to v0.34.0 pins "
+     "<code>torch==2.14.0</code>, and so does the main branch (<code>requirements/cuda.txt</code>). Installing vLLM into an environment with "
+     "torch 2.15 makes pip or uv downgrade it to 2.14.0. Only the Intel XPU build moved to <code>torch==2.15.0</code> "
+     "(<a href=\"https://github.com/vllm-project/vllm/pull/63977\">#63977</a>, in v0.34.0). The pull requests that move the CUDA build to 2.15.0 "
+     "(<a href=\"https://github.com/vllm-project/vllm/pull/60324\">#60324</a>, <a href=\"https://github.com/vllm-project/vllm/pull/62519\">#62519</a>) are still open."),
     ("Why does vLLM fail with \"libcudart.so.13: cannot open shared object file\"?",
      "The vLLM wheel in the environment is a CUDA 13 build (every PyPI wheel from v%s on), but the installed PyTorch is a CUDA 12 build, "
      "so no CUDA 13 runtime library is present. It happens when <code>--torch-backend=cu129</code>, <code>cu128</code> or <code>cu126</code> "
