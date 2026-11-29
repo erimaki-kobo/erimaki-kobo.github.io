@@ -236,7 +236,7 @@ dt{font-weight:600;margin-top:1em}dd{margin-left:0}
 <script>
 (function () {
   "use strict";
-  var PYS = ["3.10", "3.11", "3.12", "3.13", "3.14", "3.14t", "3.15", "3.15t"], D = null, M = null;
+  var PYS = ["3.10", "3.11", "3.12", "3.13", "3.14", "3.14t", "3.15", "3.15t"], D = null, M = null, KT = {pure: "pure Python", rust: "Rust", c: "C", "c++": "C++", cuda: "CUDA"};
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   // code: integer N = wheel needs glibc 2.N (0 = pure), "aN" = abi3 wheel, "p" Requires-Python excludes, "s" sdist only, "x" nothing
   function fits(c, g) {
@@ -262,7 +262,7 @@ dt{font-weight:600;margin-top:1em}dd{margin-left:0}
     if (d.fail) {
       var f = d.fail, k = M.sdist_kind[f.pkg];
       out.push("<tr><td>pip install " + esc(t) + "</td><td>" + (f.kind === "nodist" ? "fails: no wheel for <code>" + esc(f.pkg) + "</code>" :
-        f.kind === "build" ? "fails building <code>" + esc(f.pkg) + "</code>" + (k ? " (" + esc(k) + ")" : "") :
+        f.kind === "build" ? "fails building <code>" + esc(f.pkg) + "</code>" + (k ? " (" + esc(KT[k] || k) + ")" : "") :
         f.kind === "timeout" ? "starts compiling <code>" + esc(f.pkg) + "</code>" : "fails") + " <span class='mut'>(measured, glibc 2.39)</span></td></tr>");
     } else {
       var comp = d.src.filter(function (s) { return M.sdist_kind[s] !== "pure"; });
