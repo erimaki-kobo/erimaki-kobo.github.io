@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert FP8, GPTQ, AWQ checkpoints to GGUF: which llama.cpp build</title>
+<meta name="description" content="Can convert_hf_to_gguf.py read your FP8, GPTQ, AWQ, compressed-tensors or bitsandbytes checkpoint? What the GGUF stores and each error, by llama.cpp build.">
+<link rel="canonical" href="https://erimaki-kobo.github.io/en/hf-quantized-checkpoint-to-gguf-lookup/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Converting an FP8, GPTQ, AWQ or compressed-tensors checkpoint to GGUF: what each llama.cpp build does", "description": "Which llama.cpp build's convert_hf_to_gguf.py reads each pre-quantized Hugging Face checkpoint format, what the GGUF stores, and what each error means, from 682 test conversions.", "url": "https://erimaki-kobo.github.io/en/hf-quantized-checkpoint-to-gguf-lookup/", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "en", "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/hf-quantized-checkpoint-to-gguf-lookup/"}, {"@type": "WebApplication", "name": "Pre-quantized checkpoint to GGUF lookup", "url": "https://erimaki-kobo.github.io/en/hf-quantized-checkpoint-to-gguf-lookup/#tool", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Paste a quantization_config and a llama.cpp build number to see whether convert_hf_to_gguf.py converts it and what the GGUF stores."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does convert_hf_to_gguf.py say \"Can not map tensor ... weight_scale_inv\"?", "acceptedAnswer": {"@type": "Answer", "text": "Your llama.cpp checkout is b6829 or older and the checkpoint is block-scaled FP8 (DeepSeek-V3/R1, Kimi K2, Qwen3-FP8). The converter reads pre-quantized FP8 and GPTQ checkpoints from b6830 (PR #14810). On b12818 and later, also pass --fp8-as-q8 or --outtype bf16."}}, {"@type": "Question", "name": "Why does a current llama.cpp refuse block FP8 with \"has an unsupported block/group scale\"?", "acceptedAnswer": {"@type": "Answer", "text": "From b12818 the default --outtype auto tries to keep FP8 weights as F8_E4M3, which can store per-tensor and per-channel scales but not 128x128 block scales. Pass --fp8-as-q8 to store them as Q8_0, or --outtype bf16 to dequantize. b12816 converted the same checkpoint to BF16 without a flag."}}, {"@type": "Question", "name": "Can llama.cpp convert AWQ or bitsandbytes checkpoints to GGUF?", "acceptedAnswer": {"@type": "Answer", "text": "No. Up to b12849 the converter raises \"Quant method is not yet supported\" for awq, bitsandbytes and MXFP4 on models other than gpt-oss. Convert the unquantized base model, or for bitsandbytes dequantize in transformers first."}}, {"@type": "Question", "name": "Does converting a GPTQ model to GGUF keep it at 4 bits?", "acceptedAnswer": {"@type": "Answer", "text": "No. GPTQ and compressed-tensors W4A16 are dequantized to BF16 (F16 before b7506), or Q8_0 with --outtype q8_0. Run llama-quantize afterwards to get a 4-bit GGUF."}}, {"@type": "Question", "name": "What does \"invalid ggml type 43\" mean when loading a GGUF?", "acceptedAnswer": {"@type": "Answer", "text": "The file keeps FP8 weights as F8_E4M3 (type 43), which llama.cpp can load from b12000. Update the runtime or convert again with --outtype bf16 or --fp8-as-q8."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Pre-quantized checkpoints to GGUF", "item": "https://erimaki-kobo.github.io/en/hf-quantized-checkpoint-to-gguf-lookup/"}]}]}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#62605a;--line:#dcd9d1;--card:#fff;--acc:#0b6b5d;--warn:#a4500a;--bad:#a12a2a;--ok:#1d6b34;--code:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--mut:#a3a097;--line:#35332e;--card:#1e1e1b;--acc:#58c2b0;--warn:#e0a060;--bad:#ef8a8a;--ok:#7fd096;--code:#262521}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .4em;overflow-wrap:anywhere}
+h2{font-size:1.25rem;margin:2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .3em}
+a{color:var(--acc)}
+p,li,dd{max-width:74ch;overflow-wrap:break-word}
+.lede{font-size:1.05rem}
+.meta{color:var(--mut);font-size:.85rem}
+code,pre,textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+code,pre{background:var(--code);border-radius:4px}
+code{padding:.1em .35em;overflow-wrap:anywhere}
+pre{padding:12px;overflow-x:auto;line-height:1.45}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:.8rem}
+.tw{overflow-x:auto}
+.tw table{min-width:760px}
+.note{font-size:.88rem;color:var(--mut)}
+td.ok{box-shadow:inset 3px 0 var(--ok)}td.bad{box-shadow:inset 3px 0 var(--bad)}td.warn{box-shadow:inset 3px 0 var(--warn)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:14px 0}
+.tool label{display:block;font-weight:600;font-size:.9rem;margin:.6em 0 .2em}
+.tool select,.tool input,.tool textarea{width:100%;max-width:100%;padding:7px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg);font-size:.95rem}
+.tool textarea{min-height:88px}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+#out{margin-top:12px}
+#out .det{font-size:.88rem;color:var(--mut);margin:.3em 0}
+.res td:first-child{white-space:nowrap;font-weight:600}
+.pill{display:inline-block;padding:0 .45em;border-radius:4px;font-size:.8rem;font-weight:600;border:1px solid currentColor}
+.p-ok{color:var(--ok)}.p-bad{color:var(--bad)}.p-warn{color:var(--warn)}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
+<h1>Converting an FP8, GPTQ, AWQ or compressed-tensors checkpoint to GGUF: what each llama.cpp build does, and what the errors mean</h1>
+
+<p class="lede"><strong>Since build b6830 (2025-10-23) <code>convert_hf_to_gguf.py</code> reads pre-quantized FP8 and GPTQ checkpoints, and since b7002 compressed-tensors ones; AWQ, bitsandbytes and non-gpt-oss MXFP4 are still refused in b12830.</strong> Older builds stop with <code>ValueError: Can not map tensor '…weight_scale_inv'</code> (or <code>…g_idx</code>, <code>…weight_packed</code>, <code>…input_scale</code>): the converter did not know the quantizer's extra tensors. Most supported formats are <em>dequantized</em> to BF16 (F16 before b7506), so the GGUF is twice the size of the FP8 source until you run <code>llama-quantize</code>. Two newer changes matter: from b12000 per-tensor FP8 is kept as GGUF <code>F8_E4M3</code> plus a scale, and from b12818 the default <code>--outtype auto</code> <em>refuses</em> block-scaled FP8 (DeepSeek-V3/R1, Qwen3-*-FP8, transformers FineGrainedFP8) with &ldquo;has an unsupported block/group scale&rdquo;. Pass <code>--fp8-as-q8</code> (Q8_0) or <code>--outtype bf16</code> to convert those. Every row below comes from converting tiny synthetic checkpoints with 18 llama.cpp builds (682 conversions) and checking every weight in the output against an independent dequantization.</p>
+<p class="meta">Published 2026-11-30 &middot; tested at llama.cpp master <code>3cadf644b</code> (b12830 + 7 commits, none in the converter; 2026-11-28); re-checked 2026-11-30: <code>conversion/base.py</code> is unchanged up to b12849, so b12849 behaves as b12830 here and 17 release tags from b6829 to b12818 &middot; converter run on CPU with torch 2.11.0, transformers 4.57.6, Python 3.13</p>
+
+<h2 id="tool">Look up your checkpoint</h2>
+<div class="tool">
+<label for="cfg">Paste the <code>quantization_config</code> block (or all) of the model's <code>config.json</code></label>
+<textarea id="cfg" spellcheck="false" placeholder='"quantization_config": {"quant_method": "fp8", "fmt": "e4m3", "weight_block_size": [128, 128]}'></textarea>
+<div class="row2">
+<div><label for="fmt">or choose the format</label>
+<select id="fmt"></select></div>
+<div><label for="build">your llama.cpp build</label>
+<input id="build" inputmode="numeric" value="12830" aria-describedby="bhelp"></div>
+</div>
+<p class="note" id="bhelp">The build number is the <code>bNNNN</code> tag of your checkout (<code>git describe --tags</code>). The converter is a Python script, so what matters is the checkout you run it from, not a binary you installed.</p>
+<div id="out" aria-live="polite"></div>
+</div>
+
+<h2 id="table">What each format becomes, by build</h2>
+<p><strong>&ldquo;Default&rdquo; means no <code>--outtype</code>.</strong> Before b7506 the default was <code>f16</code>; from b7506 it is <code>auto</code> (BF16 for these checkpoints, and from b12000 &ldquo;keep FP8 where supported&rdquo;). <code>--outtype bf16</code> and <code>--outtype q8_0</code> always dequantize. <code>--fp8-as-q8</code> exists from b9377 and stores what came from FP8 as Q8_0 and everything else as with the default.</p>
+<div class="tw"><table id="t-main"><thead><tr><th>Checkpoint format (<code>quant_method</code>, layout)</th><th>Typical models</th><th>&le; b6829</th><th>Then</th><th>b12830, default</th><th>b12830, works with</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Builds are release tags. A change is placed at the first tag that contains the commit; both neighbouring tags were converted to confirm it. Tested on a Llama-architecture toy model; MoE expert tensors, vision towers and other model classes were not converted (see <a href="#limits">limits</a>).</p>
+
+<h2 id="errors">The error messages, one by one</h2>
+<div class="tw"><table><thead><tr><th>Message</th><th>Builds</th><th>Meaning</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>ValueError: Can not map tensor 'model.layers.0.mlp.down_proj.weight_scale_inv'</code></td><td class="n">&le; b6829</td><td>Block-FP8 checkpoint (DeepSeek-V3/R1, Kimi K2, Qwen3-FP8). The scale tensor has no GGUF name.</td><td>Update to b6830+ (b12818+: add <code>--fp8-as-q8</code> or <code>--outtype bf16</code>).</td></tr>
+<tr><td><code>Can not map tensor '….weight_scale'</code>, <code>'….input_scale'</code></td><td class="n">&le; b6829</td><td>compressed-tensors or ModelOpt FP8.</td><td>compressed-tensors per-channel/block: b7002+; per-tensor: b12000+; ModelOpt: b8372+.</td></tr>
+<tr><td><code>Can not map tensor '….weight_packed'</code></td><td class="n">&le; b6829</td><td>compressed-tensors int4/int8 <code>pack-quantized</code> (W4A16).</td><td>b7002+.</td></tr>
+<tr><td><code>Can not map tensor '….g_idx'</code> (or <code>.qweight</code>, <code>.qzeros</code>, <code>.scales</code>)</td><td class="n">&le; b6829</td><td>GPTQ (<code>.g_idx</code>) or AWQ (no <code>.g_idx</code>).</td><td>GPTQ: b6830+. AWQ: not supported in any build.</td></tr>
+<tr><td><code>Can not map tensor '….weight.absmax'</code></td><td class="n">&le; b6829</td><td>bitsandbytes 4-bit.</td><td>Not supported in any build; see <a href="#unsupported">below</a>.</td></tr>
+<tr><td><code>NotImplementedError: Quant method is not yet supported: 'compressed-tensors'</code></td><td class="n">b6830&ndash;b6999</td><td>Recognised the field, no reader yet.</td><td>b7002+.</td></tr>
+<tr><td><code>NotImplementedError: Quant method is not yet supported: 'modelopt'</code></td><td class="n">b6830&ndash;b8370</td><td>NVIDIA ModelOpt (TensorRT Model Optimizer) export.</td><td>b8372+.</td></tr>
+<tr><td><code>NotImplementedError: Quant method is not yet supported: 'awq'</code> / <code>'bitsandbytes'</code> / <code>'mxfp4'</code></td><td class="n">b6830&ndash;b12830</td><td>No reader for this method. (MXFP4 is read only for gpt-oss.)</td><td><a href="#unsupported">Use the unquantized model</a>.</td></tr>
+<tr><td><code>AssertionError</code> (bare, from <code>dequant_model</code>)</td><td class="n">b7002&ndash;b11998</td><td>compressed-tensors FP8 with <code>"strategy": "tensor"</code> (static per-tensor scales, e.g. FP8 W8A8 &ldquo;static&rdquo;). Only channel and block were accepted.</td><td>b12000+.</td></tr>
+<tr><td><code>ValueError: FP8 weight '…' has an unsupported block/group scale (scale shape [..], weight shape [..]); only per-tensor or per-output-channel scales are supported. Re-run with --fp8-as-q8 to dequantize instead.</code></td><td class="n">b12818&ndash;b12830</td><td>Default <code>--outtype auto</code> now tries to keep FP8 and cannot store a 128&times;128 block scale.</td><td>Add <code>--fp8-as-q8</code> (Q8_0) or <code>--outtype bf16</code>. Both convert; b12816 converted the same file to BF16 with no flag.</td></tr>
+<tr><td><code>ValueError: Cannot convert FP8 weight '…': source weight scale is missing</code></td><td class="n">b12818+ (source)</td><td>A <code>float8_e4m3fn</code> weight without any <code>_scale</code> / <code>_scale_inv</code> / <code>qscale_weight</code> tensor (often a partial download or a hand-edited checkpoint).</td><td>Check that all shards and the index file are present.</td></tr>
+<tr><td><code>error: unrecognized arguments: --fp8-as-q8</code></td><td class="n">&lt; b9377</td><td>The flag is newer than your checkout.</td><td>Update, or use <code>--outtype bf16</code> / <code>--outtype q8_0</code>.</td></tr>
+<tr><td><code>tensor 'blk.0.attn_q.weight' has invalid ggml type 43. should be in [0, 43)</code></td><td class="n">loader &lt; b12000</td><td>Loading a GGUF that kept FP8 (<code>F8_E4M3</code>, type 43) with an older llama.cpp. NVFP4 (type 40) needs b8297 or later the same way.</td><td>Update the runtime, or convert again with <code>--outtype bf16</code> / <code>--fp8-as-q8</code>.</td></tr>
+</tbody></table></div>
+<p class="note">The first five messages name whichever unknown tensor the converter met first; ours were from <code>down_proj</code>, yours may be another layer. The &ldquo;source weight scale is missing&rdquo; and &ldquo;invalid ggml type&rdquo; texts are read from the source (<code>conversion/base.py</code> and <code>ggml/src/gguf.cpp</code>), not reproduced.</p>
+
+<h2 id="commands">Which command to run on a current build</h2>
+<pre><code># block-scaled FP8 (DeepSeek-V3/R1, Kimi K2, Qwen3-*-FP8, MiniMax, "weight_block_size": [128, 128])
+python convert_hf_to_gguf.py ./model --fp8-as-q8 --outfile model-Q8_0.gguf     # FP8 -> Q8_0, rest BF16
+python convert_hf_to_gguf.py ./model --outtype bf16 --outfile model-BF16.gguf  # then llama-quantize to Q4_K_M etc.
+
+# per-tensor or per-channel FP8 (compressed-tensors FP8 / FP8_DYNAMIC, ModelOpt FP8)
+python convert_hf_to_gguf.py ./model --outfile model-F8.gguf   # keeps F8_E4M3 + scale; needs a b12000+ runtime
+
+# GPTQ, compressed-tensors W4A16 / W8A16
+python convert_hf_to_gguf.py ./model --outtype bf16 --outfile model-BF16.gguf
+llama-quantize model-BF16.gguf model-Q4_K_M.gguf Q4_K_M</code></pre>
+<p>Re-quantizing an already 4-bit model to Q4_K_M rounds the weights a second time, onto a different grid. We did not measure the quality cost. If the original BF16 model is public, converting that is the cleaner path.</p>
+
+<h3 id="sizes">What the output size will be</h3>
+<p>FP8 is 8 bits per weight. Dequantized BF16 is 16, Q8_0 is 8.5 (a 16-bit scale per 32 weights), and kept <code>F8_E4M3</code> is 8 plus one float per row or tensor. A 4-bit GPTQ model becomes a 16-bit GGUF, about four times its download, before <code>llama-quantize</code>. One detail: a <code>--fp8-as-q8</code> file stores Q8_0 tensors but its <code>general.file_type</code> still says BF16 (32) in b12830, so tools that read only the header report the wrong type.</p>
+
+<h2 id="silent">Silent outcomes: the conversion succeeds but you did not get FP8</h2>
+<ul>
+<li><strong>b12000&ndash;b12816, per-channel FP8 became BF16 with no message.</strong> The default only kept per-tensor scales. From b12818 (PR #28898) per-output-channel scales are kept too, for model classes that know how to reorder the scales with the weights. In b12830 those are <code>LlamaModel</code>, <code>Qwen2Model</code>, <code>Qwen2MoeModel</code> and <code>Qwen3NextModel</code> and their subclasses; <code>DeepseekV2Model</code> and <code>NemotronHModel</code> map names only. For other classes the weight is still dequantized (issue #33215). Master after b12849 prints a warning when this happens (PR #33312, 2026-11-29); released builds up to b12849 stay silent. Check the output (<a href="#verify">below</a>).</li>
+<li><strong>Before b7506 every dequantized format came out F16, not BF16.</strong> F16 overflows above 65,504. Our toy weights were small, so we saw no difference beyond rounding; a real model with large activations-scaled weights could. Use <code>--outtype bf16</code> on old builds.</li>
+<li><strong>GPTQ and W4A16 are never kept at 4 bits.</strong> The GGUF is 16-bit (or Q8_0 with <code>--outtype q8_0</code>).</li>
+</ul>
+
+<h3 id="verify">Check what your GGUF actually stores</h3>
+<pre><code>python - model.gguf &lt;&lt;'EOF'
+import sys, collections, gguf   # pip install gguf, or use llama.cpp/gguf-py
+r = gguf.GGUFReader(sys.argv[1])
+print(collections.Counter(t.tensor_type.name for t in r.tensors if t.name.endswith(".weight") and len(t.shape) &gt; 1))
+print(sum(t.name.endswith(".scale") for t in r.tensors), "FP8 scale tensors")
+EOF</code></pre>
+<p>A kept FP8 model shows <code>F8_E4M3</code> and one <code>.scale</code> tensor per FP8 weight. <code>BF16</code> with zero scale tensors means it was dequantized.</p>
+
+<h3 id="runs">Does a kept-FP8 GGUF run?</h3>
+<p>On the CPU backend of b12830, yes. We built <code>llama-perplexity</code> and compared each converted toy model with an F32 conversion of the same checkpoint over 73 chunks of 128 tokens. Mean KL divergence: 0.000000 for kept per-channel and per-tensor <code>F8_E4M3</code> (maximum 0.000002), 0.000013 for BF16, 0.000156 for <code>--fp8-as-q8</code> (Q8_0) from block FP8. The FP8 files were 1.54 MB against 2.70 MB for BF16 (embeddings are BF16 in both). The weights are random, so these numbers show the file decodes to the right values, not anything about quality on a real model.</p>
+
+<h2 id="unsupported">AWQ, bitsandbytes and MXFP4 checkpoints</h2>
+<p>No build up to b12830 reads them: the converter raises <code>Quant method is not yet supported</code>. The practical routes are:</p>
+<ul>
+<li>Convert the unquantized base model the quantized one was made from (usually linked in its model card).</li>
+<li>bitsandbytes: transformers can undo it in memory. Load the model with its quantization config, call <code>model.dequantize()</code> (implemented for bitsandbytes 4- and 8-bit in transformers 4.57), <code>save_pretrained()</code>, then convert. This needs the bitsandbytes package and, for most versions, a GPU; we did not run it.</li>
+<li>MXFP4 is read for gpt-oss only (kept as GGUF MXFP4 since b6835).</li>
+</ul>
+
+<h2 id="nvfp4">NVFP4 (read from source, not converted here)</h2>
+<p>GGUF has had an NVFP4 type since b8297 (2026-03-11). The converter repacks ModelOpt NVFP4 checkpoints since b8372 (PR #20539, mixed NVFP4/FP8), compressed-tensors <code>nvfp4-pack-quantized</code> since b9329 (PR #21095) and mixed-precision compressed-tensors NVFP4 since b11526 (PR #28636). Mistral 3 NVFP4 weight scales were attached in b9341 (PR #23629). b12818 changed how NVFP4 and FP8 scales are stored (PR #28898). We did not build NVFP4 toy checkpoints, so this section has no test behind it.</p>
+
+<h2 id="method">How this was tested</h2>
+<p>A script writes a two-layer Llama (hidden 256, intermediate 512, SentencePiece vocabulary of 320) with random weights, then stores the seven linear layers of each block in eleven on-disk layouts, each built from the format's description rather than copied from a model: plain BF16; <code>quant_method: fp8</code> with <code>weight_block_size [128, 128]</code>; compressed-tensors FP8 with strategy tensor, channel and block; compressed-tensors int4 group-128 <code>pack-quantized</code>; GPTQ 4-bit group 128 (v1 zero points); ModelOpt FP8 with <code>hf_quant_config.json</code>; and AWQ, bitsandbytes NF4 and MXFP4 configs with plausible tensors. Each checkpoint was converted with each build in four modes (default, <code>--outtype bf16</code>, <code>--outtype q8_0</code>, and <code>--fp8-as-q8</code> where the flag exists), 682 conversions in all. The lookup on this page reproduces all 620 non-baseline results exactly (a test script compares them). For every successful conversion, all 14 linear weights were read back with gguf-py, multiplied by their <code>.scale</code> tensor where present, undone from llama.cpp's Q/K row permutation, and compared with our own dequantization. The largest relative error was 4&times;10<sup>-8</sup> for kept FP8, 0.0027 for BF16 and 0.0041 for Q8_0, i.e. only the rounding of the output type: every supported layout was decoded correctly. Builds: b6829, b6830, b6999, b7002, b7503, b7506, b8370, b8372, b9169, b9375, b9377, b11669, b11998, b12000, b12420, b12816, b12818 and master b12830.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One architecture (Llama). MoE experts (fused or per-expert scales), vision towers, Mistral-format <code>qscale_weight</code> checkpoints, MXFP8 (MiniMax), NVFP4, GPTQ with <code>desc_act</code>, 3-bit GPTQ and asymmetric W4A16 were not converted. The source raises <code>NotImplementedError: 3-bit gptq dequantization is not yet implemented</code> and <code>Can't handle multiple config groups for compressed-tensors yet</code> for two of them.</li>
+<li>Speed was not measured, and the run check above used the CPU backend only; CUDA, Metal and Vulkan support for <code>F8_E4M3</code> was not tested.</li>
+<li>Ollama, LM Studio and other tools that bundle llama.cpp were not checked.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<dl>
+<dt>Why does convert_hf_to_gguf.py say &quot;Can not map tensor ... weight_scale_inv&quot;?</dt>
+<dd>Your llama.cpp checkout is b6829 or older and the checkpoint is block-scaled FP8 (DeepSeek-V3/R1, Kimi K2, Qwen3-FP8). The converter reads pre-quantized FP8 and GPTQ checkpoints from b6830 (PR #14810). On b12818 and later, also pass --fp8-as-q8 or --outtype bf16.</dd>
+<dt>Why does a current llama.cpp refuse block FP8 with &quot;has an unsupported block/group scale&quot;?</dt>
+<dd>From b12818 the default --outtype auto tries to keep FP8 weights as F8_E4M3, which can store per-tensor and per-channel scales but not 128x128 block scales. Pass --fp8-as-q8 to store them as Q8_0, or --outtype bf16 to dequantize. b12816 converted the same checkpoint to BF16 without a flag.</dd>
+<dt>Can llama.cpp convert AWQ or bitsandbytes checkpoints to GGUF?</dt>
+<dd>No. Up to b12849 the converter raises "Quant method is not yet supported" for awq, bitsandbytes and MXFP4 on models other than gpt-oss. Convert the unquantized base model, or for bitsandbytes dequantize in transformers first.</dd>
+<dt>Does converting a GPTQ model to GGUF keep it at 4 bits?</dt>
+<dd>No. GPTQ and compressed-tensors W4A16 are dequantized to BF16 (F16 before b7506), or Q8_0 with --outtype q8_0. Run llama-quantize afterwards to get a 4-bit GGUF.</dd>
+<dt>What does &quot;invalid ggml type 43&quot; mean when loading a GGUF?</dt>
+<dd>The file keeps FP8 weights as F8_E4M3 (type 43), which llama.cpp can load from b12000. Update the runtime or convert again with --outtype bf16 or --fp8-as-q8.</dd>
+</dl>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/en/gguf-arch-min-build-lookup/">&ldquo;unknown model architecture&rdquo;: which llama.cpp build reads a GGUF</a></li>
+<li><a href="/en/llama-cpp-pre-tokenizer-lookup/">&ldquo;BPE pre-tokenizer was not recognized&rdquo;: chkhsh and pre-tokenizer names by build</a></li>
+<li><a href="/en/gguf-redownload-check/">Do I need to re-download a GGUF?</a></li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>llama.cpp <a href="https://github.com/ggml-org/llama.cpp/blob/master/conversion/base.py">conversion/base.py</a> (<code>dequant_model</code>, <code>_prepare_fp8_e4m3_tensors</code>) and <a href="https://github.com/ggml-org/llama.cpp/blob/master/convert_hf_to_gguf.py">convert_hf_to_gguf.py</a>, read at <code>3cadf644b</code></li>
+<li>PR <a href="https://github.com/ggml-org/llama.cpp/pull/14810">#14810</a> convert: handle pre-quantized models (b6830) &middot; <a href="https://github.com/ggml-org/llama.cpp/pull/17069">#17069</a> compressed-tensors (b7002) &middot; <a href="https://github.com/ggml-org/llama.cpp/pull/18214">#18214</a> rework ftype heuristics (b7506) &middot; <a href="https://github.com/ggml-org/llama.cpp/pull/20539">#20539</a> ModelOpt (b8372) &middot; <a href="https://github.com/ggml-org/llama.cpp/pull/23250">#23250</a> FP8 to Q8 (b9377) &middot; <a href="https://github.com/ggml-org/llama.cpp/pull/27512">#27512</a> OCP FP8 E4M3 (b12000) &middot; <a href="https://github.com/ggml-org/llama.cpp/pull/28898">#28898</a> quant scales for fp8 and nvfp4 (b12818) &middot; <a href="https://github.com/ggml-org/llama.cpp/pull/19769">#19769</a> NVFP4 type (b8297) &middot; <a href="https://github.com/ggml-org/llama.cpp/pull/21095">#21095</a>, <a href="https://github.com/ggml-org/llama.cpp/pull/28636">#28636</a>, <a href="https://github.com/ggml-org/llama.cpp/pull/23629">#23629</a>, <a href="https://github.com/ggml-org/llama.cpp/pull/16756">#16756</a></li>
+<li>Issues <a href="https://github.com/ggml-org/llama.cpp/issues/14781">#14781</a> (weight_scale_inv, 2025-07), <a href="https://github.com/ggml-org/llama.cpp/issues/15415">#15415</a> (DeepSeek-R1 FP4), <a href="https://github.com/ggml-org/llama.cpp/issues/33215">#33215</a> (per-channel FP8 silently dequantized, 2026-11-27)</li>
+<li>transformers <a href="https://huggingface.co/docs/transformers/quantization/bitsandbytes">bitsandbytes documentation</a></li>
+</ul>
+</main>
+<script>
+"use strict";
+// One entry per checkpoint layout. f(build, mode) returns {ok, store} or {ok:false, err}.
+// Breakpoints are the first release tags containing the change; each was verified by converting at the tags on both sides.
+var B = {PREQ: 6830, CT: 7002, AUTO: 7506, MODELOPT: 8372, Q8FLAG: 9377, F8: 12000, CH: 12818};
+var E = {
+  map: function (t) { return "ValueError: Can not map tensor '<layer>." + t + "'"; },
+  ni: function (m) { return "NotImplementedError: Quant method is not yet supported: '" + m + "'"; },
+  block: "ValueError: FP8 weight '<layer>.weight' has an unsupported block/group scale (...). Re-run with --fp8-as-q8 to dequantize instead.",
+  assert: "AssertionError (compressed-tensors FP8 strategy \"tensor\" not accepted)",
+  noq8: "error: unrecognized arguments: --fp8-as-q8"
+};
+function deq(b) { return b < B.AUTO ? "F16" : "BF16"; }
+function fp8common(b, mode, keep) { // keep(b) -> store for default mode, or an error string
+  if (mode === "bf16") return {ok: true, store: "BF16"};
+  if (mode === "q8_0") return {ok: true, store: "Q8_0"};
+  if (mode === "fp8-as-q8") return {ok: true, store: "Q8_0 (FP8 tensors), BF16 rest"};
+  var k = keep(b);
+  return k.err ? {ok: false, err: k.err} : {ok: true, store: k.store};
+}
+function intcommon(b, mode) {
+  if (mode === "q8_0") return {ok: true, store: "Q8_0"};
+  if (mode === "bf16") return {ok: true, store: "BF16"};
+  return {ok: true, store: deq(b)};
+}
+var F = [
+  {id: "fp8_block", label: "FP8, block 128×128 (quant_method \"fp8\", weight_scale_inv)", models: "DeepSeek-V3/R1, Kimi K2, Qwen3-*-FP8, transformers FineGrainedFP8",
+   f: function (b, m) {
+     if (b < B.PREQ) return {ok: false, err: E.map("weight_scale_inv")};
+     return fp8common(b, m, function (b) { return b < B.CH ? {store: deq(b) + " (dequantized)"} : {err: E.block}; });
+   }},
+  {id: "ct_fp8_channel", label: "compressed-tensors FP8, per channel (strategy \"channel\")", models: "RedHatAI / neuralmagic *-FP8-dynamic, llm-compressor FP8_DYNAMIC",
+   f: function (b, m) {
+     if (b < B.PREQ) return {ok: false, err: E.map("weight_scale")};
+     if (b < B.CT) return {ok: false, err: E.ni("compressed-tensors")};
+     return fp8common(b, m, function (b) { return b < B.CH ? {store: deq(b) + " (dequantized, no message)"} : {store: "F8_E4M3 + per-row scale (Llama/Qwen classes; others BF16, #33215)"}; });
+   }},
+  {id: "ct_fp8_tensor", label: "compressed-tensors FP8, per tensor (strategy \"tensor\")", models: "llm-compressor FP8 W8A8 with static scales",
+   f: function (b, m) {
+     if (b < B.PREQ) return {ok: false, err: E.map("input_scale")};
+     if (b < B.CT) return {ok: false, err: E.ni("compressed-tensors")};
+     if (b < B.F8) return {ok: false, err: E.assert};
+     return fp8common(b, m, function () { return {store: "F8_E4M3 + scale"}; });
+   }},
+  {id: "ct_fp8_block", label: "compressed-tensors FP8, block (strategy \"block\")", models: "llm-compressor FP8_BLOCK",
+   f: function (b, m) {
+     if (b < B.PREQ) return {ok: false, err: E.map("weight_scale")};
+     if (b < B.CT) return {ok: false, err: E.ni("compressed-tensors")};
+     return fp8common(b, m, function (b) { return b < B.CH ? {store: deq(b) + " (dequantized)"} : {err: E.block}; });
+   }},
+  {id: "modelopt_fp8", label: "NVIDIA ModelOpt FP8 (quant_method \"modelopt\" / hf_quant_config.json)", models: "nvidia/*-FP8",
+   f: function (b, m) {
+     if (b < B.PREQ) return {ok: false, err: E.map("input_scale")};
+     if (b < B.MODELOPT) return {ok: false, err: E.ni("modelopt")};
+     return fp8common(b, m, function (b) { return b < B.F8 ? {store: deq(b) + " (dequantized)"} : {store: "F8_E4M3 + scale"}; });
+   }},
+  {id: "ct_w4a16", label: "compressed-tensors int, pack-quantized (W4A16, symmetric, group)", models: "RedHatAI *-quantized.w4a16, llm-compressor W4A16",
+   f: function (b, m) {
+     if (b < B.PREQ) return {ok: false, err: E.map("weight_packed")};
+     if (b < B.CT) return {ok: false, err: E.ni("compressed-tensors")};
+     if (m === "fp8-as-q8") m = "default";
+     return intcommon(b, m);
+   }},
+  {id: "gptq4", label: "GPTQ 4-bit (quant_method \"gptq\")", models: "*-GPTQ-Int4, GPTQModel / AutoGPTQ exports",
+   f: function (b, m) {
+     if (b < B.PREQ) return {ok: false, err: E.map("g_idx")};
+     if (m === "fp8-as-q8") m = "default";
+     return intcommon(b, m);
+   }},
+  {id: "awq4", label: "AWQ (quant_method \"awq\")", models: "*-AWQ, AutoAWQ exports",
+   f: function (b) { return b < B.PREQ ? {ok: false, err: E.map("qweight")} : {ok: false, err: E.ni("awq")}; }},
+  {id: "bnb4", label: "bitsandbytes (quant_method \"bitsandbytes\"; tested with 4-bit NF4)", models: "*-bnb-4bit (e.g. unsloth bnb uploads)",
+   f: function (b) { return b < B.PREQ ? {ok: false, err: E.map("weight.absmax")} : {ok: false, err: E.ni("bitsandbytes")}; }},
+  {id: "mxfp4_llama", label: "MXFP4 on a model other than gpt-oss", models: "MXFP4 re-exports of non-gpt-oss models",
+   f: function (b) { return b < B.PREQ ? {ok: false, err: E.map("weight_blocks")} : {ok: false, err: E.ni("mxfp4")}; }}
+];
+var MODES = ["default", "bf16", "q8_0", "fp8-as-q8"];
+function predict(id, b, mode) {
+  var x = F.filter(function (r) { return r.id === id; })[0];
+  if (mode === "fp8-as-q8" && b < B.Q8FLAG) return {ok: false, err: E.noq8};
+  return x.f(b, mode);
+}
+function detect(txt) {
+  var j = null, s = txt.trim();
+  if (!s) return null;
+  try { j = JSON.parse(s); } catch (e) {
+    try { j = JSON.parse("{" + s.replace(/,\s*$/, "") + "}"); } catch (e2) { j = null; }
+  }
+  if (!j) {
+    var mm = s.match(/"quant_method"\s*:\s*"([^"]+)"/);
+    j = mm ? {quant_method: mm[1], _raw: s} : null;
+    if (!j) return {why: "Could not read JSON or a quant_method field."};
+  }
+  var q = j.quantization_config || j.quantization || j;
+  if (j.producer && j.quantization) q = Object.assign({quant_method: (j.producer.name || "").toLowerCase()}, j.quantization);
+  var meth = (q.quant_method || "").toLowerCase(), raw = q._raw || JSON.stringify(q);
+  if (!meth && q.quant_algo) meth = "modelopt";
+  if (meth === "fp8" || meth === "mxfp8" || meth === "bsgemm-moe") return {id: "fp8_block", why: "quant_method \"" + meth + "\"" + (q.weight_block_size ? ", weight_block_size " + JSON.stringify(q.weight_block_size) : "")};
+  if (meth === "gptq") return {id: "gptq4", why: "quant_method \"gptq\", bits " + (q.bits || "?")};
+  if (meth === "awq") return {id: "awq4", why: "quant_method \"awq\""};
+  if (meth === "bitsandbytes") return {id: "bnb4", why: "quant_method \"bitsandbytes\""};
+  if (meth === "mxfp4") return {id: "mxfp4_llama", why: "quant_method \"mxfp4\" (gpt-oss is handled separately)"};
+  if (meth === "modelopt" || meth === "modelopt_mixed") {
+    if (/NVFP4/.test(raw)) return {why: "ModelOpt NVFP4: read from source only, see the NVFP4 section."};
+    return {id: "modelopt_fp8", why: "ModelOpt, quant_algo " + (q.quant_algo || "?")};
+  }
+  if (meth === "compressed-tensors") {
+    var fmt = q.format || "", g = q.config_groups || {}, ks = Object.keys(g);
+    if (/nvfp4|mxfp4/.test(raw)) return {why: "compressed-tensors " + fmt + ": NVFP4/MXFP4, read from source only (see NVFP4 section)."};
+    if (ks.length > 1) return {why: "compressed-tensors with " + ks.length + " config groups: b12830 raises \"Can't handle multiple config groups for compressed-tensors yet\" unless it is an NVFP4 mix (not tested)."};
+    var w = ks.length ? (g[ks[0]].weights || {}) : {};
+    if (fmt === "pack-quantized") return {id: "ct_w4a16", why: "compressed-tensors pack-quantized, " + (w.num_bits || "?") + "-bit, group " + (w.group_size || "?") + (w.symmetric === false ? " (asymmetric: not tested)" : "")};
+    if (fmt === "float-quantized" || w.type === "float") {
+      var st = w.strategy || "";
+      if (st === "tensor") return {id: "ct_fp8_tensor", why: "compressed-tensors float-quantized, strategy tensor"};
+      if (st === "channel") return {id: "ct_fp8_channel", why: "compressed-tensors float-quantized, strategy channel"};
+      if (st === "block") return {id: "ct_fp8_block", why: "compressed-tensors float-quantized, strategy block " + JSON.stringify(w.block_structure || "")};
+      return {why: "compressed-tensors float-quantized with strategy \"" + st + "\": not covered."};
+    }
+    return {why: "compressed-tensors format \"" + fmt + "\": not covered (int-quantized / naive-quantized were not tested)."};
+  }
+  if (!meth) return {why: "No quant_method found. A checkpoint without quantization_config converts like any BF16/F16 model."};
+  return {id: null, why: "quant_method \"" + meth + "\": not handled by the converter (raises \"Quant method is not yet supported: '" + meth + "'\" since b6830)."};
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }); }
+function render() {
+  var out = document.getElementById("out"), b = parseInt(String(document.getElementById("build").value).replace(/^b/i, ""), 10);
+  var d = detect(document.getElementById("cfg").value), id = document.getElementById("fmt").value, html = "";
+  if (d) {
+    if (d.id) { id = d.id; document.getElementById("fmt").value = id; }
+    html += "<p class='det'>Detected: " + esc(d.why) + "</p>";
+    if (!d.id) { out.innerHTML = html; return; }
+  }
+  if (!(b > 0)) { out.innerHTML = html + "<p>Enter a build number such as 12830.</p>"; return; }
+  if (b > 12849) html += "<p class='det'>Builds after b12849 are not covered; showing b12830 behaviour (unchanged up to b12849).</p>";
+  var bb = Math.min(b, 12830);
+  html += "<table class='res'><thead><tr><th>Command</th><th>Result on b" + bb + "</th></tr></thead><tbody>";
+  var label = {"default": "no --outtype", "bf16": "--outtype bf16", "q8_0": "--outtype q8_0", "fp8-as-q8": "--fp8-as-q8"};
+  MODES.forEach(function (m) {
+    var r = predict(id, bb, m);
+    html += "<tr><td><code>" + label[m] + "</code></td><td>" + (r.ok ? "<span class='pill p-ok'>converts</span> GGUF stores " + esc(r.store) : "<span class='pill p-bad'>fails</span> <code>" + esc(r.err) + "</code>") + "</td></tr>";
+  });
+  html += "</tbody></table>";
+  var fix = null, cands = [6830, 7002, 7506, 8372, 9377, 12000, 12818];
+  if (!predict(id, bb, "default").ok && !predict(id, bb, "bf16").ok) {
+    for (var i = 0; i < cands.length; i++) if (cands[i] > bb && predict(id, cands[i], "bf16").ok) { fix = cands[i]; break; }
+    html += fix ? "<p>First build that converts it: <strong>b" + fix + "</strong>.</p>" : "<p>No build up to b12830 converts this format. See <a href='#unsupported'>the alternatives</a>.</p>";
+  }
+  out.innerHTML = html;
+}
+function cellFor(r) {
+  var steps = [6829, 6830, 6999, 7002, 7503, 7506, 8370, 8372, 9375, 9377, 11998, 12000, 12816, 12818, 12830], prev = null, parts = [];
+  steps.forEach(function (b) {
+    var p = predict(r.id, b, "default"), s = p.ok ? p.store : /block\/group/.test(p.err) ? "fails: unsupported block/group scale" : "fails: " + p.err.replace(/^\w+Error: /, "").replace(/ \(.*/, "");
+    if (b === 6829) return;
+    if (s !== prev) parts.push("<b>b" + b + "</b>: " + esc(s));
+    prev = s;
+  });
+  return parts.join("<br>");
+}
+(function init() {
+  var sel = document.getElementById("fmt"), tb = document.querySelector("#t-main tbody");
+  F.forEach(function (r) {
+    var o = document.createElement("option"); o.value = r.id; o.textContent = r.label; sel.appendChild(o);
+    var head = predict(r.id, 12830, "default"), works = MODES.filter(function (m) { return predict(r.id, 12830, m).ok; });
+    var old = predict(r.id, 6829, "default");
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + esc(r.label) + "</td><td>" + esc(r.models) + "</td><td class='bad'><code>" + esc(old.err.replace("<layer>.", "…")) + "</code></td><td>" + cellFor(r) +
+      "</td><td class='" + (head.ok ? "ok" : "bad") + "'>" + (head.ok ? esc(head.store) : "fails") + "</td><td class='" + (works.length ? "ok" : "bad") + "'>" + (works.length ? works.map(function (m) { return "<code>" + (m === "default" ? "(default)" : "--" + (m === "fp8-as-q8" ? "fp8-as-q8" : "outtype " + m)) + "</code>"; }).join("<br>") : "nothing") + "</td>";
+    tb.appendChild(tr);
+  });
+  ["cfg", "fmt", "build"].forEach(function (k) { document.getElementById(k).addEventListener("input", render); });
+  document.getElementById("fmt").addEventListener("change", function () { document.getElementById("cfg").value = ""; render(); });
+  render();
+})();
+if (typeof module !== "undefined") module.exports = {predict: predict, detect: detect, F: F};
+</script>
+</body>
+</html>
