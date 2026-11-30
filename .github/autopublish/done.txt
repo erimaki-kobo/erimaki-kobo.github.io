@@ -1,1 +1,2 @@
 20261130-0744__probe-from-chat__2ab3021f24fba8e3.tar.gz	probe
+20261130-1310__llama-cpp-split-mode-tensor-support-lookup__663e81352f5e2efb.tar.gz	new

@@ -1,0 +1,2532 @@
+{
+ "source": "https://github.com/ggml-org/llama.cpp",
+ "first": "b8738",
+ "newest": "b12860",
+ "newest_date": "2026-11-30",
+ "commits_read": 4122,
+ "tags": 2865,
+ "guard_dead": [
+  "b9019",
+  "b9975"
+ ],
+ "dates": {
+  "b8738": "2026-04-09",
+  "b8885": "2026-04-22",
+  "b9019": "2026-05-04",
+  "b9095": "2026-05-10",
+  "b9263": "2026-05-21",
+  "b9341": "2026-05-26",
+  "b9411": "2026-05-29",
+  "b9455": "2026-06-01",
+  "b9482": "2026-06-02",
+  "b9549": "2026-06-07",
+  "b9606": "2026-06-12",
+  "b9626": "2026-06-13",
+  "b9831": "2026-06-28",
+  "b9840": "2026-06-29",
+  "b9877": "2026-07-05",
+  "b9975": "2026-07-11",
+  "b9976": "2026-07-11",
+  "b9993": "2026-07-14",
+  "b10043": "2026-07-16",
+  "b10087": "2026-07-22",
+  "b10141": "2026-07-27",
+  "b10153": "2026-07-27",
+  "b10270": "2026-08-04",
+  "b10342": "2026-08-10",
+  "b10353": "2026-08-10",
+  "b10369": "2026-08-11",
+  "b10437": "2026-08-15",
+  "b10448": "2026-08-15",
+  "b10470": "2026-08-17",
+  "b10514": "2026-08-19",
+  "b10549": "2026-08-21",
+  "b10569": "2026-08-21",
+  "b10604": "2026-08-24",
+  "b10660": "2026-08-27",
+  "b10737": "2026-09-01",
+  "b10813": "2026-09-04",
+  "b10828": "2026-09-06",
+  "b10863": "2026-09-08",
+  "b10964": "2026-09-14",
+  "b11003": "2026-09-16",
+  "b11279": "2026-09-30",
+  "b11313": "2026-10-01",
+  "b11371": "2026-10-03",
+  "b11452": "2026-10-06",
+  "b11454": "2026-10-06",
+  "b11480": "2026-10-07",
+  "b11528": "2026-10-09",
+  "b11571": "2026-10-12",
+  "b11658": "2026-10-15",
+  "b11671": "2026-10-15",
+  "b11701": "2026-10-17",
+  "b11709": "2026-10-17",
+  "b11801": "2026-10-21",
+  "b11803": "2026-10-21",
+  "b11858": "2026-10-24",
+  "b11870": "2026-10-25",
+  "b11912": "2026-10-26",
+  "b11938": "2026-10-27",
+  "b11988": "2026-10-29",
+  "b11998": "2026-10-29",
+  "b12027": "2026-10-31",
+  "b12060": "2026-11-02",
+  "b12077": "2026-11-03",
+  "b12089": "2026-11-03",
+  "b12156": "2026-11-05",
+  "b12158": "2026-11-05",
+  "b12180": "2026-11-06",
+  "b12406": "2026-11-15",
+  "b12424": "2026-11-15",
+  "b12494": "2026-11-17",
+  "b12497": "2026-11-18",
+  "b12520": "2026-11-18",
+  "b12568": "2026-11-20",
+  "b12600": "2026-11-20",
+  "b12619": "2026-11-21",
+  "b12755": "2026-11-25",
+  "b12758": "2026-11-25",
+  "b12779": "2026-11-26",
+  "b12818": "2026-11-27",
+  "b12847": "2026-11-29",
+  "b12860": "2026-11-30"
+ },
+ "archs": [
+  {
+   "name": "afmoe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "apertus",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "arcee",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "arctic",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "arwkv7",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "baichuan",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "bailingmoe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "bailingmoe2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "bailingmoe3",
+   "now": "refused",
+   "hist": [
+    [
+     "b10470",
+     "refused",
+     26608
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "beam",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11701",
+     "accepted",
+     30670
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "bert",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "bitnet",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "bloom",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ],
+    [
+     "b12818",
+     "refused",
+     28898
+    ]
+   ],
+   "note": "ALiBi"
+  },
+  {
+   "name": "chameleon",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "chatglm",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "clef",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11371",
+     "accepted",
+     29831
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "clip",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "clover_moe",
+   "now": "refused",
+   "hist": [
+    [
+     "b12060",
+     "refused",
+     31306
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "codeshell",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "cogvlm",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "cohere2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "cohere2moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b9626",
+     "accepted",
+     24260
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "command-r",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "dbrx",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "deci",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "deepseek",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "deepseek2",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "deepseek2-ocr",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "deepseek32",
+   "now": "refused",
+   "hist": [
+    [
+     "b9411",
+     "refused",
+     23346
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "deepseek4",
+   "now": "accepted",
+   "hist": [
+    [
+     "b9840",
+     "refused",
+     24162
+    ],
+    [
+     "b10604",
+     "accepted",
+     26490
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "deepseek41",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11870",
+     "accepted",
+     31086
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "dflash",
+   "now": "accepted",
+   "hist": [
+    [
+     "b9831",
+     "accepted",
+     22105
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "domynedge",
+   "now": "accepted",
+   "hist": [
+    [
+     "b12568",
+     "accepted",
+     32559
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "dots1",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "dots3note",
+   "now": "refused",
+   "hist": [
+    [
+     "b10569",
+     "refused",
+     27060
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "dream",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "eagle3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b9606",
+     "accepted",
+     18039
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "ernie4_5",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "ernie4_5-moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "eurobert",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "exaone",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "exaone-moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "exaone4",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "falcon",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "falcon-h1",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "flint",
+   "now": "refused",
+   "hist": [
+    [
+     "b11803",
+     "accepted",
+     30928
+    ],
+    [
+     "b11858",
+     "refused",
+     31081
+    ]
+   ],
+   "note": "[TAG_MOE_AMAX_SCALE]"
+  },
+  {
+   "name": "gemma",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gemma-embedding",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gemma-embedding2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11452",
+     "accepted",
+     30054
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gemma2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gemma3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gemma3n",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gemma4",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gemma4-assistant",
+   "now": "accepted",
+   "hist": [
+    [
+     "b9549",
+     "accepted",
+     23398
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "glm-dsa",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "glm4",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "glm4moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "glm5-next",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11279",
+     "refused",
+     27773
+    ],
+    [
+     "b12077",
+     "accepted",
+     30499
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gpt-oss",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gpt2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gptj",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "gptneox",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "granite",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "granite_swa",
+   "now": "accepted",
+   "hist": [
+    [
+     "b10514",
+     "accepted",
+     25505
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "granitehybrid",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "granitemoe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "graniteswitch",
+   "now": "accepted",
+   "hist": [
+    [
+     "b10342",
+     "accepted",
+     25107
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "grok",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "grovemoe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "hrm_text",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11003",
+     "accepted",
+     27625
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "hunyuan-dense",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "hunyuan-moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "hunyuan_vl",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8885",
+     "accepted",
+     22037
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "hy_v3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b9993",
+     "accepted",
+     25395
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "hy_v4",
+   "now": "refused",
+   "hist": [
+    [
+     "b10813",
+     "refused",
+     28127
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "hy_v4_flash",
+   "now": "refused",
+   "hist": [
+    [
+     "b12755",
+     "refused",
+     32960
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "inkling2",
+   "now": "refused",
+   "hist": [
+    [
+     "b12406",
+     "refused",
+     32217
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "inkling2_loop",
+   "now": "refused",
+   "hist": [
+    [
+     "b12600",
+     "refused",
+     32694
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "internlm2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "jais",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ],
+    [
+     "b12818",
+     "refused",
+     28898
+    ]
+   ],
+   "note": "ALiBi"
+  },
+  {
+   "name": "jais2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "jamba",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "jina-bert-v2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "jina-bert-v3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "k2-horizon",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11454",
+     "refused",
+     29535
+    ],
+    [
+     "b11528",
+     "accepted",
+     30217
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "kimi-k3",
+   "now": "refused",
+   "hist": [
+    [
+     "b10448",
+     "refused",
+     26185
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "kimi-k31",
+   "now": "refused",
+   "hist": [
+    [
+     "b12180",
+     "refused",
+     31779
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "kimi-linear",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "kokoro",
+   "now": "accepted",
+   "hist": [
+    [
+     "b12494",
+     "accepted",
+     32413
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "kolibri1",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11709",
+     "accepted",
+     30673
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "laguna",
+   "now": "refused",
+   "hist": [
+    [
+     "b10087",
+     "accepted",
+     25165
+    ],
+    [
+     "b11912",
+     "refused",
+     31147
+    ]
+   ],
+   "note": "[TAG_MOE_AMAX_SCALE]"
+  },
+  {
+   "name": "lfm2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ],
+    [
+     "b10549",
+     "accepted",
+     26993
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "lfm2moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ],
+    [
+     "b10549",
+     "accepted",
+     26993
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "lfm3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11938",
+     "refused",
+     31252
+    ],
+    [
+     "b12027",
+     "accepted",
+     31431
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "limite",
+   "now": "refused",
+   "hist": [
+    [
+     "b11988",
+     "refused",
+     29433
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "llada",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "llada-moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "llama",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "llama-embed",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "llama4",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "maincoder",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "maion-coder",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11658",
+     "accepted",
+     29778
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "mamba",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "mamba2",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "maple",
+   "now": "accepted",
+   "hist": [
+    [
+     "b10964",
+     "accepted",
+     27000
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "mellum",
+   "now": "refused",
+   "hist": [
+    [
+     "b9482",
+     "accepted",
+     23966
+    ],
+    [
+     "b11858",
+     "refused",
+     31081
+    ]
+   ],
+   "note": "[TAG_MOE_AMAX_SCALE]"
+  },
+  {
+   "name": "metis16",
+   "now": "accepted",
+   "hist": [
+    [
+     "b12089",
+     "accepted",
+     31134
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "mimo2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "minicpm",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "minicpm3",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "minicpm5_moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b12847",
+     "accepted",
+     32644
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "minimax-01",
+   "now": "refused",
+   "hist": [
+    [
+     "b10437",
+     "refused",
+     27018
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "minimax-m2",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "minimax-m3",
+   "now": "refused",
+   "hist": [
+    [
+     "b10141",
+     "refused",
+     24908
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "mistral-large4",
+   "now": "refused",
+   "hist": [
+    [
+     "b11998",
+     "refused",
+     31376
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "mistral3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "mistral4",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "modern-bert",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "moshi",
+   "now": "accepted",
+   "hist": [
+    [
+     "b12619",
+     "accepted",
+     32491
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "mpt",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "muse-glimmer",
+   "now": "accepted",
+   "hist": [
+    [
+     "b10353",
+     "accepted",
+     26841
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "muse-spark",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11671",
+     "accepted",
+     30616
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "nanbeige",
+   "now": "accepted",
+   "hist": [
+    [
+     "b10153",
+     "accepted",
+     25994
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "nemotron",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "nemotron_h",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "nemotron_h_moe",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "neo-bert",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "nomic-bert",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "nomic-bert-moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "olmo",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "olmo2",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "olmoe",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "openelm",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "orion",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "paddleocr",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "pangu-embedded",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "phi2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "phi3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "phimoe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "plamo",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "plamo2",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "plamo3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "plm",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "pockettts",
+   "now": "accepted",
+   "hist": [
+    [
+     "b10369",
+     "accepted",
+     26871
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen2moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen2vl",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen35",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen35moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen3moe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen3next",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen3tts",
+   "now": "refused",
+   "hist": [
+    [
+     "b10270",
+     "refused",
+     26254
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen3vl",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen3vlmoe",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "qwen4exp",
+   "now": "accepted",
+   "hist": [
+    [
+     "b10660",
+     "accepted",
+     27742
+    ],
+    [
+     "b10737",
+     "refused",
+     27941
+    ],
+    [
+     "b11313",
+     "accepted",
+     28569
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "raon1",
+   "now": "refused",
+   "hist": [
+    [
+     "b12758",
+     "refused",
+     32176
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "refact",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ],
+    [
+     "b12818",
+     "refused",
+     28898
+    ]
+   ],
+   "note": "ALiBi"
+  },
+  {
+   "name": "ricursive",
+   "now": "accepted",
+   "hist": [
+    [
+     "b12158",
+     "accepted",
+     31692
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "rnd1",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "rwkv6",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "rwkv6qwen2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "rwkv7",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "seed_oss",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "sensenova_u1",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11801",
+     "accepted",
+     28919
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "smallthinker",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "smollm3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "spark2_5",
+   "now": "accepted",
+   "hist": [
+    [
+     "b10828",
+     "accepted",
+     27868
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "stablelm",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "starcoder",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "starcoder2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "step35",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "t5",
+   "now": "refused",
+   "hist": [
+    [
+     "b8738",
+     "refused",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "t5encoder",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "talkie",
+   "now": "accepted",
+   "hist": [
+    [
+     "b9341",
+     "accepted",
+     22596
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "tiny-voca",
+   "now": "accepted",
+   "hist": [
+    [
+     "b12497",
+     "accepted",
+     32427
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "vllm-decision2",
+   "now": "accepted",
+   "hist": [
+    [
+     "b11571",
+     "accepted",
+     30378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "wavtokenizer-dec",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "xing4_0",
+   "now": "refused",
+   "hist": [
+    [
+     "b12156",
+     "refused",
+     31589
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "xverse",
+   "now": "accepted",
+   "hist": [
+    [
+     "b8738",
+     "accepted",
+     19378
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "zaya1",
+   "now": "refused",
+   "hist": [
+    [
+     "b12520",
+     "refused",
+     32071
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "zonos3",
+   "now": "accepted",
+   "hist": [
+    [
+     "b12424",
+     "accepted",
+     32020
+    ]
+   ],
+   "note": ""
+  }
+ ],
+ "msgs": [
+  {
+   "id": "arch",
+   "text": "LLAMA_SPLIT_MODE_TENSOR not implemented for architecture 'X'",
+   "kind": "error",
+   "first": "b8738",
+   "gone": null,
+   "added_pr": 19378,
+   "gone_pr": null
+  },
+  {
+   "id": "hadamard",
+   "text": "LLAMA_SPLIT_MODE_TENSOR is not supported for models with Hadamard-folded weights (prism.hadamard), use -sm layer",
+   "kind": "error",
+   "first": "b12779",
+   "gone": null,
+   "added_pr": 33080,
+   "gone_pr": null
+  },
+  {
+   "id": "fa",
+   "text": "SPLIT_MODE_TENSOR requires flash_attn to be enabled",
+   "kind": "error",
+   "first": "b8738",
+   "gone": null,
+   "added_pr": 19378,
+   "gone_pr": null
+  },
+  {
+   "id": "kvq",
+   "text": "simultaneous use of SPLIT_MODE_TENSOR and KV cache quantization not implemented",
+   "kind": "error",
+   "first": "b8738",
+   "gone": "b9455",
+   "added_pr": 19378,
+   "gone_pr": 23792
+  },
+  {
+   "id": "fit",
+   "text": "llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort",
+   "kind": "warning",
+   "first": "b8738",
+   "gone": null,
+   "added_pr": 19378,
+   "gone_pr": null
+  },
+  {
+   "id": "ndev",
+   "text": "LLAMA_SPLIT_MODE_TENSOR needs >= 1 devices",
+   "kind": "error",
+   "first": "b8738",
+   "gone": null,
+   "added_pr": 19378,
+   "gone_pr": null
+  },
+  {
+   "id": "one",
+   "text": "SPLIT_MODE_TENSOR being used for a single device is not recommended",
+   "kind": "warning",
+   "first": "b10863",
+   "gone": null,
+   "added_pr": 28390,
+   "gone_pr": null
+  },
+  {
+   "id": "sampler",
+   "text": "backend sampling not supported with SPLIT_MODE_TENSOR; using CPU",
+   "kind": "warning",
+   "first": "b9263",
+   "gone": null,
+   "added_pr": 23287,
+   "gone_pr": null
+  },
+  {
+   "id": "moecache",
+   "text": "MoE cache does not support tensor parallelism",
+   "kind": "error",
+   "first": "b11480",
+   "gone": null,
+   "added_pr": 29887,
+   "gone_pr": null
+  },
+  {
+   "id": "multibuf",
+   "text": "multi buffers are not supported by the meta backend",
+   "kind": "abort",
+   "first": "b9877",
+   "gone": null,
+   "added_pr": 25276,
+   "gone_pr": null
+  },
+  {
+   "id": "mulmat",
+   "text": "unsupported mul_mat split states: node=...",
+   "kind": "abort",
+   "first": "b10604",
+   "gone": null,
+   "added_pr": 26490,
+   "gone_pr": null
+  },
+  {
+   "id": "op",
+   "text": "ggml op not implemented: OP",
+   "kind": "abort",
+   "first": "b8738",
+   "gone": null,
+   "added_pr": 19378,
+   "gone_pr": null
+  },
+  {
+   "id": "permview",
+   "text": "view of permuted tensor not implemented",
+   "kind": "abort",
+   "first": "b8738",
+   "gone": null,
+   "added_pr": 19378,
+   "gone_pr": null
+  },
+  {
+   "id": "assert_ne",
+   "text": "GGML_ASSERT(split_state.ne[j] * tensor->src[i]->ne[src_ss[i].axis] == sum * tensor->ne[split_state.axis]) failed",
+   "kind": "abort",
+   "first": "b8738",
+   "gone": "b9455",
+   "added_pr": 19378,
+   "gone_pr": 23792
+  },
+  {
+   "id": "assert_axis0",
+   "text": "GGML_ASSERT(tensor_axis_0 != nullptr) failed",
+   "kind": "abort",
+   "first": "b8738",
+   "gone": null,
+   "added_pr": 19378,
+   "gone_pr": null
+  },
+  {
+   "id": "nccl_old",
+   "text": "NVIDIA Collective Communications Library (NCCL) is unavailable, multi GPU performance will be suboptimal",
+   "kind": "warning",
+   "first": "b8738",
+   "gone": "b9095",
+   "added_pr": 19378,
+   "gone_pr": 22299
+  },
+  {
+   "id": "nccl_new",
+   "text": "NCCL not compiled in; falling back to internal AllReduce.",
+   "kind": "warning",
+   "first": "b9095",
+   "gone": null,
+   "added_pr": 22299,
+   "gone_pr": null
+  },
+  {
+   "id": "nccl_virtual",
+   "text": "NCCL disabled: virtual devices in use; falling back to internal AllReduce",
+   "kind": "warning",
+   "first": "b10043",
+   "gone": null,
+   "added_pr": 25228,
+   "gone_pr": null
+  }
+ ],
+ "env": {
+  "GGML_CUDA_P2P": "b8804",
+  "GGML_CUDA_ALLREDUCE": "b9095",
+  "GGML_META_DEBUG": "b8738"
+ }
+}
