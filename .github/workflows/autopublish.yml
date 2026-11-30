@@ -1,0 +1,60 @@
+name: Publish bundles from Drive
+
+# Scheduled Claude tasks cannot write to this repository, but they can put a file in one
+# Google Drive folder. This workflow reads that folder (shared by link, read-only), checks each
+# new bundle (.github/autopublish/apply.py) and commits the page, the /en/ index card and the sitemap.
+# A bundle is applied once; a bundle that fails a check is recorded in rejected.txt and the run ends red.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/autopublish.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopublish
+  cancel-in-progress: false
+
+env:
+  DRIVE_FOLDER: 1OhTKXjUa60o7MWdHUCAxlTykUYX-aEoJ
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the Drive folder
+        run: |
+          python3 -m pip install -q "gdown==5.2.0"
+          mkdir -p "$RUNNER_TEMP/in"
+          python3 -m gdown --folder "https://drive.google.com/drive/folders/$DRIVE_FOLDER" -O "$RUNNER_TEMP/in" --remaining-ok || echo "::warning::gdown exited non-zero"
+          ls -la "$RUNNER_TEMP/in"
+
+      - name: Check and apply new bundles
+        id: apply
+        continue-on-error: true
+        run: python3 -I .github/autopublish/apply.py "$RUNNER_TEMP/in" . >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.apply.outputs.changed == 'true'
+        env:
+          MESSAGE: ${{ steps.apply.outputs.message }}
+        run: |
+          git config user.name "erimaki-kobo"
+          git config user.email "erimaki-kobo@users.noreply.github.com"
+          git add -A en sitemap.xml .github
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "$MESSAGE"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+
+      - name: Fail the run if a bundle was rejected or the folder could not be read
+        if: steps.apply.outcome == 'failure'
+        run: exit 1
