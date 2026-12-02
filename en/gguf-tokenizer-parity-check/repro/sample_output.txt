@@ -1,0 +1,31 @@
+tokcheck 1.0
+GGUF  ./qwen-im-start-normal.gguf
+HF    ./refs/qwen2 (transformers)
+  general.name           qwen2
+  tokenizer.ggml.model   gpt2
+  tokenizer.ggml.pre     qwen2
+  gguf_vocab             151936
+  hf_vocab               151936
+  added_tokens           7
+  chkhsh                 e636dc30a262dcc0d8c323492e32ae2b70728f4df7dfe9737d9f920a282b8aea
+[FAIL] header: 1 added token(s) are not CONTROL/USER_DEFINED in the GGUF: 151644 '<|im_start|>'=NORMAL
+[WARN] header: eos_token_id: GGUF 151643, Hugging Face 151645
+
+engine: llama-tokenize, 79 strings
+  words      6/6   same
+  space     11/11  same
+  digits     5/5   same
+  code       5/5   same
+  unicode    9/10  same   <-- 1 differ
+      first: 'é vs é'  (differs at token 0, looks like: unicode-normalization)
+        llama.cpp 68:'e' 53839:'Ìģ' 6165:'Ġvs' 3958:'ĠÃ©'
+        HF        963:'Ã©' 6165:'Ġvs' 3958:'ĠÃ©'
+  special   32/40  same   <-- 8 differ
+      first: '<|im_start|>'  (differs at token 0, looks like: special-type)
+        llama.cpp 27:'<' 91:'|' 318:'im' 4906:'_start' 91:'|' 29:'>'
+        HF        151644:'<|im_start|>'
+  bos-eos    2/2   same
+
+RESULT: MISMATCH - likely causes, most specific first (fix the first one, then run again):
+  * special-type: A token the Hugging Face tokenizer treats as an added/special token is typed NORMAL in the GGUF, so llama.cpp never matches it as one token and splits its text into pieces. Chat templates then silently feed the model fragments. Fix the token_type entries (3 = CONTROL) or reconvert from a model directory whose tokenizer_config.json / tokenizer.json still lists the token under added tokens.
+  * unicode-normalization: The Hugging Face tokenizer normalises text to NFC before tokenizing (tokenizer.json "normalizer"), llama.cpp tokenizes the bytes as given. Only text with decomposed characters (a letter followed by a combining mark) is affected, and llama.cpp gives the Hugging Face ids once the input is NFC. Normalise prompts yourself: unicodedata.normalize('NFC', text).

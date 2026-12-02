@@ -24,6 +24,11 @@ a{color:var(--acc)}
 <h1>Answers for LLM inference engineers</h1>
 <p>Each page answers one question people who run inference servers keep asking, with a tool, a table or a test you can use, and the primary sources behind it.</p>
 <article class="card">
+<h2><a href="gguf-tokenizer-parity-check/">GGUF token ids differ from Hugging Face transformers? Find the cause</a></h2>
+<p>A correct GGUF normally gives the same token ids as the Hugging Face tokenizer. Seven causes when it does not (a special token typed NORMAL, a missing <code>tokenizer.ggml.pre</code>, skipped NFC, BOS), the llama.cpp builds that fixed known mismatches, and <code>tokcheck.py</code>, which finds the first differing token and names the cause.</p>
+<p class="meta">Published 2026-12-01</p>
+</article>
+<article class="card">
 <h2><a href="llama-cpp-split-mode-tensor-support-lookup/">"LLAMA_SPLIT_MODE_TENSOR not implemented for architecture": which llama.cpp builds accept -sm tensor for your model</a></h2>
 <p>Type a GGUF architecture or paste the error and your build: whether <code>--split-mode tensor</code> is accepted, since which build, and what to use instead. The 45 of 183 architectures refused in b12860 with every change since b8738, the builds b9019 to b9975 where the check never fires, and what each <code>-sm tensor</code> startup message means. Read from 4,122 commits of llama.cpp history.</p>
 <p class="meta">Published 2026-11-30</p>

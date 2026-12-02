@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GGUF Token IDs Differ from Hugging Face? Find the Cause</title>
+<meta name="description" content="GGUF tokenizes differently from transformers? Seven causes, the llama.cpp builds that fixed known mismatches, and a script that finds the first differing token.">
+<link rel="canonical" href="https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GGUF token ids differ from Hugging Face transformers? Find the cause">
+<meta property="og:description" content="GGUF tokenizes differently from transformers? Seven causes, the llama.cpp builds that fixed known mismatches, and a script that finds the first differing token.">
+<meta property="og:url" content="https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/#article", "headline": "GGUF token ids differ from Hugging Face transformers? Find the cause", "description": "GGUF tokenizes differently from transformers? Seven causes, the llama.cpp builds that fixed known mismatches, and a script that finds the first differing token.", "url": "https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "en", "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/"}, {"@type": "SoftwareSourceCode", "@id": "https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/#code", "name": "tokcheck.py", "description": "Tokenizes the same strings with llama.cpp and with the Hugging Face tokenizer, reads the GGUF header, reports the first differing token and names the likely cause.", "programmingLanguage": "Python", "url": "https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/tokcheck.py", "version": "1.0", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true}, {"@type": "FAQPage", "@id": "https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/#faq", "mainEntity": [{"@type": "Question", "name": "Why does my GGUF give different token ids than Hugging Face transformers?", "acceptedAnswer": {"@type": "Answer", "text": "A correct conversion normally gives the same ids: llama.cpp b12899 matched the Hugging Face ids on all 708 reference strings of the 15 vocabularies in its test set. When yours differ, the usual causes are a special token typed NORMAL in the GGUF, a missing or wrong tokenizer.ggml.pre, a BOS setting that differs, NFC normalization that llama.cpp does not apply to BPE vocabularies, or a llama.cpp build older than a tokenizer fix."}}, {"@type": "Question", "name": "How do I compare llama.cpp tokenization with the Hugging Face tokenizer?", "acceptedAnswer": {"@type": "Answer", "text": "Tokenize the same strings on both sides with special-token parsing on and BOS handled the same way, then find the first id that differs. tokcheck.py does this through llama-tokenize, llama-server /tokenize or llama-cpp-python (only the llama-tokenize path was tested against real llama.cpp), reads the GGUF header, and names the likely cause. By hand, use llama-tokenize -m model.gguf -f text.txt --ids --no-bos --no-escape and tokenizer.encode(text, add_special_tokens=False)."}}, {"@type": "Question", "name": "Why is <|im_start|> or <start_of_turn> split into several tokens in llama.cpp?", "acceptedAnswer": {"@type": "Answer", "text": "Its token type in the GGUF is NORMAL. llama.cpp matches a token as a whole only when tokenizer.ggml.token_type is CONTROL, USER_DEFINED or UNKNOWN. In our test, changing <|im_start|> to NORMAL split it into six tokens in every prompt that contained it, with no warning. Reconvert from a model directory that still lists the token among its added tokens."}}, {"@type": "Question", "name": "Does --override-kv tokenizer.ggml.pre work with llama-tokenize?", "acceptedAnswer": {"@type": "Answer", "text": "No. In b12899 llama-tokenize accepts --override-kv but loads the model with default parameters, so the override is ignored and the ids do not change. To test another pre-tokenizer name, write it into a copy of the file with gguf-new-metadata in.gguf out.gguf --pre-tokenizer NAME; in our test that restored the Hugging Face ids."}}, {"@type": "Question", "name": "Does llama.cpp apply the tokenizer's NFC normalizer?", "acceptedAnswer": {"@type": "Answer", "text": "Only for Unigram vocabularies, through the tokenizer.ggml.normalizer.nfc key (b11612 and later), and for the BPE pre-tokenizer raon, where it is hard-coded (b12758 and later). Other BPE vocabularies are tokenized as given. With the Qwen2 vocabulary, e followed by U+0301 gave [68, 53839] in llama.cpp and [963] on the Hugging Face side, where Qwen2Tokenizer applies NFC; after normalizing the input to NFC, llama.cpp gave the same ids."}}, {"@type": "Question", "name": "Does a tokenizer mismatch change output quality?", "acceptedAnswer": {"@type": "Answer", "text": "It can. Two reports measured it: with the BitNet b1.58 2B4T GGUF that lacks tokenizer.ggml.pre, WikiText-2 perplexity was 16.74 against 14.963 with the pre-tokenizer set (BitNet issue 684), and llama.cpp issue 7476 measured about 15.5 against 6.2 on an old TinyLlama GGUF. We did not measure quality ourselves."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Erimaki Kobo", "item": "https://erimaki-kobo.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 3, "name": "GGUF token ids differ from Hugging Face transformers? Find the cause", "item": "https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/"}]}]}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#62605a;--line:#dcd9d1;--card:#fff;--acc:#0b6b5d;--warn:#a4500a;--bad:#a12a2a;--ok:#1d6b34;--code:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--mut:#a3a097;--line:#35332e;--card:#1e1e1b;--acc:#58c2b0;--warn:#e0a060;--bad:#ef8a8a;--ok:#7fd096;--code:#262521}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .4em;overflow-wrap:anywhere}
+h2{font-size:1.25rem;margin:2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .3em}
+a{color:var(--acc)}
+p,li,dd{max-width:72ch;overflow-wrap:break-word}
+.lede{font-size:1.05rem}
+.meta{color:var(--mut);font-size:.85rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);border-radius:4px}
+code{padding:.1em .35em;overflow-wrap:anywhere}
+pre{padding:12px;overflow-x:auto;line-height:1.45}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:.8rem}
+.tw{overflow-x:auto}
+.tw table{min-width:720px}
+.note{font-size:.88rem;color:var(--mut)}
+dt{font-weight:600;margin-top:.8em}dd{margin:0}
+td.ok{box-shadow:inset 3px 0 var(--ok)}td.bad{box-shadow:inset 3px 0 var(--bad)}td.warn{box-shadow:inset 3px 0 var(--warn)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
+<h1>GGUF token ids differ from Hugging Face transformers? Find the cause</h1>
+<p class="lede"><strong>A correctly converted GGUF normally gives the same token ids as the Hugging Face tokenizer.</strong> llama.cpp b12899 gave the Hugging Face ids on all 708 reference strings of the 15 vocabularies in its own test set. When your ids differ, the cause is in the GGUF header or in the build, and it is usually one of seven things: a different vocabulary, a special token typed NORMAL, a missing <code>tokenizer.ggml.pre</code>, a wrong pre-tokenizer rule, NFC normalization that llama.cpp skips for BPE, a different BOS setting, or whitespace handling around special tokens. <a href="tokcheck.py">tokcheck.py</a> tokenizes the same strings on both sides, shows the first token that differs, and names the cause.</p>
+<p class="meta">Published 2026-12-01 &middot; llama-tokenize built from llama.cpp b12899 (2026-12-01) and b12738 (2026-11-25), CPU. References: <code>tokenizers</code> 0.23.3 with <code>transformers</code> 5.24.1, and the slow SentencePiece tokenizer of <code>transformers</code> 4.57.6. The Hugging Face tokenizers were rebuilt from llama.cpp's vocabulary files, because the machine could not reach huggingface.co (details under <a href="#method">How this was measured</a>). Issue states were read on 2026-12-01 &middot; tokcheck.py 1.0</p>
+<h2 id="causes">Why does a GGUF tokenize differently from the Hugging Face tokenizer?</h2>
+<p>Because the GGUF header says something different from the tokenizer files, or because the llama.cpp build implements one rule differently. The table lists the seven causes in the order to rule them out; the first column is the name tokcheck.py prints.</p>
+<div class="tw"><table>
+<thead><tr><th>Cause</th><th>What you see</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>vocab</code><br>The vocabulary is not the same</td><td>Different vocabulary size, or a different token text at the same id. Everything after it differs.</td><td>The GGUF was converted from another revision, or from a fine-tune or merge that added tokens.</td><td>Reconvert from the exact model directory you compare against.</td></tr>
+<tr><td><code>special-type</code><br>A special token is typed NORMAL</td><td>The token's text is split into pieces (<code>&lt;</code>, <code>|</code>, <code>im</code>, <code>_start</code> ...) even with special-token parsing on. Chat prompts reach the model as fragments, with no error.</td><td>llama.cpp only matches a token as a whole when its <code>tokenizer.ggml.token_type</code> is CONTROL (3), USER_DEFINED (4) or UNKNOWN (2). The converter writes NORMAL (1) when the token is missing from the added tokens of the directory it reads.</td><td>Reconvert from a directory whose <code>tokenizer.json</code> / <code>tokenizer_config.json</code> still list the token as an added token, or rewrite the type entries.</td></tr>
+<tr><td><code>pre-missing</code><br>No <code>tokenizer.ggml.pre</code></td><td>Contractions, runs of spaces, digits and punctuation split differently. The log says <code>missing pre-tokenizer type, using: 'default'</code> and <code>GENERATION QUALITY WILL BE DEGRADED!</code>.</td><td>A BPE GGUF made by an old or third-party converter. llama.cpp falls back to the <code>default</code> rule.</td><td>Reconvert, or write the name into a copy: <code>gguf-new-metadata in.gguf out.gguf --pre-tokenizer NAME</code>.</td></tr>
+<tr><td><code>pre-tokenizer</code><br>Wrong pre-tokenizer name, or a rule that differs in this build</td><td>Plain text without special tokens differs, usually only one kind: digits (<code>1234567</code>), whitespace before punctuation, or letters with combining marks.</td><td>The converter picks the name from a hash of the Hugging Face tokenizer's output (<code>chkhsh</code>). A hand-mapped hash, a newer <code>transformers</code> that tokenizes the probe text differently, or a regex bug in llama.cpp all end here.</td><td>Look up the <code>chkhsh</code> that tokcheck prints, fix the name in a copy, and update llama.cpp (see the table of fixes below).</td></tr>
+<tr><td><code>unicode-normalization</code><br>NFC normalization is skipped</td><td>Only text with decomposed characters differs: <code>e</code> + U+0301 stays two tokens where Hugging Face first composes it to <code>&eacute;</code>.</td><td>The tokenizer.json has an NFC normalizer. llama.cpp reads <code>tokenizer.ggml.normalizer.nfc</code> for Unigram vocabularies only. BPE text is tokenized as given, except <code>pre = raon</code>, where NFC is hard-coded (b12758 and later).</td><td>Normalize prompts before sending: <code>unicodedata.normalize("NFC", text)</code>.</td></tr>
+<tr><td><code>bos-eos</code><br>BOS / EOS are added differently</td><td>The ids differ only at the start or the end.</td><td><code>tokenizer.ggml.add_bos_token</code> is missing or wrong, or the pre-tokenizer name brings its own default: <code>llama-bpe</code> turns BOS on.</td><td>Set <code>add_bos_token</code> in the header; do not add BOS in the template as well.</td></tr>
+<tr><td><code>space-after-special / normalizer</code><br>Whitespace around special tokens, or the SentencePiece space prefix</td><td>Ids differ right after a special token, or every string differs in its first token.</td><td>Hugging Face decides per token (<code>lstrip</code> / <code>rstrip</code>) and per tokenizer (<code>legacy</code>, slow or fast). GGUF has no field for the per-token flags; llama.cpp hard-codes them for a few model families and uses <code>tokenizer.ggml.add_space_prefix</code> for the prefix.</td><td>Compare with the chat template applied, against the Hugging Face variant the model was trained with (<code>--slow</code>).</td></tr>
+</tbody></table></div>
+<h2 id="check">How do I check whether my GGUF tokenizes like the original model?</h2>
+<p>Run tokcheck.py with the GGUF, the original tokenizer and one way to reach llama.cpp. It exits 0 when every string gives the same ids, 1 on a mismatch, 2 when it could not run.</p>
+<pre><code>pip install transformers        # or only: pip install tokenizers, when --hf is a tokenizer.json
+curl -O https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/tokcheck.py
+
+# with the llama-tokenize binary from your llama.cpp build
+python tokcheck.py --gguf model.gguf --hf ./original-model --llama-tokenize ./build/bin/llama-tokenize
+
+# with a running llama-server that has the GGUF loaded
+python tokcheck.py --gguf model.gguf --hf Qwen/Qwen3-0.6B --server http://127.0.0.1:8080
+
+# header only (no llama.cpp needed): vocabulary, token types, chkhsh
+python tokcheck.py --gguf model.gguf --hf ./original-model --static</code></pre>
+<p>It tokenizes 37 fixed strings (words, whitespace runs, digits, code, non-Latin scripts and emoji), up to six of the model's own added tokens in 8 positions each (alone, glued to text, followed by one space, two spaces, a newline), and two strings with BOS/EOS enabled. Add your own prompts with <code>--text-file</code>. The GGUF reader is built in; the script only needs <code>transformers</code> or <code>tokenizers</code>. This is the output for a Qwen2 vocabulary whose <code>&lt;|im_start|&gt;</code> was changed to NORMAL:</p>
+<pre><code>tokcheck 1.0
+GGUF  ./qwen-im-start-normal.gguf
+HF    ./refs/qwen2 (transformers)
+  general.name           qwen2
+  tokenizer.ggml.model   gpt2
+  tokenizer.ggml.pre     qwen2
+  gguf_vocab             151936
+  hf_vocab               151936
+  added_tokens           7
+  chkhsh                 e636dc30a262dcc0d8c323492e32ae2b70728f4df7dfe9737d9f920a282b8aea
+[FAIL] header: 1 added token(s) are not CONTROL/USER_DEFINED in the GGUF: 151644 &#x27;&lt;|im_start|&gt;&#x27;=NORMAL
+[WARN] header: eos_token_id: GGUF 151643, Hugging Face 151645
+
+engine: llama-tokenize, 79 strings
+  words      6/6   same
+  space     11/11  same
+  digits     5/5   same
+  code       5/5   same
+  unicode    9/10  same   &lt;-- 1 differ
+      first: &#x27;é vs é&#x27;  (differs at token 0, looks like: unicode-normalization)
+        llama.cpp 68:&#x27;e&#x27; 53839:&#x27;Ìģ&#x27; 6165:&#x27;Ġvs&#x27; 3958:&#x27;ĠÃ©&#x27;
+        HF        963:&#x27;Ã©&#x27; 6165:&#x27;Ġvs&#x27; 3958:&#x27;ĠÃ©&#x27;
+  special   32/40  same   &lt;-- 8 differ
+      first: &#x27;&lt;|im_start|&gt;&#x27;  (differs at token 0, looks like: special-type)
+        llama.cpp 27:&#x27;&lt;&#x27; 91:&#x27;|&#x27; 318:&#x27;im&#x27; 4906:&#x27;_start&#x27; 91:&#x27;|&#x27; 29:&#x27;&gt;&#x27;
+        HF        151644:&#x27;&lt;|im_start|&gt;&#x27;
+  bos-eos    2/2   same
+
+RESULT: MISMATCH - likely causes, most specific first (fix the first one, then run again):
+  * special-type: A token the Hugging Face tokenizer treats as an added/special token is typed NORMAL in the GGUF, so llama.cpp never matches it as one token and splits its text into pieces. Chat templates then silently feed the model fragments. Fix the token_type entries (3 = CONTROL) or reconvert from a model directory whose tokenizer_config.json / tokenizer.json still lists the token under added tokens.
+  * unicode-normalization: The Hugging Face tokenizer normalises text to NFC before tokenizing (tokenizer.json &quot;normalizer&quot;), llama.cpp tokenizes the bytes as given. Only text with decomposed characters (a letter followed by a combining mark) is affected, and llama.cpp gives the Hugging Face ids once the input is NFC. Normalise prompts yourself: unicodedata.normalize(&#x27;NFC&#x27;, text).</code></pre>
+<p class="note">Tested here with <code>--llama-tokenize</code> (all results on this page). The <code>--server</code> path was run against a small relay that answers <code>/tokenize</code> with llama-tokenize's ids, not against llama-server itself; the request fields (<code>content</code>, <code>add_special</code>, <code>parse_special</code>) were checked against the server source in b12899. The llama-cpp-python path was not run. <code>--slow</code> loads the slow SentencePiece tokenizer and needs <code>transformers</code> 4.x.</p>
+<h2 id="faults">What does each cause look like in the token ids?</h2>
+<p>We injected one fault at a time into copies of llama.cpp's vocabulary files and ran tokcheck.py. Each fault moves a different group of strings, which is how the script tells them apart. b12899 and b12738 gave the same result in all 14 cases. In every Qwen2 case four placeholder ids (151665 to 151668) carry the names Qwen3 gives them, so that the vocabulary has added tokens that are not special.</p>
+<div class="tw"><table>
+<thead><tr><th>GGUF header</th><th>Strings that differ</th><th>First difference with the main cause</th><th>tokcheck.py says</th></tr></thead><tbody>
+<tr><td>Qwen2 vocabulary, nothing changed</td><td class="bad">unicode 1 of 10</td><td><code>e\u0301 vs \xe9</code><br>llama.cpp <code>68, 53839, 6165, 3958</code><br>HF <code>963, 6165, 3958</code></td><td><code>unicode-normalization</code></td></tr>
+<tr><td>Qwen2, <code>tokenizer.ggml.pre</code> removed</td><td class="bad">words 1 of 6, space 5 of 11, digits 1 of 5, code 5 of 5, unicode 1 of 10</td><td><code>I&#x27;ve been told he&#x27;s there, we&#x27;ll see</code><br>llama.cpp <code>40, 6, 586, 1012, 3229, 566, 6, 82, &hellip;</code><br>HF <code>40, 3003, 1012, 3229, 566, 594, 1052, 11, &hellip;</code></td><td><code>pre-missing</code>, <code>unicode-normalization</code></td></tr>
+<tr><td>Qwen2, <code>pre = default</code></td><td class="bad">words 1 of 6, space 5 of 11, digits 1 of 5, code 5 of 5, unicode 1 of 10</td><td><code>I&#x27;ve been told he&#x27;s there, we&#x27;ll see</code><br>llama.cpp <code>40, 6, 586, 1012, 3229, 566, 6, 82, &hellip;</code><br>HF <code>40, 3003, 1012, 3229, 566, 594, 1052, 11, &hellip;</code></td><td><code>pre-tokenizer</code>, <code>unicode-normalization</code></td></tr>
+<tr><td>Qwen2, <code>pre = llama-bpe</code></td><td class="bad">unicode 1 of 10, bos-eos 2 of 2</td><td><code>Hello world</code><br>llama.cpp <code>151643, 9707, 1879</code><br>HF <code>9707, 1879</code></td><td><code>unicode-normalization</code>, <code>bos-eos</code></td></tr>
+<tr><td>Qwen2, <code>&lt;|im_start|&gt;</code> typed NORMAL</td><td class="bad">unicode 1 of 10, special 8 of 40</td><td><code>&lt;|im_start|&gt;</code><br>llama.cpp <code>27, 91, 318, 4906, 91, 29</code><br>HF <code>151644</code></td><td><code>special-type</code>, <code>unicode-normalization</code></td></tr>
+<tr><td>Qwen2, <code>&lt;think&gt;</code> and <code>&lt;/think&gt;</code> typed NORMAL</td><td class="bad">unicode 1 of 10, special 16 of 48</td><td><code>&lt;think&gt;</code><br>llama.cpp <code>13708, 766, 29</code><br>HF <code>151667</code></td><td><code>special-type</code>, <code>unicode-normalization</code></td></tr>
+<tr><td>Qwen2, <code>add_bos_token = true</code></td><td class="bad">unicode 1 of 10, bos-eos 2 of 2</td><td><code>Hello world</code><br>llama.cpp <code>151643, 9707, 1879</code><br>HF <code>9707, 1879</code></td><td><code>unicode-normalization</code>, <code>bos-eos</code></td></tr>
+<tr><td>Qwen2, text of one token changed</td><td class="bad">words 2 of 6, unicode 1 of 10, bos-eos 1 of 2</td><td><code>Hello world</code><br>llama.cpp <code>39, 68, 75, 75, 78, 1879</code><br>HF <code>9707, 1879</code></td><td><code>vocab</code></td></tr>
+<tr><td>Llama 3 vocabulary, nothing changed</td><td class="ok">none</td><td></td><td>same ids</td></tr>
+<tr><td>Llama 3, <code>add_bos_token = true</code></td><td class="ok">none</td><td></td><td>same ids</td></tr>
+<tr><td>Llama 3, <code>add_bos_token = true</code> and <code>pre = smaug-bpe</code></td><td class="ok">none</td><td></td><td>same ids</td></tr>
+<tr><td>Llama 3, <code>add_bos_token = true</code> and <code>pre = qwen2</code></td><td class="bad">digits 4 of 5</td><td><code>1234567</code><br>llama.cpp <code>16, 17, 18, 19, 20, 21, 22</code><br>HF <code>4513, 10961, 22</code></td><td><code>pre-tokenizer</code></td></tr>
+<tr><td>Llama 2 SentencePiece vocabulary, nothing changed</td><td class="ok">none</td><td></td><td>same ids</td></tr>
+<tr><td>Llama 2 SentencePiece, <code>add_space_prefix = false</code></td><td class="bad">words 6 of 6, space 11 of 11, digits 5 of 5, code 5 of 5, unicode 10 of 10, special 21 of 24, bos-eos 2 of 2</td><td><code>Hello world</code><br>llama.cpp <code>10994, 3186</code><br>HF <code>15043, 3186</code></td><td><code>normalizer</code>, <code>space-after-special</code></td></tr>
+</tbody></table></div>
+<p>Four things in this table are easy to miss:</p>
+<ul>
+<li><strong>The unchanged Qwen2 file already differs on one string.</strong> The Hugging Face side normalizes to NFC (<code>Qwen2Tokenizer</code> in <code>transformers</code> sets an NFC normalizer) and llama.cpp does not: <code>e</code> + U+0301 is [68, 53839] in llama.cpp and [963] in Hugging Face. llama.cpp gave [963] once the input was NFC.</li>
+<li><strong>A wrong pre-tokenizer name can pass most tests.</strong> With BOS kept on by <code>add_bos_token</code>, <code>qwen2</code> on a Llama 3 vocabulary only changed strings with digits (<code>1234567</code>: seven tokens instead of three), and <code>smaug-bpe</code> changed none of our strings.</li>
+<li><strong>The pre-tokenizer name also sets defaults.</strong> <code>llama-bpe</code> on the Qwen2 vocabulary left the plain strings alone but turned BOS on, because that name sets <code>add_bos</code> and <code>ignore_merges</code> in llama.cpp.</li>
+<li><strong>A NORMAL-typed <code>&lt;think&gt;</code> fails only in prompts that contain it.</strong> The plain strings behave exactly as in the unchanged file, so a test without the tag does not see it.</li>
+</ul>
+<h2 id="fixes">Which llama.cpp builds fixed known tokenizer mismatches?</h2>
+<p>Three of the reports below are fixed in current builds and one fix is not merged yet. Three more are in the GGUF or in the converter's environment, so updating llama.cpp does not help, and one we could not reproduce. Build numbers were read from the llama.cpp git history (first tag that contains the fix commit).</p>
+<div class="tw"><table>
+<thead><tr><th>Model or tokenizer</th><th>Mismatch</th><th>Report</th><th>Status on 2026-12-01</th></tr></thead><tbody>
+<tr><td>Gemma 4</td><td><code>\n\n</code> became two tokens (107, 107); Hugging Face gives one (108)</td><td>PR <a href="https://github.com/ggml-org/llama.cpp/pull/21343">#21343</a></td><td>Fixed in b8648 (2026-04-03). The GGUF does not change; update llama.cpp.</td></tr>
+<tr><td>gpt-oss, Mistral NeMo and others (<code>pre</code> = gpt-4o, tekken, llama4, kanana2, talkie, minimax-m2)</td><td>Combining marks are split off their letters: Hindi <code>&#2342;&#2368;</code> gives [2587, 840] on gpt-oss, Hugging Face [25589]. The report counts 271 of 7,248 test strings.</td><td><a href="https://github.com/ggml-org/llama.cpp/issues/30787">#30787</a></td><td>The issue is still open, but commit d8d92973c (PR <a href="https://github.com/ggml-org/llama.cpp/pull/30845">#30845</a>) is in b11753 (2026-10-20) and later. Update llama.cpp and test again.</td></tr>
+<tr><td>Inkling 2</td><td><code>def f(*args, **kwargs):</code> differs because <code>ignore_merges</code> was off</td><td><a href="https://github.com/ggml-org/llama.cpp/issues/32798">#32798</a></td><td>Fixed in b12641 (2026-11-22) by PR <a href="https://github.com/ggml-org/llama.cpp/pull/32799">#32799</a>.</td></tr>
+<tr><td>Falcon-H1 (<code>pre = falcon-h1</code>)</td><td>Whitespace runs before punctuation: <code>a&nbsp;&nbsp;#</code> gives [588, 731, 731, 526], Hugging Face [588, 767, 526]. The report counts 190 of 676 non-empty lines.</td><td><a href="https://github.com/ggml-org/llama.cpp/issues/32953">#32953</a></td><td>Not fixed in b12899: the fix, PR <a href="https://github.com/ggml-org/llama.cpp/pull/33223">#33223</a>, is not in the history yet.</td></tr>
+<tr><td>Gemma 3 exported by Unsloth</td><td><code>&lt;start_of_turn&gt;</code> and <code>&lt;end_of_turn&gt;</code> (ids 105, 106) written as NORMAL, so the chat markers are split into pieces</td><td><a href="https://github.com/unslothai/unsloth/issues/5070">unsloth #5070</a></td><td>Reported with unsloth 2026.4.5 and transformers 5.5.0; the maintainers prepared a fix on a branch. Re-export with a version that includes it, or set the two types to 3.</td></tr>
+<tr><td>BitNet b1.58 2B4T official GGUF</td><td>No <code>tokenizer.ggml.pre</code>: a test sentence is 31 tokens instead of 29</td><td><a href="https://github.com/microsoft/BitNet/issues/684">BitNet #684</a></td><td>Open. The report's fix is <code>tokenizer.ggml.pre = llama-bpe</code>.</td></tr>
+<tr><td>DeepSeek and R1-Distill models converted with <code>transformers</code> 5.x</td><td>The pre-tokenizer hash changes, so the converter crashes or picks another name (R1-Distill-Llama as <code>smaug-bpe</code>, DeepSeek-V3 as <code>joyai-llm</code>)</td><td>PR <a href="https://github.com/ggml-org/llama.cpp/pull/31576">#31576</a> (draft)</td><td>Not merged as of b12899. llama.cpp's requirements pin <code>transformers==4.57.6</code>; convert with that version.</td></tr>
+<tr><td>Llama 2 / TinyLlama / Mistral 7B (SentencePiece)</td><td>One space after a special token: <code>&lt;/s&gt; XML</code> reported as [2, 259, 9165], Hugging Face [2, 29871, 6560]</td><td><a href="https://github.com/ggml-org/llama.cpp/issues/23840">#23840</a></td><td>We could not reproduce it with llama.cpp's own Llama 2 vocabulary file: b12738 and b12899 both give [2, 29871, 6560]. The report used a 2024 TinyLlama GGUF that we could not download here.</td></tr>
+</tbody></table></div>
+<p class="note">Token ids in this table are quoted from the reports; we did not have those models. For a pre-tokenizer hash the converter does not know (<code>BPE pre-tokenizer was not recognized</code>), see the <a href="/en/llama-cpp-pre-tokenizer-lookup/">chkhsh and pre-tokenizer lookup</a>.</p>
+<h2 id="byhand">How do I compare the two tokenizers by hand?</h2>
+<p>Give both sides the same bytes, switch BOS off on both, and keep special-token parsing on. These four details produce false mismatches (measured on b12899):</p>
+<ul>
+<li><code>llama-tokenize</code> processes escapes by default, also in files read with <code>-f</code>. A file with a literal backslash and <code>n</code> gave [64, 198, 65] (a newline); with <code>--no-escape</code> it gave [64, 1699, 65].</li>
+<li><code>llama-tokenize</code> adds BOS when the model asks for it. Use <code>--no-bos</code> and compare with <code>tokenizer.encode(text, add_special_tokens=False)</code>.</li>
+<li><code>llama-tokenize</code> ignores <code>--override-kv</code>. With <code>tokenizer.ggml.pre</code> removed, the ids were identical with and without <code>--override-kv tokenizer.ggml.pre=str:qwen2</code>. Writing the name into a copy with <code>gguf-new-metadata in.gguf out.gguf --pre-tokenizer qwen2</code> restored the Hugging Face ids.</li>
+<li>llama-server's <code>/tokenize</code> defaults to <code>add_special: false</code> and <code>parse_special: true</code> (server source, b12899).</li>
+</ul>
+<pre><code>printf '%s' "&lt;|im_start|&gt;user" &gt; t.txt
+llama-tokenize -m model.gguf -f t.txt --ids --no-bos --no-escape --log-disable
+python -c "from transformers import AutoTokenizer as A; print(A.from_pretrained('./original-model').encode(open('t.txt').read(), add_special_tokens=False))"</code></pre>
+<h2 id="method">How was this measured?</h2>
+<p>Everything ran on CPU with the real llama.cpp tokenizer code, and no model weights were involved. The method has three parts.</p>
+<ul>
+<li><strong>Reference set.</strong> llama.cpp ships 15 vocabulary-only GGUFs with input strings and the ids the original Hugging Face tokenizer produced for them (<code>models/ggml-vocab-*.gguf.inp</code> and <code>.out</code>). We ran llama-tokenize from b12899 and b12738 over all of them: 708 of 708 strings matched in each build.</li>
+<li><strong>Hugging Face side.</strong> The machine could not reach huggingface.co, so the reference tokenizers were rebuilt from those vocabulary files: Qwen2 and Llama 3 as <code>tokenizers</code> BPE pipelines (the vocabulary and merges are the real ones, the split regex was written by hand), Llama 2 as a SentencePiece model loaded by the slow <code>LlamaTokenizer</code> of <code>transformers</code> 4.57.6. Each rebuild reproduced all 47 lines of its <code>.out</code> file, and the two BPE rebuilds also reproduce the converter's hash for that tokenizer (<code>chkhsh</code> e636dc30&hellip; for qwen2 and 0ef9807a&hellip; for llama-bpe). The fast Llama 2 tokenizer rebuilt this way did not reproduce the <code>.out</code> file, so it was not used.</li>
+<li><strong>Fault injection.</strong> 14 header variants, each run once per build with tokcheck.py (28 runs of 63 to 87 strings; the number depends on how many added tokens the vocabulary has). One run is enough: tokenization is deterministic.</li>
+</ul>
+<p class="note">Not measured: real model files from the Hub, llama-server itself, llama-cpp-python, Ollama, and any effect on output quality. Scripts: <a href="repro/make_refs.py">make_refs.py</a>, <a href="repro/check_refs.py">check_refs.py</a>, <a href="repro/gguf_patch.py">gguf_patch.py</a>, <a href="repro/run_matrix.py">run_matrix.py</a>. Raw results: <a href="repro/results.jsonl">results.jsonl</a>, <a href="repro/inp_out.txt">inp_out.txt</a>.</p>
+<h2 id="faq">Questions people ask about GGUF tokenizer mismatches</h2>
+<dl>
+<dt>Why does my GGUF give different token ids than Hugging Face transformers?</dt><dd>A correct conversion normally gives the same ids: llama.cpp b12899 matched the Hugging Face ids on all 708 reference strings of the 15 vocabularies in its test set. When yours differ, the usual causes are a special token typed NORMAL in the GGUF, a missing or wrong tokenizer.ggml.pre, a BOS setting that differs, NFC normalization that llama.cpp does not apply to BPE vocabularies, or a llama.cpp build older than a tokenizer fix.</dd>
+<dt>How do I compare llama.cpp tokenization with the Hugging Face tokenizer?</dt><dd>Tokenize the same strings on both sides with special-token parsing on and BOS handled the same way, then find the first id that differs. tokcheck.py does this through llama-tokenize, llama-server /tokenize or llama-cpp-python (only the llama-tokenize path was tested against real llama.cpp), reads the GGUF header, and names the likely cause. By hand, use llama-tokenize -m model.gguf -f text.txt --ids --no-bos --no-escape and tokenizer.encode(text, add_special_tokens=False).</dd>
+<dt>Why is &lt;|im_start|&gt; or &lt;start_of_turn&gt; split into several tokens in llama.cpp?</dt><dd>Its token type in the GGUF is NORMAL. llama.cpp matches a token as a whole only when tokenizer.ggml.token_type is CONTROL, USER_DEFINED or UNKNOWN. In our test, changing &lt;|im_start|&gt; to NORMAL split it into six tokens in every prompt that contained it, with no warning. Reconvert from a model directory that still lists the token among its added tokens.</dd>
+<dt>Does --override-kv tokenizer.ggml.pre work with llama-tokenize?</dt><dd>No. In b12899 llama-tokenize accepts --override-kv but loads the model with default parameters, so the override is ignored and the ids do not change. To test another pre-tokenizer name, write it into a copy of the file with gguf-new-metadata in.gguf out.gguf --pre-tokenizer NAME; in our test that restored the Hugging Face ids.</dd>
+<dt>Does llama.cpp apply the tokenizer&#x27;s NFC normalizer?</dt><dd>Only for Unigram vocabularies, through the tokenizer.ggml.normalizer.nfc key (b11612 and later), and for the BPE pre-tokenizer raon, where it is hard-coded (b12758 and later). Other BPE vocabularies are tokenized as given. With the Qwen2 vocabulary, e followed by U+0301 gave [68, 53839] in llama.cpp and [963] on the Hugging Face side, where Qwen2Tokenizer applies NFC; after normalizing the input to NFC, llama.cpp gave the same ids.</dd>
+<dt>Does a tokenizer mismatch change output quality?</dt><dd>It can. Two reports measured it: with the BitNet b1.58 2B4T GGUF that lacks tokenizer.ggml.pre, WikiText-2 perplexity was 16.74 against 14.963 with the pre-tokenizer set (BitNet issue 684), and llama.cpp issue 7476 measured about 15.5 against 6.2 on an old TinyLlama GGUF. We did not measure quality ourselves.</dd>
+</dl>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/en/llama-cpp-pre-tokenizer-lookup/">llama.cpp pre-tokenizer lookup</a>: every <code>chkhsh</code> and pre-tokenizer name, and the first build that knows it.</li>
+<li><a href="/en/generation-stop-tokens-check/">Why a model does not stop generating</a>: which tokens each engine stops on.</li>
+<li><a href="/en/gguf-redownload-check/">Do I need to re-download this GGUF?</a>: what changed between two uploads of the same file.</li>
+<li><a href="/en/gguf-embedding-rerank-parity-check/">Embeddings differ from sentence-transformers</a>: the same kind of check for vectors and rerank scores.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>llama.cpp b12899: <a href="https://github.com/ggml-org/llama.cpp/blob/b12899/src/llama-vocab.cpp">src/llama-vocab.cpp</a> (special-token cache, pre-tokenizer names and their defaults, NFC comment), <a href="https://github.com/ggml-org/llama.cpp/blob/b12899/tools/tokenize/tokenize.cpp">tools/tokenize/tokenize.cpp</a>, <a href="https://github.com/ggml-org/llama.cpp/blob/b12899/tools/server/server-context.cpp">tools/server/server-context.cpp</a>, <a href="https://github.com/ggml-org/llama.cpp/blob/b12899/conversion/base.py">conversion/base.py</a> (<code>get_vocab_base_pre</code>), <a href="https://github.com/ggml-org/llama.cpp/blob/b12899/gguf-py/gguf/scripts/gguf_new_metadata.py">gguf_new_metadata.py</a>, <a href="https://github.com/ggml-org/llama.cpp/tree/b12899/models">models/</a> (vocabulary files), <a href="https://github.com/ggml-org/llama.cpp/blob/b12899/requirements/requirements-convert_legacy_llama.txt">requirements</a></li>
+<li>llama.cpp commits: <a href="https://github.com/ggml-org/llama.cpp/commit/b069b10ab">b069b10ab</a> (Gemma 4), <a href="https://github.com/ggml-org/llama.cpp/commit/d8d92973c">d8d92973c</a> (combining marks), <a href="https://github.com/ggml-org/llama.cpp/commit/d2bceda3d">d2bceda3d</a> (Inkling 2), <a href="https://github.com/ggml-org/llama.cpp/commit/10da8c463">10da8c463</a> (NFC for Unigram), <a href="https://github.com/ggml-org/llama.cpp/commit/98f870c22">98f870c22</a> (SentencePiece prefix, b12751)</li>
+<li>transformers v5.24.1: <a href="https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/qwen2/tokenization_qwen2.py">tokenization_qwen2.py</a> (NFC normalizer)</li>
+<li>Reports: llama.cpp <a href="https://github.com/ggml-org/llama.cpp/issues/23840">#23840</a>, <a href="https://github.com/ggml-org/llama.cpp/issues/30787">#30787</a>, <a href="https://github.com/ggml-org/llama.cpp/issues/32798">#32798</a>, <a href="https://github.com/ggml-org/llama.cpp/issues/32953">#32953</a>, <a href="https://github.com/ggml-org/llama.cpp/issues/7476">#7476</a>, PR <a href="https://github.com/ggml-org/llama.cpp/pull/21343">#21343</a>, PR <a href="https://github.com/ggml-org/llama.cpp/pull/31576">#31576</a>, PR <a href="https://github.com/ggml-org/llama.cpp/pull/33223">#33223</a>; <a href="https://github.com/unslothai/unsloth/issues/5070">unsloth #5070</a>; <a href="https://github.com/microsoft/BitNet/issues/684">BitNet #684</a></li>
+</ul>
+</main>
+</body>
+</html>
