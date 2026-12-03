@@ -24,6 +24,16 @@ a{color:var(--acc)}
 <h1>Answers for LLM inference engineers</h1>
 <p>Each page answers one question people who run inference servers keep asking, with a tool, a table or a test you can use, and the primary sources behind it.</p>
 <article class="card">
+<h2><a href="llm-benchmark-client-overhead-check/">Is my LLM benchmark client the bottleneck? Measured client overhead</a></h2>
+<p>How much time to first token <code>vllm bench serve</code>, guidellm, aiperf, <code>AsyncOpenAI</code> and httpx add, and how much of the requested concurrency they really keep in flight, measured on one CPU core against a fixed-latency mock. Includes <code>clientcheck.py</code>, a mock OpenAI server that reports the TTFT and concurrency it really delivered, so you can test your own load generator.</p>
+<p class="meta">Published 2026-12-03</p>
+</article>
+<article class="card">
+<h2><a href="perplexity-bits-per-byte-check/">Perplexity to bits per byte: comparing models that use different tokenizers</a></h2>
+<p>Bits per byte = ln(PPL) x tokens scored / (ln 2 x bytes they cover). A converter, plus <code>ppl2bpb.py</code>, which works out the exact token and byte counts of a <code>llama-perplexity</code> run (it scores only the second half of each chunk). Checked against PyTorch in 10 runs; also why OpenAI's log-perplexity of 0.8 is not comparable with your number.</p>
+<p class="meta">Published 2026-12-02</p>
+</article>
+<article class="card">
 <h2><a href="gguf-tokenizer-parity-check/">GGUF token ids differ from Hugging Face transformers? Find the cause</a></h2>
 <p>A correct GGUF normally gives the same token ids as the Hugging Face tokenizer. Seven causes when it does not (a special token typed NORMAL, a missing <code>tokenizer.ggml.pre</code>, skipped NFC, BOS), the llama.cpp builds that fixed known mismatches, and <code>tokcheck.py</code>, which finds the first differing token and names the cause.</p>
 <p class="meta">Published 2026-12-01</p>

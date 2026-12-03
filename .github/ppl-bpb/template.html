@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<script type="application/ld+json">{{LD}}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#62605a;--line:#dcd9d1;--card:#fff;--acc:#0b6b5d;--warn:#a4500a;--bad:#a12a2a;--ok:#1d6b34;--code:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--mut:#a3a097;--line:#35332e;--card:#1e1e1b;--acc:#58c2b0;--warn:#e0a060;--bad:#ef8a8a;--ok:#7fd096;--code:#262521}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .4em;overflow-wrap:anywhere}
+h2{font-size:1.25rem;margin:2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .3em}
+a{color:var(--acc)}
+p,li,dd{max-width:74ch;overflow-wrap:break-word}
+dt{font-weight:600;margin-top:.9em}
+dd{margin-left:0}
+.lede{font-size:1.05rem}
+.meta{color:var(--mut);font-size:.85rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+code,pre{background:var(--code);border-radius:4px}
+code{padding:.1em .35em;overflow-wrap:anywhere}
+pre{padding:12px;overflow-x:auto;line-height:1.45}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:.8rem}
+.tw{overflow-x:auto}
+.tw table{min-width:760px}
+.note{font-size:.88rem;color:var(--mut)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:14px 0}
+.tool label{display:block;font-weight:600;font-size:.9rem;margin:.6em 0 .2em}
+.tool select,.tool input{width:100%;max-width:100%;padding:7px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg);font-size:.95rem}
+.tool button{padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--acc);font-size:.88rem;cursor:pointer;margin:4px 6px 0 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+#out{margin-top:12px}
+#out table{font-size:.95rem}
+#out td:first-child{font-weight:600}
+#out .big td{font-size:1.1rem;color:var(--acc)}
+#out .err{color:var(--bad);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
+<h1>{{H1}}</h1>
+
+<p class="lede"><strong>Bits per byte = ln(perplexity) &times; tokens scored &divide; (ln&nbsp;2 &times; UTF-8 bytes those tokens cover).</strong> Perplexity and &ldquo;loss&rdquo; are per token, so they change when the tokenizer changes; bits per byte does not. On the same {{KB}}&nbsp;kB of Python source, three toy models scored perplexity {{A_PPL}}, {{B_PPL}} and {{C_PPL}} with <code>llama-perplexity</code>, a {{SPREAD}}&times; spread, yet their bits per byte were {{A_BPB}}, {{B_BPB}} and {{C_BPB}}: the model with the lowest perplexity was the worst of the three. The catch with llama.cpp is that <code>llama-perplexity</code> prints neither count you need. It scores only the second half of each chunk and drops the tail of the file, {{SHARE_MIN}} to {{SHARE_MAX}} of the text in the runs below. The calculator on this page does the arithmetic, and <a href="ppl2bpb.py"><code>ppl2bpb.py</code></a> works out the exact counts for a llama.cpp run. A figure such as OpenAI's &ldquo;log-perplexity below 0.8&rdquo; cannot be compared with yours either way: it is per token, on a private dataset, with the log base and the tokenizer not stated.</p>
+<p class="meta">Published {{PUBLISHED}} &middot; llama.cpp {{TAG}} &middot; 10 <code>llama-perplexity</code> runs on CPU, each recomputed in PyTorch &middot; toy models only, no real model was measured</p>
+
+<h2 id="tool">Convert a perplexity or a loss to bits per byte</h2>
+<p>Enter the number you have and how much text it covers. Everything is computed in your browser.</p>
+<div class="tool">
+<div class="row2">
+<div><label for="unit">The number I have is</label>
+<select id="unit">
+<option value="ppl">a perplexity (llama.cpp &ldquo;Final estimate: PPL&rdquo;)</option>
+<option value="nats">a loss in nats per token (natural log; PyTorch cross-entropy)</option>
+<option value="bits">bits per token (log base 2)</option>
+<option value="log10">a log-perplexity in base 10</option>
+</select></div>
+<div><label for="val">Value</label><input id="val" inputmode="decimal" autocomplete="off"></div>
+</div>
+<label for="size">The text it was measured on</label>
+<select id="size">
+<option value="counts">I know the tokens scored and the bytes they cover (exact)</option>
+<option value="llama">llama-perplexity run: I know the tokens in the file, the file size and -c (close estimate)</option>
+<option value="bpt">I only know the tokenizer: use bytes per token (rough)</option>
+</select>
+<div id="g-counts" class="row2">
+<div><label for="tok">Tokens scored</label><input id="tok" inputmode="numeric" autocomplete="off"></div>
+<div><label for="byt">UTF-8 bytes those tokens cover</label><input id="byt" inputmode="numeric" autocomplete="off"></div>
+</div>
+<div id="g-llama">
+<div class="row2">
+<div><label for="ttok">Tokens in the whole file (<code>llama-tokenize --no-escape --no-parse-special</code>)</label><input id="ttok" inputmode="numeric" autocomplete="off"></div>
+<div><label for="fbyt">File size in bytes</label><input id="fbyt" inputmode="numeric" autocomplete="off"></div>
+</div>
+<div class="row2">
+<div><label for="nctx">Context size <code>-c</code> (default 512)</label><input id="nctx" inputmode="numeric" autocomplete="off" value="512"></div>
+<div><label for="chunks"><code>--chunks</code> (leave empty for all)</label><input id="chunks" inputmode="numeric" autocomplete="off"></div>
+</div>
+</div>
+<div id="g-bpt" class="row2">
+<div><label for="preset">Tokenizer (measured on Python source, see below)</label><select id="preset"></select></div>
+<div><label for="bpt">Bytes per token</label><input id="bpt" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div>
+<button type="button" id="ex1">Example: a llama-perplexity run from this page</button>
+<button type="button" id="ex2">Example: what 0.8 would mean in nats, with o200k_base on code</button>
+</div>
+<div id="out"></div>
+</div>
+<p class="note">Formulas: nats per token = ln(PPL) = bits per token &times; ln&nbsp;2 = log<sub>10</sub> value &times; ln&nbsp;10. Bits per byte = nats per token &times; tokens &divide; (ln&nbsp;2 &times; bytes). Byte perplexity = 2<sup>bits per byte</sup>. The llama-perplexity mode counts the scored tokens exactly (chunks = floor(tokens &divide; c), each scoring c &minus; 1 &minus; floor(c &divide; 2) tokens) and assumes the scored half has the same bytes per token as the whole file; that assumption was within {{MAX_SHORT}} of the exact figure in the nine full runs below. The bytes-per-token mode depends on the text: the presets are for Python source and are wrong for prose.</p>
+
+<h2 id="formula">How do I convert perplexity to bits per byte?</h2>
+<p>Take the natural log of the perplexity, multiply by the number of tokens that were scored, and divide by ln&nbsp;2 and by the UTF-8 bytes those tokens cover. The first step undoes the exponential (perplexity is e to the average loss per token), the second gives the total information in the text, and the last expresses it per byte, a unit no tokenizer can change.</p>
+<pre><code>nats per token  = ln(PPL)                      # the "loss"; also called log-perplexity
+bits per token  = ln(PPL) / ln 2
+total bits      = bits per token * tokens scored
+bits per byte   = total bits / bytes covered by the scored tokens
+byte perplexity = 2 ** bits per byte           # = exp(total nats / bytes)</code></pre>
+<p>Worked example from the runs below (Toy B, <code>-c 512</code>): PPL {{EX_PPL}} is {{EX_NATS}} nats or {{EX_BITS}} bits per token. Over {{EX_TOK}} scored tokens that is about {{EX_TOTAL}} bits, and those tokens cover {{EX_BYTES}} bytes, so the model needs <strong>{{EX_BPB}} bits per byte</strong>. Bits per character is the same sum divided by characters; for ASCII-heavy text such as code the two are nearly equal, and for CJK text they differ by about a factor of three.</p>
+
+<h2 id="tokenizers">Why can't I compare perplexity between models with different tokenizers?</h2>
+<p>Because the average is taken over tokens, and each tokenizer cuts the same text into a different number of tokens. A tokenizer with short tokens gives the model many easy predictions and a low perplexity; one with long tokens gives fewer, harder predictions and a high perplexity, for the same total information.</p>
+<p>The evaluation text here is {{BYTES}} bytes of Python (20 files of CPython 3.14.0's <code>Lib/</code>). The GPT-2 vocabulary splits it into {{GPT2_TOK}} tokens ({{GPT2_BPT}} bytes each, largely because it spends one token on every space of indentation), the Llama&nbsp;3 vocabulary into {{L3_TOK}} ({{L3_BPT}} bytes each):</p>
+<div class="tw"><table>
+<thead><tr><th>Tokenizer</th><th>Tokens for the text</th><th>Bytes per token</th><th>Tokens if <code>llama-tokenize</code> runs with its defaults (difference)</th></tr></thead>
+<tbody>
+{{TOK_TABLE}}
+</tbody></table></div>
+<p>Three toy language models, one per llama.cpp vocabulary, were trained for about four minutes each on the other 133 files and measured with <code>llama-perplexity</code> at its default context of 512:</p>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th>Bytes per scored token</th><th>Perplexity</th><th>Rank by perplexity</th><th>Nats per token</th><th>Bits per token</th><th>Bits per byte</th><th>Rank by bits per byte</th></tr></thead>
+<tbody>
+{{TOY_TABLE}}
+</tbody></table></div>
+<p>Ranked by perplexity, Toy A looks about three times better than Toy B and {{SPREAD}} times better than Toy C. Ranked by bits per byte it is the worst of the three. Nothing about the models changed between the two columns, only the unit. The toys are small on purpose (they are here to check the arithmetic, and at this context size all three compress worse than gzip), so read the table as a demonstration of the unit, not as a result about these tokenizers.</p>
+<p>Context size moves perplexity too: Toy A scores {{A128}} at <code>-c 128</code>, {{A_PPL}} at 512 and {{A1024}} at 1024 on the same file. (These toys were trained on 128-token windows, so they get worse with longer chunks; real models usually get better.) Compare runs only when the text and <code>-c</code> are the same.</p>
+
+<h2 id="llama">Which tokens does llama-perplexity actually score?</h2>
+<p>Only the second half of every chunk: with the default <code>-c 512</code>, 255 tokens out of each 512, and nothing from the tail of the file that does not fill a chunk. So the perplexity it prints describes roughly half of your text, and the byte count to divide by is the bytes of those tokens, not the file size.</p>
+<p>From <code>tools/perplexity/perplexity.cpp</code> at {{TAG}}:</p>
+<ul>
+<li>The whole file is tokenized once, with BOS in front if the vocabulary adds one. The tool needs at least 2 &times; c tokens.</li>
+<li>Chunks = floor(tokens &divide; c). Each chunk is evaluated on its own with an empty cache; its first token is replaced by BOS when the vocabulary adds BOS.</li>
+<li>Scored tokens are positions c/2 + 1 to c &minus; 1 of each chunk: c &minus; 1 &minus; floor(c/2) per chunk. The first half is context only.</li>
+<li><code>-f</code> drops one trailing newline, and the tool turns escape processing off (<code>params.escape = false</code>). <code>llama-tokenize</code> processes escapes and parses special tokens by default, so on text with <code>\n</code> or <code>\t</code> written out (any source code) it reports a different count: {{ESC_MIN}} to {{ESC_MAX}} fewer tokens on this text. Use <code>llama-tokenize --no-escape --no-parse-special</code>.</li>
+<li><code>--ppl-output-type 1</code> prints one line per chunk with the running perplexity, the running mean in nats per token and its standard error (last line of an 8-chunk test run: <code>{{T1_PPL}}  {{T1_NATS}}  {{T1_SE}}</code>), which saves taking the log yourself.</li>
+</ul>
+<p>To check that reading, each run was recomputed in PyTorch from the original checkpoint in float64, scoring exactly those positions. All nine perplexities agree with llama.cpp's (F32 GGUF) to within {{RELPCT}}:</p>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th><code>-c</code></th><th>Chunks</th><th>Tokens scored</th><th>Bytes covered</th><th>Share of the text</th><th>PPL, llama-perplexity</th><th>PPL, PyTorch</th><th>Bits per byte (exact)</th><th>Whole-file shortcut (error)</th></tr></thead>
+<tbody>
+{{RUNS_TABLE}}
+</tbody></table></div>
+<p>The last column is what you get by dividing by the whole file instead: ln(PPL) &times; all tokens &divide; (ln&nbsp;2 &times; file bytes). When the run covers the whole file the scored half is a fair sample and the shortcut was off by at most {{MAX_SHORT}} here. It breaks when the run is partial: with <code>--chunks 40</code> at <code>-c 256</code> the scored tokens were {{P_SHARE}} of the text, and the shortcut gave {{P_SHORT}} against an exact {{P_EXACT}} bits per byte ({{P_ERR}}).</p>
+
+<h3 id="script">ppl2bpb.py: the exact conversion for a llama.cpp run</h3>
+<p><a href="ppl2bpb.py" download>ppl2bpb.py</a> (Python 3.8+, standard library only) tokenizes the file with <code>llama-tokenize</code> the way <code>llama-perplexity</code> does, replays the chunking, adds up the bytes of the scored tokens and prints every unit.</p>
+<pre><code># run llama-perplexity and convert (arguments after -- go to llama-perplexity)
+python ppl2bpb.py --bin-dir llama.cpp/build/bin -m model.gguf -f text.txt -c 512 -- -ngl 99
+
+# convert a perplexity you already measured with the same -f and -c
+python ppl2bpb.py --bin-dir llama.cpp/build/bin -m model.gguf -f text.txt -c 512 --ppl 7.4213
+
+# arithmetic only
+python ppl2bpb.py --ppl 7.4213 --tokens 91290 --bytes 372100</code></pre>
+<p class="note">It stops if <code>llama-perplexity</code> reports a different number of chunks than it expects, which is how a build with different chunking would show up. Runs with <code>--ppl-stride</code> use another window and are not supported.</p>
+
+<h2 id="openai">Can I compare my model with OpenAI's log-perplexity of 0.8?</h2>
+<p>No. The numbers in OpenAI's &ldquo;Perplexity and Intelligence&rdquo; post (2026-11-22) are per-token losses on a dataset nobody else has, and the post does not say which log base, tokenizer or context length they use. Converting your own result to bits per byte fixes the tokenizer problem but not the other two.</p>
+<div class="tw"><table>
+<thead><tr><th>What you would need</th><th>What the post says</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>The evaluation text</td><td>Held-out data &ldquo;sourced from our internal codebase&rdquo;, a fixed snapshot; not published</td><td>Loss depends on the text more than on anything else. In the Pile paper the same GPT-3 davinci scores 0.7177 bits per byte on the whole Pile and {{PILE_DAVINCI_GH}} on its GitHub part.</td></tr>
+<tr><td>The log base</td><td>&ldquo;the <em>log</em> of perplexity, also called <em>cross-entropy loss</em>&rdquo;; no base given</td><td>Training code normally reports the natural log, but base 2 would make every value 31% smaller in nats and base 10 would make it 2.3 times larger.</td></tr>
+<tr><td>The tokenizer</td><td>Not stated</td><td>A per-token value turns into bits per byte only through bytes per token. OpenAI's public tokenizers differ little on Python source ({{CL100K}} bytes per token for cl100k_base, {{O200K}} for o200k_base here), but the one behind the chart is unknown.</td></tr>
+<tr><td>Context length and checkpoint</td><td>No context length given; the post speaks of comparing &ldquo;base models&rdquo;</td><td>Context length changes the loss (see the <code>-c</code> comparison above), and a chat-tuned checkpoint is not the base model.</td></tr>
+</tbody></table></div>
+<p>To see what the choice of base alone does, here are the post's values turned into bits per byte under each reading, assuming o200k_base and text that tokenizes like the Python source used on this page ({{O200K}} bytes per token). This is an illustration of the units, not an estimate of OpenAI's models:</p>
+<div class="tw"><table>
+<thead><tr><th>Value in the post</th><th>As printed</th><th>Bits per byte if it is in nats</th><th>if it is in bits</th><th>if it is base 10</th></tr></thead>
+<tbody>
+{{WHATIF_TABLE}}
+</tbody></table></div>
+<p>What you can do with your own model is measure it and a reference model on the same public text and report bits per byte for both.</p>
+
+<h2 id="good">What is a good bits-per-byte number?</h2>
+<p>It depends on the text, so the useful anchors are other things measured on the same text. A general-purpose compressor is the cheapest one: a model that cannot beat <code>xz</code> or <code>bzip2</code> on your text has not learned much about it.</p>
+<div class="tw"><table>
+<thead><tr><th>On the {{KB}} kB of Python source used here</th><th>Bits per byte</th><th>How</th></tr></thead>
+<tbody>
+{{COMP_TABLE}}
+</tbody></table></div>
+<p>At <code>-c 512</code> the toys need {{B_BPB}} to {{A_BPB}} bits per byte, more than gzip's {{GZ}} on the whole text; they have two layers and a few minutes of training. For real models, the Pile paper (2021) reports bits per byte for GPT-2 and GPT-3 on its test set (Table 2, one tenth of the test data):</p>
+<div class="tw"><table>
+<thead><tr><th>Text</th>{{PILE_HEAD}}</tr></thead>
+<tbody>
+{{PILE_TABLE}}
+</tbody></table></div>
+<p class="note">Those rows are on the Pile's text, not on the Python files used here, so they are not comparable with the table above.</p>
+
+<h2 id="others">How do I get bits per byte from lm-eval or llama-server?</h2>
+<p>lm-eval already prints it for rolling-likelihood tasks, and llama-server cannot give you the per-token likelihood of a prompt through <code>/v1/completions</code>, so for GGUF models use <code>llama-perplexity</code> and convert.</p>
+<ul>
+<li><strong>lm-eval</strong>: tasks with <code>output_type: loglikelihood_rolling</code> (for example <code>wikitext</code>) report <code>word_perplexity</code>, <code>byte_perplexity</code> and <code>bits_per_byte</code>. The aggregation is &minus;&Sigma;&nbsp;log-likelihood &divide; &Sigma;&nbsp;bytes &divide; ln&nbsp;2, with the bytes of each document counted from its UTF-8 text (<code>lm_eval/api/metrics.py</code>, read at commit <code>d6de816</code>, version 0.4.14.dev0).</li>
+<li><strong>llama-server</strong> ({{TAG}}): a <code>/v1/completions</code> request with <code>"echo": true</code> is rejected with &ldquo;Only no echo is supported&rdquo; (<code>tools/server/server-common.cpp</code>), so the usual echo-plus-logprobs trick does not work there.</li>
+<li><strong>Anything else that gives you per-token log-probabilities</strong>: sum the negative log-likelihoods of the tokens you scored, and divide by the bytes of exactly those tokens (not of the prompt including context you did not score).</li>
+</ul>
+<p>An alternative that stays in token units is to rescale every model to one reference tokenizer's token count, as the &ldquo;weighted perplexity benchmark&rdquo; write-up does; it is the same total log-likelihood divided by a different constant.</p>
+
+<h2 id="method">How was this measured?</h2>
+<p>Everything ran on 2 CPU cores on {{PUBLISHED}} with llama.cpp {{TAG}} (commit <code>{{COMMIT}}</code>) built from source.</p>
+<ul>
+<li><strong>Text</strong>: CPython v3.14.0 <code>Lib/*.py</code>, sorted; every 8th file (20 files, {{BYTES}} bytes after the trailing newline is dropped) is the evaluation text, the other 133 files are training text.</li>
+<li><strong>Models</strong>: three 2-layer causal language models (one GPT-2-style, two Llama-style) using the vocabularies shipped in llama.cpp's <code>models/ggml-vocab-*.gguf</code>, trained from scratch for 255 seconds each, converted with <code>convert_hf_to_gguf.py --outtype f32</code>.</li>
+<li><strong>Runs</strong>: <code>llama-perplexity -f test.txt -c {128,512,1024}</code> for each model (9 runs) plus one <code>--chunks 40</code> run and one <code>--ppl-output-type 1</code> run. Each of the first ten was recomputed in PyTorch (float64) from the token ids that <code>llama-tokenize</code> produced.</li>
+<li><strong>Tokenizer counts</strong>: llama.cpp vocabularies with <code>llama-tokenize</code>; cl100k_base and o200k_base with tiktoken 0.14.0, using the encoding files bundled in the litellm 1.112.0 wheel (tiktoken verifies their hashes).</li>
+<li><strong>Compressors</strong>: Python's <code>gzip</code>, <code>bz2</code>, <code>lzma</code> and the <code>zstandard</code> package on the whole evaluation text.</li>
+</ul>
+<p>The scripts that produce every number, and the test that runs this page's calculator against them, are in the <a href="https://github.com/erimaki-kobo/erimaki-kobo.github.io/tree/main/.github/ppl-bpb">site repository</a>.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>No real model was measured: the test machine has no GPU and could not download model weights. The token accounting does not depend on the weights, but the bits-per-byte values of the toys say nothing about real models.</li>
+<li>The chunking rules were read and tested at {{TAG}} only. <code>ppl2bpb.py</code> checks the chunk count against the tool's own log, which would catch a change in chunking but not a change in which positions are scored.</li>
+<li><code>--ppl-stride</code>, <code>--kl-divergence</code> and the multiple-choice modes are not covered.</li>
+<li>The bytes-per-token presets come from one kind of text (Python source). Prose, other programming languages and non-English text give different values.</li>
+<li>The OpenAI section relies on the post as published on 2026-11-22; if OpenAI later states the base or tokenizer, the table of open questions is out of date.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<dl>
+{{FAQ_HTML}}
+</dl>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/en/japanese-tokenizer-efficiency/">How many tokens per character Japanese text costs in 18 tokenizers</a></li>
+<li><a href="/en/engine-logprob-parity-check/">How far vLLM and llama.cpp logprobs may differ from Transformers</a></li>
+<li><a href="/en/gguf-tokenizer-parity-check/">Checking a GGUF's token ids against the Hugging Face tokenizer</a></li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>llama.cpp {{TAG}}: <a href="https://github.com/ggml-org/llama.cpp/blob/{{TAG}}/tools/perplexity/perplexity.cpp">tools/perplexity/perplexity.cpp</a>, <a href="https://github.com/ggml-org/llama.cpp/blob/{{TAG}}/tools/perplexity/README.md">its README</a> (&ldquo;perplexity is <strong>not</strong> directly comparable between models, especially if they use different tokenizers&rdquo;), <a href="https://github.com/ggml-org/llama.cpp/blob/{{TAG}}/tools/tokenize/tokenize.cpp">tools/tokenize/tokenize.cpp</a>, <a href="https://github.com/ggml-org/llama.cpp/blob/{{TAG}}/tools/server/server-common.cpp">tools/server/server-common.cpp</a></li>
+<li>lm-evaluation-harness: <a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/lm_eval/api/metrics.py">lm_eval/api/metrics.py</a> and <a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/wikitext/preprocess_wikitext.py">tasks/wikitext/preprocess_wikitext.py</a></li>
+<li>OpenAI, <a href="https://openai.com/index/perplexity-and-intelligence/">Perplexity and Intelligence</a> (2026-11-22), and its <a href="https://news.ycombinator.com/item?id=50601525">Hacker News discussion</a>, where the tokenizer question and bits per byte come up</li>
+<li>Gao et al., <a href="https://arxiv.org/abs/2101.00027">The Pile: An 800GB Dataset of Diverse Text for Language Modeling</a> (2021), Table 2</li>
+<li><a href="https://www.lesswrong.com/posts/csNk8ECk9SiKHkw35/the-weighted-perplexity-benchmark-tokenizer-normalized">The weighted perplexity benchmark</a> (LessWrong, 2025): perplexity normalized to one reference tokenizer, measured with llama.cpp</li>
+<li><a href="https://github.com/python/cpython/tree/v3.14.0/Lib">CPython v3.14.0 Lib/</a> (the text), <a href="https://github.com/openai/tiktoken">tiktoken</a>, <a href="https://pypi.org/project/litellm/1.112.0/">litellm 1.112.0</a> (bundled encoding files)</li>
+</ul>
+</main>
+<script>
+"use strict";
+var PRESETS = {{PRESETS}};
+var EX = {{EXJS}};
+var LN2 = Math.LN2, LN10 = Math.LN10;
+function num(s) { s = String(s == null ? "" : s).replace(/[,\s_]/g, ""); if (s === "") return NaN; return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? parseFloat(s) : NaN; }
+function toNats(v, unit) {
+  if (unit === "ppl") return v >= 1 ? Math.log(v) : NaN;
+  if (unit === "nats") return v;
+  if (unit === "bits") return v * LN2;
+  if (unit === "log10") return v * LN10;
+  return NaN;
+}
+function llamaCounts(tokens, nctx, chunks) {
+  var n = Math.floor(tokens / nctx), per = nctx - 1 - Math.floor(nctx / 2);
+  if (chunks >= 0 && chunks < n) n = chunks;
+  return {enough: tokens >= 2 * nctx, n_chunk: n, per_chunk: per, scored: n * per};
+}
+// o: {unit, value, size: "counts"|"llama"|"bpt", tokens, bytes, total_tokens, file_bytes, n_ctx, chunks, bpt}
+function convert(o) {
+  var v = o.value, nats;
+  if (!isFinite(v)) return {ok: false, err: "Enter the value."};
+  if (o.unit === "ppl" && v < 1) return {ok: false, err: "A perplexity cannot be below 1. If this is a loss, change the first field."};
+  if (v < 0) return {ok: false, err: "A loss cannot be negative."};
+  nats = toNats(v, o.unit);
+  if (!isFinite(nats) || nats > 700) return {ok: false, err: "That value is too large to be a per-token loss or perplexity."};
+  var r = {ok: true, nats: nats, ppl: Math.exp(nats), bits_token: nats / LN2, log10: nats / LN10, size: o.size};
+  if (o.size === "counts") {
+    if (!(o.tokens > 0) || !(o.bytes > 0)) { r.partial = "Enter the tokens scored and the bytes they cover to get bits per byte."; return r; }
+    r.tokens = o.tokens; r.bytes = o.bytes; r.bpt = o.bytes / o.tokens;
+  } else if (o.size === "llama") {
+    var c = o.n_ctx;
+    if (!(o.total_tokens > 0) || !(o.file_bytes > 0) || !(c >= 2) || c !== Math.floor(c)) { r.partial = "Enter the tokens in the file, the file size and -c to get bits per byte."; return r; }
+    var k = llamaCounts(o.total_tokens, c, isFinite(o.chunks) ? o.chunks : -1);
+    if (!k.enough) { r.partial = "llama-perplexity needs at least " + (2 * c) + " tokens for -c " + c + "; this file has " + o.total_tokens + "."; return r; }
+    if (k.scored <= 0) { r.partial = "No tokens are scored with these settings."; return r; }
+    r.n_chunk = k.n_chunk; r.per_chunk = k.per_chunk; r.tokens = k.scored; r.bpt = o.file_bytes / o.total_tokens; r.bytes = r.tokens * r.bpt;
+    r.share = r.tokens / o.total_tokens; r.estimate = true;
+  } else {
+    if (!(o.bpt > 0)) { r.partial = "Enter bytes per token to get bits per byte."; return r; }
+    r.bpt = o.bpt; r.rough = true;
+  }
+  r.bpb = nats / LN2 / r.bpt;
+  r.byte_ppl = Math.pow(2, r.bpb);
+  r.ratio = r.bpb / 8;
+  return r;
+}
+function fmt(x, d) { return isFinite(x) ? x.toFixed(d) : "n/a"; }
+function grp(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function $(id) { return document.getElementById(id); }
+function read() {
+  return {unit: $("unit").value || "ppl", value: num($("val").value), size: $("size").value || "counts", tokens: num($("tok").value), bytes: num($("byt").value),
+          total_tokens: num($("ttok").value), file_bytes: num($("fbyt").value), n_ctx: num($("nctx").value), chunks: num($("chunks").value), bpt: num($("bpt").value)};
+}
+function show(o, r) {
+  if (!r.ok) return "<p class='err'>" + r.err + "</p>";
+  var h = "<table><tbody>";
+  h += "<tr><td>Perplexity</td><td>" + (r.ppl < 1e7 ? fmt(r.ppl, 4) : r.ppl.toExponential(4)) + "</td></tr>";
+  h += "<tr><td>Nats per token (natural log)</td><td>" + fmt(r.nats, 5) + "</td></tr>";
+  h += "<tr><td>Bits per token</td><td>" + fmt(r.bits_token, 5) + "</td></tr>";
+  h += "<tr><td>Base-10 log per token</td><td>" + fmt(r.log10, 5) + "</td></tr>";
+  if (r.bpb !== undefined) {
+    if (r.tokens) h += "<tr><td>Tokens scored</td><td>" + grp(r.tokens) + (r.n_chunk ? " (" + grp(r.n_chunk) + " chunks &times; " + r.per_chunk + ", " + fmt(100 * r.share, 1) + "% of the tokens)" : "") + "</td></tr>";
+    h += "<tr><td>Bytes per token</td><td>" + fmt(r.bpt, 4) + "</td></tr>";
+    h += "<tr class='big'><td>Bits per byte</td><td><strong>" + fmt(r.bpb, 4) + "</strong>" + (r.estimate ? " (estimate)" : r.rough ? " (rough)" : "") + "</td></tr>";
+    h += "<tr><td>Byte perplexity</td><td>" + fmt(r.byte_ppl, 4) + "</td></tr>";
+    h += "<tr><td>As a compressor</td><td>" + fmt(100 * r.ratio, 1) + "% of the original size</td></tr>";
+  }
+  h += "</tbody></table>";
+  if (r.partial) h += "<p class='note'>" + r.partial + "</p>";
+  if (r.estimate) h += "<p class='note'>Estimate: the scored tokens are counted exactly, their bytes are taken as the file's average bytes per token. Use ppl2bpb.py for the exact figure.</p>";
+  if (r.rough) h += "<p class='note'>Rough: bytes per token depends on the text. Measure it on your own evaluation text if the result matters.</p>";
+  return h;
+}
+function render() {
+  var o = read();
+  ["counts", "llama", "bpt"].forEach(function (k) { var g = $("g-" + k); if (g && g.style) g.style.display = o.size === k ? "" : "none"; });
+  $("out").innerHTML = show(o, convert(o));
+}
+(function init() {
+  var sel = $("preset");
+  if (sel && sel.appendChild && document.createElement) {
+    PRESETS.forEach(function (p) { var op = document.createElement("option"); op.value = String(p.bpt); op.textContent = p.label; sel.appendChild(op); });
+    var cu = document.createElement("option"); cu.value = ""; cu.textContent = "Custom (type bytes per token)"; sel.appendChild(cu);
+  }
+  $("bpt").value = String(PRESETS[0].bpt);
+  ["unit", "val", "size", "tok", "byt", "ttok", "fbyt", "nctx", "chunks", "bpt"].forEach(function (k) {
+    $(k).addEventListener("input", render); $(k).addEventListener("change", render);
+  });
+  $("preset").addEventListener("change", function () { if ($("preset").value) $("bpt").value = $("preset").value; render(); });
+  $("ex1").addEventListener("click", function () {
+    $("unit").value = "ppl"; $("val").value = String(EX.ppl); $("size").value = "counts"; $("tok").value = String(EX.tokens); $("byt").value = String(EX.bytes);
+    $("ttok").value = String(EX.ttok); $("fbyt").value = String(EX.fbytes); $("nctx").value = "512"; $("chunks").value = ""; render();
+  });
+  $("ex2").addEventListener("click", function () {
+    $("unit").value = "nats"; $("val").value = "0.8"; $("size").value = "bpt"; $("preset").value = String(PRESETS[0].bpt); $("bpt").value = String(PRESETS[0].bpt); render();
+  });
+  render();
+})();
+if (typeof module !== "undefined") module.exports = {convert: convert, llamaCounts: llamaCounts, toNats: toNats, num: num, PRESETS: PRESETS, EX: EX};
+</script>
+</body>
+</html>

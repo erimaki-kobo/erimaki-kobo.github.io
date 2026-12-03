@@ -1,3 +1,6 @@
 20261130-0744__probe-from-chat__2ab3021f24fba8e3.tar.gz	probe
 20261130-1310__llama-cpp-split-mode-tensor-support-lookup__663e81352f5e2efb.tar.gz	new
 20261201-1353__gguf-tokenizer-parity-check__5642d00189bc2dfe.tar.gz	new
+20261202-1406__perplexity-bits-per-byte-check__28fe463614ea1fb7.tar.gz	new
+20261202-1529__llm-benchmark-client-overhead-check__b530e94214d690fa.tar.gz	new
+20261203-0713__openai-python-import-name-version-lookup__f886609bfc8659a6.tar.gz	update

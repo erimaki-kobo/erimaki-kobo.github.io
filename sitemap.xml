@@ -150,7 +150,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/openai-python-import-name-version-lookup/</loc>
-<lastmod>2026-11-18</lastmod>
+<lastmod>2026-12-03</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/langchain-import-name-version-lookup/</loc>
@@ -251,5 +251,13 @@
 <url>
 <loc>https://erimaki-kobo.github.io/en/gguf-tokenizer-parity-check/</loc>
 <lastmod>2026-12-01</lastmod>
+</url>
+<url>
+<loc>https://erimaki-kobo.github.io/en/perplexity-bits-per-byte-check/</loc>
+<lastmod>2026-12-02</lastmod>
+</url>
+<url>
+<loc>https://erimaki-kobo.github.io/en/llm-benchmark-client-overhead-check/</loc>
+<lastmod>2026-12-03</lastmod>
 </url>
 </urlset>
