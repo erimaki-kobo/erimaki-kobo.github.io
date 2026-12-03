@@ -1,12 +1,21 @@
 {
- "as_of": "2026-12-02",
- "llama_cpp_head": "b12928",
+ "as_of": "2026-12-03",
+ "llama_cpp_head": "b12971",
  "ollama_latest": {
   "tag": "v0.40.19",
   "date": "2026-11-26",
   "pinned_build": "b12734"
  },
  "architectures": [
+  {
+   "architecture": "ergo",
+   "llama_cpp_first_build": "b12938",
+   "llama_cpp_first_build_date": "2026-12-02",
+   "llama_cpp_commit": "9b4a75c47316f83f3d14ab8ac1189d9f459b7c26",
+   "ollama_first_release_bundled_llama_cpp": null,
+   "ollama_own_engine": null,
+   "vllm_gguf_plugin_tested": false
+  },
   {
    "architecture": "clef-omni",
    "llama_cpp_first_build": "b12920",
