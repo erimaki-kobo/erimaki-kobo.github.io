@@ -6,8 +6,7 @@ name: Refresh GGUF architecture lookup
 # If the removed-args build stops (an assert about the prose no longer holds), the GGUF page is still
 # published, the removed-args page stays as it is, and the run ends red so that someone looks.
 on:
-  schedule:
-    - cron: "23 20 * * *"   # UTC 20:23 = 05:23 JST
+  # Started by tick.yml (GitHub's schedule events arrive late or not at all for this account).
   workflow_dispatch:
     inputs:
       force:

@@ -5,8 +5,7 @@ name: Publish bundles from Drive
 # new bundle (.github/autopublish/apply.py) and commits the page, the /en/ index card and the sitemap.
 # A bundle is applied once; a bundle that fails a check is recorded in rejected.txt and the run ends red.
 on:
-  schedule:
-    - cron: "47 * * * *"
+  # Started by tick.yml (GitHub's schedule events arrive late or not at all for this account).
   workflow_dispatch:
   push:
     branches: [main]
