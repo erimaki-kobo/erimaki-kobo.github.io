@@ -1,10 +1,10 @@
 {
- "as_of": "2026-12-03",
- "llama_cpp_head": "b12971",
+ "as_of": "2026-12-04",
+ "llama_cpp_head": "b12981",
  "ollama_latest": {
-  "tag": "v0.40.19",
-  "date": "2026-11-26",
-  "pinned_build": "b12734"
+  "tag": "v0.40.21",
+  "date": "2026-12-04",
+  "pinned_build": "b12973"
  },
  "architectures": [
   {
@@ -12,7 +12,7 @@
    "llama_cpp_first_build": "b12938",
    "llama_cpp_first_build_date": "2026-12-02",
    "llama_cpp_commit": "9b4a75c47316f83f3d14ab8ac1189d9f459b7c26",
-   "ollama_first_release_bundled_llama_cpp": null,
+   "ollama_first_release_bundled_llama_cpp": "v0.40.21",
    "ollama_own_engine": null,
    "vllm_gguf_plugin_tested": false
   },
@@ -21,7 +21,7 @@
    "llama_cpp_first_build": "b12920",
    "llama_cpp_first_build_date": "2026-12-01",
    "llama_cpp_commit": "94be107ac2f2069d8751950487fa7c117242111f",
-   "ollama_first_release_bundled_llama_cpp": null,
+   "ollama_first_release_bundled_llama_cpp": "v0.40.21",
    "ollama_own_engine": null,
    "vllm_gguf_plugin_tested": false
   },
@@ -30,7 +30,7 @@
    "llama_cpp_first_build": "b12847",
    "llama_cpp_first_build_date": "2026-11-29",
    "llama_cpp_commit": "e18d1b21505423004e48b85403e3c699407e97c1",
-   "ollama_first_release_bundled_llama_cpp": null,
+   "ollama_first_release_bundled_llama_cpp": "v0.40.20",
    "ollama_own_engine": null,
    "vllm_gguf_plugin_tested": false
   },
@@ -39,7 +39,7 @@
    "llama_cpp_first_build": "b12758",
    "llama_cpp_first_build_date": "2026-11-25",
    "llama_cpp_commit": "5a09582d80600fb5b0a8966e870061bddc8a3732",
-   "ollama_first_release_bundled_llama_cpp": null,
+   "ollama_first_release_bundled_llama_cpp": "v0.40.20",
    "ollama_own_engine": null,
    "vllm_gguf_plugin_tested": false
   },
@@ -48,7 +48,7 @@
    "llama_cpp_first_build": "b12755",
    "llama_cpp_first_build_date": "2026-11-25",
    "llama_cpp_commit": "c943331339fb503503b21cc490f08d986bfdb1cf",
-   "ollama_first_release_bundled_llama_cpp": null,
+   "ollama_first_release_bundled_llama_cpp": "v0.40.20",
    "ollama_own_engine": null,
    "vllm_gguf_plugin_tested": false
   },
@@ -4189,6 +4189,20 @@
    "date": "2026-11-26",
    "llama_cpp_build": "b12734",
    "pin": "b12734",
+   "pin_is_exact_tag": true
+  },
+  {
+   "release": "v0.40.20",
+   "date": "2026-12-03",
+   "llama_cpp_build": "b12910",
+   "pin": "b12910",
+   "pin_is_exact_tag": true
+  },
+  {
+   "release": "v0.40.21",
+   "date": "2026-12-04",
+   "llama_cpp_build": "b12973",
+   "pin": "b12973",
    "pin_is_exact_tag": true
   }
  ]
