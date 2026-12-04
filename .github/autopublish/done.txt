@@ -7,3 +7,4 @@
 20261203-1354__flask-werkzeug-jinja2-removed-name-lookup__55db780687602845.tar.gz	new
 20261203-2015__timm-import-name-version-lookup__44f008cdfbaabd84.tar.gz	update
 20261204-0712__model-arch-min-version__fe560d27f7a3a83f.tar.gz	update
+20261204-1311__tokenizers-json-min-version-lookup__fbcadd6fa37f7c24.tar.gz	new
