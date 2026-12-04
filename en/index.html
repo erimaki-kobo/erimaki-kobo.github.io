@@ -24,6 +24,11 @@ a{color:var(--acc)}
 <h1>Answers for LLM inference engineers</h1>
 <p>Each page answers one question people who run inference servers keep asking, with a tool, a table or a test you can use, and the primary sources behind it.</p>
 <article class="card">
+<h2><a href="flask-werkzeug-jinja2-removed-name-lookup/">ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (or 'escape' from 'jinja2', 'Markup' from 'flask', 'soft_unicode' from 'markupsafe'): which release removed it and what to pin</a></h2>
+<p>Werkzeug 3.0.0 removed <code>werkzeug.urls.url_quote</code>, Jinja2 3.1.0 <code>jinja2.escape</code> and <code>jinja2.Markup</code>, MarkupSafe 2.1.0 <code>soft_unicode</code>, ItsDangerous 2.1.0 <code>itsdangerous.json</code>, Flask 3.0.0 <code>flask.Markup</code>. For each of 42 Flask releases: the errors a fresh install meets with today's dependencies, in order, and the pins that end them (Flask 2.0.3 to 2.2.3 need <code>werkzeug&lt;3</code>; 1.1.0 to 1.1.2 need <code>jinja2&lt;3.1 itsdangerous&lt;2.1 werkzeug&lt;2.1</code>), found by installing and running. 135 releases of the five packages installed; paste an error to get the releases that have the name and what replaces it.</p>
+<p class="meta">Published 2026-12-03</p>
+</article>
+<article class="card">
 <h2><a href="llm-benchmark-client-overhead-check/">Is my LLM benchmark client the bottleneck? Measured client overhead</a></h2>
 <p>How much time to first token <code>vllm bench serve</code>, guidellm, aiperf, <code>AsyncOpenAI</code> and httpx add, and how much of the requested concurrency they really keep in flight, measured on one CPU core against a fixed-latency mock. Includes <code>clientcheck.py</code>, a mock OpenAI server that reports the TTFT and concurrency it really delivered, so you can test your own load generator.</p>
 <p class="meta">Published 2026-12-03</p>

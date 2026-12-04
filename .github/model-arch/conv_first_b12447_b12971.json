@@ -1,0 +1,117 @@
+{
+ "Apertus1p5ForConditionalGeneration": [
+  "12898",
+  "2026-12-01",
+  "previous build b12897"
+ ],
+ "Apertus1p5TextForCausalLM": [
+  "12898",
+  "2026-12-01",
+  "previous build b12897"
+ ],
+ "ClefOmniModel": [
+  "12920",
+  "2026-12-01",
+  "previous build b12919"
+ ],
+ "DomynEdgeForCausalLM": [
+  "12568",
+  "2026-11-20",
+  "previous build b12567"
+ ],
+ "ErgoForCausalLM": [
+  "12938",
+  "2026-12-02",
+  "previous build b12937"
+ ],
+ "HYV4FlashForCausalLM": [
+  "12755",
+  "2026-11-25",
+  "previous build b12754"
+ ],
+ "HYV4FlashForConditionalGeneration": [
+  "12755",
+  "2026-11-25",
+  "previous build b12754"
+ ],
+ "Inkling2LoopForCausalLM": [
+  "12600",
+  "2026-11-20",
+  "previous build b12599"
+ ],
+ "Inkling2LoopForConditionalGeneration": [
+  "12600",
+  "2026-11-20",
+  "previous build b12599"
+ ],
+ "KokoroModel": [
+  "12494",
+  "2026-11-17",
+  "previous build b12493"
+ ],
+ "MiniCPM5MoEForCausalLM": [
+  "12847",
+  "2026-11-29",
+  "previous build b12846"
+ ],
+ "MiniMaxMusic3ForConditionalGeneration": [
+  "12479",
+  "2026-11-17",
+  "previous build b12478"
+ ],
+ "MoshiModel": [
+  "12619",
+  "2026-11-21",
+  "previous build b12618"
+ ],
+ "Qwen4ForCausalLM": [
+  "12969",
+  "2026-12-03",
+  "previous build b12966"
+ ],
+ "Qwen4ForConditionalGeneration": [
+  "12969",
+  "2026-12-03",
+  "previous build b12966"
+ ],
+ "Qwen4MoeForCausalLM": [
+  "12969",
+  "2026-12-03",
+  "previous build b12966"
+ ],
+ "Qwen4MoeForConditionalGeneration": [
+  "12969",
+  "2026-12-03",
+  "previous build b12966"
+ ],
+ "Raon1MiniForCausalLM": [
+  "12758",
+  "2026-11-25",
+  "previous build b12757"
+ ],
+ "TinyVocaModel": [
+  "12497",
+  "2026-11-17",
+  "previous build b12496"
+ ],
+ "VoxCPM2Model": [
+  "12531",
+  "2026-11-19",
+  "previous build b12530"
+ ],
+ "YuE2ForCausalLM": [
+  "12458",
+  "2026-11-16",
+  "previous build b12457"
+ ],
+ "ZayaForCausalLM": [
+  "12520",
+  "2026-11-18",
+  "previous build b12512"
+ ],
+ "fish_qwen3_omni": [
+  "12452",
+  "2026-11-16",
+  "previous build b12451"
+ ]
+}

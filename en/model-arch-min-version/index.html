@@ -10,7 +10,7 @@
 <meta property="og:title" content="Which Transformers, vLLM, llama.cpp Version Supports My Model">
 <meta property="og:description" content="KeyError or &quot;does not recognize this architecture&quot;? Paste config.json to get the first Transformers, vLLM and llama.cpp release that supports the model.">
 <meta property="og:url" content="https://erimaki-kobo.github.io/en/model-arch-min-version/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/model-arch-min-version/#article", "headline": "\"does not recognize this architecture\" and \"not supported for now\": the minimum Transformers, vLLM and llama.cpp version for a model", "description": "KeyError or \"does not recognize this architecture\"? Paste config.json to get the first Transformers, vLLM and llama.cpp release that supports the model.", "url": "https://erimaki-kobo.github.io/en/model-arch-min-version/", "datePublished": "2026-11-13", "dateModified": "2026-11-17", "inLanguage": "en", "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/en/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/en/"}, "about": ["Hugging Face Transformers", "vLLM", "llama.cpp", "Ollama", "config.json"], "isBasedOn": "https://erimaki-kobo.github.io/en/model-arch-min-version/data.json"}, {"@type": "WebApplication", "@id": "https://erimaki-kobo.github.io/en/model-arch-min-version/#tool", "name": "Minimum Transformers, vLLM and llama.cpp version lookup", "url": "https://erimaki-kobo.github.io/en/model-arch-min-version/#lookup", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Paste config.json or an error message; get the first Transformers, vLLM and llama.cpp releases that support the model."}, {"@type": "Dataset", "@id": "https://erimaki-kobo.github.io/en/model-arch-min-version/#data", "name": "First Transformers and vLLM release for each model_type and architecture", "description": "Every model_type in Transformers v4.0.0 to v5.23.0 and every architecture name in vLLM v0.1.0 to v0.34.0, with the first final release that registers it, removals, and the GGUF architecture llama.cpp's converter writes.", "url": "https://erimaki-kobo.github.io/en/model-arch-min-version/", "dateModified": "2026-11-17", "creator": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/en/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/model-arch-min-version/data.json"}}, {"@type": "FAQPage", "@id": "https://erimaki-kobo.github.io/en/model-arch-min-version/#faq", "mainEntity": [{"@type": "Question", "name": "What does \"KeyError\" or \"does not recognize this architecture\" mean in Transformers?", "acceptedAnswer": {"@type": "Answer", "text": "The model_type in config.json is not in the AutoConfig table of your installed Transformers. Before v4.37.0 the error is a bare KeyError with the name, for example KeyError: 'qwen2'; from v4.37.0 it reads \"The checkpoint you are trying to load has model type X but Transformers does not recognize this architecture\". Install the release from the table on this page or newer."}}, {"@type": "Question", "name": "Which Transformers version do I need for Qwen3?", "acceptedAnswer": {"@type": "Answer", "text": "Transformers 4.51.0 (released 2025-04-05) is the first release with model_type qwen3. vLLM has Qwen3ForCausalLM natively from 0.8.4, and llama.cpp reads Qwen3 GGUF files from build b5092."}}, {"@type": "Question", "name": "Which versions do I need for Qwen3.5 or Qwen3.6?", "acceptedAnswer": {"@type": "Answer", "text": "Both use model_type qwen3_5 (qwen3_5_moe for the MoE models). Transformers 5.2.0 is the first release with it, vLLM 0.17.0 the first with a native class, and the GGUF architecture is qwen35 from llama.cpp b7990. Use the newest patch release, because fixes for new models often land after the first support."}}, {"@type": "Question", "name": "Which versions do I need for Gemma 4?", "acceptedAnswer": {"@type": "Answer", "text": "Transformers 5.5.0, vLLM 0.19.0 and llama.cpp b8637 are the first releases that know Gemma 4 (model_type gemma4, architecture Gemma4ForConditionalGeneration)."}}, {"@type": "Question", "name": "What does \"Model architectures ['X'] are not supported for now\" mean in vLLM?", "acceptedAnswer": {"@type": "Answer", "text": "None of the names in the architectures list of config.json is in your vLLM's model registry, and the Transformers fallback did not apply. Upgrade to the release in the table, or, for a model vLLM never implemented, run it through the Transformers modeling backend with --model-impl transformers (vLLM 0.7.2 and later)."}}, {"@type": "Question", "name": "My versions are new enough and the model still fails. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Being registered is the minimum, not a guarantee. New models often need a fix in the next patch release, a newer tokenizer or a newer kernel library. Install the newest patch release first. If config.json has an auto_map and you pass trust_remote_code=True, the repository's own code runs, and its requirements come from the model card."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/model-arch-min-version/#article", "headline": "\"does not recognize this architecture\" and \"not supported for now\": the minimum Transformers, vLLM and llama.cpp version for a model", "description": "KeyError or \"does not recognize this architecture\"? Paste config.json to get the first Transformers, vLLM and llama.cpp release that supports the model.", "url": "https://erimaki-kobo.github.io/en/model-arch-min-version/", "datePublished": "2026-11-13", "dateModified": "2026-12-04", "inLanguage": "en", "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/en/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/en/"}, "about": ["Hugging Face Transformers", "vLLM", "llama.cpp", "Ollama", "config.json"], "isBasedOn": "https://erimaki-kobo.github.io/en/model-arch-min-version/data.json"}, {"@type": "WebApplication", "@id": "https://erimaki-kobo.github.io/en/model-arch-min-version/#tool", "name": "Minimum Transformers, vLLM and llama.cpp version lookup", "url": "https://erimaki-kobo.github.io/en/model-arch-min-version/#lookup", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in the browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Paste config.json or an error message; get the first Transformers, vLLM and llama.cpp releases that support the model."}, {"@type": "Dataset", "@id": "https://erimaki-kobo.github.io/en/model-arch-min-version/#data", "name": "First Transformers and vLLM release for each model_type and architecture", "description": "Every model_type in Transformers v4.0.0 to v5.26.0 and every architecture name in vLLM v0.1.0 to v0.34.0, with the first final release that registers it, removals, and the GGUF architecture llama.cpp's converter writes.", "url": "https://erimaki-kobo.github.io/en/model-arch-min-version/", "dateModified": "2026-12-04", "creator": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/en/"}, "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/model-arch-min-version/data.json"}}, {"@type": "FAQPage", "@id": "https://erimaki-kobo.github.io/en/model-arch-min-version/#faq", "mainEntity": [{"@type": "Question", "name": "What does \"KeyError\" or \"does not recognize this architecture\" mean in Transformers?", "acceptedAnswer": {"@type": "Answer", "text": "The model_type in config.json is not in the AutoConfig table of your installed Transformers. Before v4.37.0 the error is a bare KeyError with the name, for example KeyError: 'qwen2'; from v4.37.0 it reads \"The checkpoint you are trying to load has model type X but Transformers does not recognize this architecture\". Install the release from the table on this page or newer."}}, {"@type": "Question", "name": "Which Transformers version do I need for Qwen3?", "acceptedAnswer": {"@type": "Answer", "text": "Transformers 4.51.0 (released 2025-04-05) is the first release with model_type qwen3. vLLM has Qwen3ForCausalLM natively from 0.8.4, and llama.cpp reads Qwen3 GGUF files from build b5092."}}, {"@type": "Question", "name": "Which versions do I need for Qwen3.5 or Qwen3.6?", "acceptedAnswer": {"@type": "Answer", "text": "Both use model_type qwen3_5 (qwen3_5_moe for the MoE models). Transformers 5.2.0 is the first release with it, vLLM 0.17.0 the first with a native class, and the GGUF architecture is qwen35 from llama.cpp b7990. Use the newest patch release, because fixes for new models often land after the first support."}}, {"@type": "Question", "name": "Which versions do I need for Gemma 4?", "acceptedAnswer": {"@type": "Answer", "text": "Transformers 5.5.0, vLLM 0.19.0 and llama.cpp b8637 are the first releases that know Gemma 4 (model_type gemma4, architecture Gemma4ForConditionalGeneration)."}}, {"@type": "Question", "name": "What does \"Model architectures ['X'] are not supported for now\" mean in vLLM?", "acceptedAnswer": {"@type": "Answer", "text": "None of the names in the architectures list of config.json is in your vLLM's model registry, and the Transformers fallback did not apply. Upgrade to the release in the table, or, for a model vLLM never implemented, run it through the Transformers modeling backend with --model-impl transformers (vLLM 0.7.2 and later)."}}, {"@type": "Question", "name": "My versions are new enough and the model still fails. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Being registered is the minimum, not a guarantee. New models often need a fix in the next patch release, a newer tokenizer or a newer kernel library. Install the newest patch release first. If config.json has an auto_map and you pass trust_remote_code=True, the repository's own code runs, and its requirements come from the model card."}}]}]}</script>
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#62605a;--line:#dcd9d1;--card:#fff;--acc:#0b6b5d;--warn:#a4500a;--bad:#a12a2a;--ok:#1d6b34;--code:#f1efe9}
 @media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--mut:#a3a097;--line:#35332e;--card:#1e1e1b;--acc:#58c2b0;--warn:#e0a060;--bad:#ef8a8a;--ok:#7fd096;--code:#262521}}
@@ -64,8 +64,8 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <main>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>&quot;does not recognize this architecture&quot; and &quot;not supported for now&quot;: the minimum Transformers, vLLM and llama.cpp version for a model</h1>
-<p class="lede"><strong>These errors mean your library is older than the first release that registered the model. Install that release or newer: for Qwen3 it is Transformers 4.51.0, vLLM 0.8.4 and llama.cpp b5092.</strong> Qwen3.5 and Qwen3.6 need Transformers 5.2.0, vLLM 0.17.0 and llama.cpp b7990; Gemma 4 needs 5.5.0, 0.19.0 and b8637. Paste a <code>config.json</code> below to get the numbers for any of the 832 model types Transformers has registered and the 487 architecture names vLLM has used.</p>
-<p class="meta">Published 2026-11-13 &middot; Corrected 2026-11-14: the Transformers fallback logs a warning &middot; Corrected 2026-11-17: dates are now PyPI upload dates (vLLM v0.10.2 was shown with the date of its git tag, 2025-10-07, instead of 2025-09-13) &middot; Updated 2026-11-17 &middot; Data as of 2026-11-17 &middot; Transformers up to v5.23.0 (2026-11-13) &middot; vLLM up to v0.34.0 (2026-11-16) &middot; llama.cpp from the <a href="/en/gguf-arch-min-build-lookup/">GGUF lookup</a> &middot; read from release tags, no model was loaded</p>
+<p class="lede"><strong>These errors mean your library is older than the first release that registered the model. Install that release or newer: for Qwen3 it is Transformers 4.51.0, vLLM 0.8.4 and llama.cpp b5092.</strong> Qwen3.5 and Qwen3.6 need Transformers 5.2.0, vLLM 0.17.0 and llama.cpp b7990; Gemma 4 needs 5.5.0, 0.19.0 and b8637. Paste a <code>config.json</code> below to get the numbers for any of the 873 model types Transformers has registered and the 487 architecture names vLLM has used.</p>
+<p class="meta">Published 2026-11-13 &middot; Corrected 2026-11-14: the Transformers fallback logs a warning &middot; Corrected 2026-11-17: dates are now PyPI upload dates (vLLM v0.10.2 was shown with the date of its git tag, 2025-10-07, instead of 2025-09-13) &middot; Updated 2026-12-04 &middot; Data as of 2026-12-04 &middot; Transformers up to v5.26.0 (2026-12-04) &middot; vLLM up to v0.34.0 (2026-11-16) &middot; llama.cpp from the <a href="/en/gguf-arch-min-build-lookup/">GGUF lookup</a> &middot; read from release tags, no model was loaded</p>
 
 <h2 id="lookup">Which version does my model need?</h2>
 <p>Paste the model's <code>config.json</code> (best: it has both <code>model_type</code> and <code>architectures</code>), or the error line, or just a name such as <code>qwen3</code> or <code>Gemma4ForConditionalGeneration</code>. The two version fields are optional.</p>
@@ -152,10 +152,10 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <p>GGUF files in vLLM go through a separate plugin; see <a href="/en/gguf-arch-min-build-lookup/#vllm">the GGUF page</a>.</p>
 
 <h2 id="llamacpp">How is the GGUF architecture found from config.json?</h2>
-<p><strong>llama.cpp's converter (<code>convert_hf_to_gguf.py</code>) registers each Hugging Face architecture name with a GGUF architecture, and that string is what llama.cpp checks when it loads the file.</strong> The names often differ: <code>MistralForCausalLM</code> becomes <code>llama</code>, <code>DeepseekV3ForCausalLM</code> becomes <code>deepseek2</code>, <code>Qwen3_5ForConditionalGeneration</code> becomes <code>qwen35</code>. The lookup uses the converter at llama.cpp b12447 (319 names), the first build whose converter registers each class (binary search over the release tags), and the build numbers of the strings from the <a href="/en/gguf-arch-min-build-lookup/">GGUF lookup</a>, which is regenerated daily.</p>
+<p><strong>llama.cpp's converter (<code>convert_hf_to_gguf.py</code>) registers each Hugging Face architecture name with a GGUF architecture, and that string is what llama.cpp checks when it loads the file.</strong> The names often differ: <code>MistralForCausalLM</code> becomes <code>llama</code>, <code>DeepseekV3ForCausalLM</code> becomes <code>deepseek2</code>, <code>Qwen3_5ForConditionalGeneration</code> becomes <code>qwen35</code>. The lookup uses the converter at llama.cpp b12971 (342 names), the first build whose converter registers each class (binary search over the release tags), and the build numbers of the strings from the <a href="/en/gguf-arch-min-build-lookup/">GGUF lookup</a>, which is regenerated daily.</p>
 
 <h2 id="table">Full list: first release for every model_type and architecture</h2>
-<p>Two tables: Transformers by <code>model_type</code> (832 rows), then vLLM by architecture name (487 rows; 387 native in v0.34.0). The filter applies to both.</p>
+<p>Two tables: Transformers by <code>model_type</code> (873 rows), then vLLM by architecture name (487 rows; 387 native in v0.34.0). The filter applies to both.</p>
 <p><label for="filter">Filter both tables</label><input id="filter" placeholder="qwen" autocomplete="off"></p>
 <h3 id="tf-table">Transformers: model_type</h3>
 <div class="tw"><table id="tft">
@@ -174,6 +174,9 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>altclip_text_model</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
 <tr><td><code>altclip_vision_model</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
 <tr><td><code>apertus</code></td><td>v4.56.0</td><td>2025-08-29</td><td></td></tr>
+<tr><td><code>apertus1p5</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>apertus1p5_text</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>apertus1p5_vision_tokenizer</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
 <tr><td><code>arcee</code></td><td>v4.53.0</td><td>2025-06-26</td><td></td></tr>
 <tr><td><code>aria</code></td><td>v4.48.0</td><td>2025-01-10</td><td></td></tr>
 <tr><td><code>aria_text</code></td><td>v4.48.0</td><td>2025-01-10</td><td></td></tr>
@@ -306,6 +309,7 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>distilbert</code></td><td>v4.0.0</td><td>2020-11-30</td><td></td></tr>
 <tr><td><code>doge</code></td><td>v4.54.0</td><td>2025-07-25</td><td></td></tr>
 <tr><td><code>donut-swin</code></td><td>v4.22.0</td><td>2022-09-14</td><td></td></tr>
+<tr><td><code>dory</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
 <tr><td><code>dots1</code></td><td>v4.53.0</td><td>2025-06-26</td><td></td></tr>
 <tr><td><code>dots3_note</code></td><td>v5.23.0</td><td>2026-11-13</td><td></td></tr>
 <tr><td><code>dots3_note_audio_encoder</code></td><td>v5.23.0</td><td>2026-11-13</td><td></td></tr>
@@ -333,6 +337,7 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>encoder-decoder</code></td><td>v4.0.0</td><td>2020-11-30</td><td></td></tr>
 <tr><td><code>eomt</code></td><td>v4.54.0</td><td>2025-07-25</td><td></td></tr>
 <tr><td><code>eomt_dinov3</code></td><td>v5.1.0</td><td>2026-02-05</td><td></td></tr>
+<tr><td><code>ergo</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
 <tr><td><code>ernie</code></td><td>v4.22.0</td><td>2022-09-14</td><td></td></tr>
 <tr><td><code>ernie4_5</code></td><td>v4.54.0</td><td>2025-07-25</td><td></td></tr>
 <tr><td><code>ernie4_5_moe</code></td><td>v4.54.0</td><td>2025-07-25</td><td></td></tr>
@@ -345,6 +350,7 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>esmfold2</code></td><td>v5.16.0</td><td>2026-08-26</td><td></td></tr>
 <tr><td><code>eurobert</code></td><td>v5.3.0</td><td>2026-03-04</td><td></td></tr>
 <tr><td><code>evolla</code></td><td>v4.54.0</td><td>2025-07-25</td><td></td></tr>
+<tr><td><code>exaone</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
 <tr><td><code>exaone4</code></td><td>v4.54.0</td><td>2025-07-25</td><td></td></tr>
 <tr><td><code>exaone4_5</code></td><td>v5.8.0</td><td>2026-05-05</td><td></td></tr>
 <tr><td><code>exaone4_5_vision</code></td><td>v5.8.0</td><td>2026-05-05</td><td></td></tr>
@@ -469,6 +475,9 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>hunyuan_vl_vision</code></td><td>v5.13.0</td><td>2026-07-03</td><td></td></tr>
 <tr><td><code>hy_v3</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
 <tr><td><code>hy_v4</code></td><td>v5.17.0</td><td>2026-09-09</td><td></td></tr>
+<tr><td><code>hy_v4_vl</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>hy_v4_vl_text</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>hy_v4_vl_vision</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
 <tr><td><code>hyperclovax</code></td><td>v5.9.0</td><td>2026-05-20</td><td></td></tr>
 <tr><td><code>hyperclovax_vision_v2</code></td><td>v5.18.0</td><td>2026-09-30</td><td></td></tr>
 <tr><td><code>ibert</code></td><td>v4.4.0</td><td>2021-03-16</td><td></td></tr>
@@ -484,6 +493,8 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>imagegpt</code></td><td>v4.13.0</td><td>2021-12-09</td><td></td></tr>
 <tr><td><code>informer</code></td><td>v4.27.0</td><td>2023-03-15</td><td></td></tr>
 <tr><td><code>inkling2</code></td><td>v5.23.0</td><td>2026-11-13</td><td></td></tr>
+<tr><td><code>inkling2_loop</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>inkling2_loop_text</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
 <tr><td><code>inkling2_text</code></td><td>v5.23.0</td><td>2026-11-13</td><td></td></tr>
 <tr><td><code>inkling2_vision</code></td><td>v5.23.0</td><td>2026-11-13</td><td></td></tr>
 <tr><td><code>inkling_audio</code></td><td>v5.14.0</td><td>2026-07-15</td><td></td></tr>
@@ -513,6 +524,7 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>kimi_k25_vision</code></td><td>v5.13.0</td><td>2026-07-03</td><td></td></tr>
 <tr><td><code>kimi_linear</code></td><td>v5.17.0</td><td>2026-09-09</td><td></td></tr>
 <tr><td><code>kolibri1</code></td><td>v5.20.0</td><td>2026-10-15</td><td></td></tr>
+<tr><td><code>kolibri1_1</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
 <tr><td><code>kosmos-2</code></td><td>v4.35.0</td><td>2023-11-02</td><td></td></tr>
 <tr><td><code>kosmos-2.5</code></td><td>v4.56.0</td><td>2025-08-29</td><td></td></tr>
 <tr><td><code>kosmos_2_5_text_model</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
@@ -521,6 +533,7 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>kosmos_2_vision_model</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
 <tr><td><code>kyutai_speech_to_text</code></td><td>v4.53.0</td><td>2025-06-26</td><td></td></tr>
 <tr><td><code>laguna</code></td><td>v5.7.0</td><td>2026-04-28</td><td></td></tr>
+<tr><td><code>lara_mini</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
 <tr><td><code>lasr_ctc</code></td><td>v5.0.0</td><td>2026-01-26</td><td></td></tr>
 <tr><td><code>lasr_encoder</code></td><td>v5.0.0</td><td>2026-01-26</td><td></td></tr>
 <tr><td><code>layoutlm</code></td><td>v4.0.0</td><td>2020-11-30</td><td></td></tr>
@@ -538,6 +551,9 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>lightglue</code></td><td>v4.53.0</td><td>2025-06-26</td><td></td></tr>
 <tr><td><code>lighton_ocr</code></td><td>v5.0.0</td><td>2026-01-26</td><td></td></tr>
 <tr><td><code>lilt</code></td><td>v4.24.0</td><td>2022-11-01</td><td></td></tr>
+<tr><td><code>liquid_codec</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>liquid_codec_decoder</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>liquid_codec_encoder</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
 <tr><td><code>llama</code></td><td>v4.28.0</td><td>2023-04-13</td><td></td></tr>
 <tr><td><code>llama4</code></td><td>v4.51.0</td><td>2025-04-05</td><td></td></tr>
 <tr><td><code>llama4_text</code></td><td>v4.51.0</td><td>2025-04-05</td><td></td></tr>
@@ -547,6 +563,8 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>llava_next</code></td><td>v4.39.0</td><td>2024-03-21</td><td></td></tr>
 <tr><td><code>llava_next_video</code></td><td>v4.45.0</td><td>2024-09-25</td><td></td></tr>
 <tr><td><code>llava_onevision</code></td><td>v4.45.0</td><td>2024-09-25</td><td></td></tr>
+<tr><td><code>llava_onevision1_5</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
+<tr><td><code>llava_onevision1_5_vision</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
 <tr><td><code>longcat_flash</code></td><td>v4.57.0</td><td>2025-10-03</td><td></td></tr>
 <tr><td><code>longformer</code></td><td>v4.0.0</td><td>2020-11-30</td><td></td></tr>
 <tr><td><code>longt5</code></td><td>v4.20.0</td><td>2022-06-16</td><td></td></tr>
@@ -577,6 +595,7 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>mimi_encoder</code></td><td>v5.21.1</td><td>2026-10-29</td><td></td></tr>
 <tr><td><code>mimo_v2_flash</code></td><td>v5.13.0</td><td>2026-07-03</td><td></td></tr>
 <tr><td><code>minicpm3</code></td><td>v5.13.0</td><td>2026-07-03</td><td></td></tr>
+<tr><td><code>minicpm5_moe</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
 <tr><td><code>minicpm_ocr</code></td><td>v5.21.1</td><td>2026-10-29</td><td></td></tr>
 <tr><td><code>minicpm_ocr_vision</code></td><td>v5.21.1</td><td>2026-10-29</td><td></td></tr>
 <tr><td><code>minicpmv4_6</code></td><td>v5.7.0</td><td>2026-04-28</td><td></td></tr>
@@ -614,6 +633,10 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>molmo2_adapter</code></td><td>v5.20.0</td><td>2026-10-15</td><td></td></tr>
 <tr><td><code>molmo2_text</code></td><td>v5.20.0</td><td>2026-10-15</td><td></td></tr>
 <tr><td><code>molmo2_vision</code></td><td>v5.20.0</td><td>2026-10-15</td><td></td></tr>
+<tr><td><code>molmo3</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>molmo3_adapter</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>molmo3_text</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>molmo3_vision</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
 <tr><td><code>moonshine</code></td><td>v4.48.0</td><td>2025-01-10</td><td></td></tr>
 <tr><td><code>moonshine_streaming</code></td><td>v5.2.0</td><td>2026-02-16</td><td></td></tr>
 <tr><td><code>moonshine_streaming_encoder</code></td><td>v5.2.0</td><td>2026-02-16</td><td></td></tr>
@@ -667,12 +690,17 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>olmo_hybrid</code></td><td>v5.3.0</td><td>2026-03-04</td><td></td></tr>
 <tr><td><code>olmoe</code></td><td>v4.45.0</td><td>2024-09-25</td><td></td></tr>
 <tr><td><code>omdet-turbo</code></td><td>v4.45.0</td><td>2024-09-25</td><td></td></tr>
+<tr><td><code>omniasr</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>omniasr_audio</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>omniasr_ctc</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
 <tr><td><code>oneformer</code></td><td>v4.26.0</td><td>2023-01-24</td><td></td></tr>
 <tr><td><code>open-llama</code></td><td>v4.29.0</td><td>2023-05-10</td><td>removed after v4.57.6</td></tr>
 <tr><td><code>openai-gpt</code></td><td>v4.0.0</td><td>2020-11-30</td><td></td></tr>
 <tr><td><code>openai_privacy_filter</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
 <tr><td><code>opt</code></td><td>v4.19.0</td><td>2022-05-12</td><td></td></tr>
 <tr><td><code>ovis2</code></td><td>v4.56.0</td><td>2025-08-29</td><td></td></tr>
+<tr><td><code>ovis2_5</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
+<tr><td><code>ovis2_5_vision</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
 <tr><td><code>ovis2_vision</code></td><td>v5.20.0</td><td>2026-10-15</td><td></td></tr>
 <tr><td><code>owlv2</code></td><td>v4.35.0</td><td>2023-11-02</td><td></td></tr>
 <tr><td><code>owlv2_text_model</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
@@ -688,6 +716,7 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>parakeet_encoder</code></td><td>v4.57.0</td><td>2025-10-03</td><td></td></tr>
 <tr><td><code>parakeet_rnnt</code></td><td>v5.12.0</td><td>2026-06-12</td><td></td></tr>
 <tr><td><code>parakeet_tdt</code></td><td>v5.9.0</td><td>2026-05-20</td><td></td></tr>
+<tr><td><code>param2moe</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
 <tr><td><code>patchtsmixer</code></td><td>v4.36.0</td><td>2023-12-11</td><td></td></tr>
 <tr><td><code>patchtst</code></td><td>v4.36.0</td><td>2023-12-11</td><td></td></tr>
 <tr><td><code>pe_audio</code></td><td>v5.0.0</td><td>2026-01-26</td><td></td></tr>
@@ -709,6 +738,7 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>phi4_multimodal_vision</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
 <tr><td><code>phimoe</code></td><td>v4.46.0</td><td>2024-10-24</td><td></td></tr>
 <tr><td><code>pi0</code></td><td>v5.4.0</td><td>2026-03-27</td><td></td></tr>
+<tr><td><code>pi05</code></td><td>v5.25.0</td><td>2026-12-01</td><td></td></tr>
 <tr><td><code>pix2struct</code></td><td>v4.28.0</td><td>2023-04-13</td><td></td></tr>
 <tr><td><code>pix2struct_text_model</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
 <tr><td><code>pix2struct_vision_model</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
@@ -790,9 +820,15 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>qwen3_vl_moe_vision</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
 <tr><td><code>qwen3_vl_text</code></td><td>v4.57.0</td><td>2025-10-03</td><td></td></tr>
 <tr><td><code>qwen3_vl_vision</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
+<tr><td><code>qwen4</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
 <tr><td><code>qwen4_exp</code></td><td>v5.16.0</td><td>2026-08-26</td><td></td></tr>
 <tr><td><code>qwen4_exp_text</code></td><td>v5.16.0</td><td>2026-08-26</td><td></td></tr>
 <tr><td><code>qwen4_exp_vision</code></td><td>v5.16.0</td><td>2026-08-26</td><td></td></tr>
+<tr><td><code>qwen4_moe</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>qwen4_moe_text</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>qwen4_moe_vision</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>qwen4_text</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
+<tr><td><code>qwen4_vision</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
 <tr><td><code>radio</code></td><td>v5.13.0</td><td>2026-07-03</td><td></td></tr>
 <tr><td><code>rag</code></td><td>v4.0.0</td><td>2020-11-30</td><td></td></tr>
 <tr><td><code>realm</code></td><td>v4.16.0</td><td>2022-01-27</td><td>removed after v4.57.6</td></tr>
@@ -850,6 +886,8 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>sam_vision_model</code></td><td>v4.51.0</td><td>2025-04-05</td><td></td></tr>
 <tr><td><code>sapiens2</code></td><td>v5.10.1</td><td>2026-06-03</td><td></td></tr>
 <tr><td><code>sapiens2_head</code></td><td>v5.10.1</td><td>2026-06-03</td><td></td></tr>
+<tr><td><code>sarvam_mla</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>sarvam_moe</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
 <tr><td><code>seamless_m4t</code></td><td>v4.35.0</td><td>2023-11-02</td><td></td></tr>
 <tr><td><code>seamless_m4t_v2</code></td><td>v4.36.0</td><td>2023-12-11</td><td></td></tr>
 <tr><td><code>seed_oss</code></td><td>v4.56.0</td><td>2025-08-29</td><td></td></tr>
@@ -972,6 +1010,9 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>wav2vec2-bert</code></td><td>v4.37.0</td><td>2024-01-22</td><td></td></tr>
 <tr><td><code>wav2vec2-conformer</code></td><td>v4.20.0</td><td>2022-06-16</td><td></td></tr>
 <tr><td><code>wavlm</code></td><td>v4.15.0</td><td>2021-12-22</td><td></td></tr>
+<tr><td><code>wavtokenizer</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>wavtokenizer_encoder</code></td><td>v5.24.0</td><td>2026-11-21</td><td></td></tr>
+<tr><td><code>weathernext2</code></td><td>v5.26.0</td><td>2026-12-04</td><td></td></tr>
 <tr><td><code>whisper</code></td><td>v4.23.0</td><td>2022-10-10</td><td></td></tr>
 <tr><td><code>xclip</code></td><td>v4.22.0</td><td>2022-09-14</td><td></td></tr>
 <tr><td><code>xclip_text_model</code></td><td>v5.6.0</td><td>2026-04-22</td><td></td></tr>
@@ -1088,9 +1129,9 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>DeepseekV4ForConditionalGeneration</code></td><td>v0.30.0</td><td>native</td><td></td><td></td></tr>
 <tr><td><code>DeepseekVLV2ForCausalLM</code></td><td>v0.7.0</td><td>native</td><td></td><td></td></tr>
 <tr><td><code>DiffusionGemmaForBlockDiffusion</code></td><td>v0.24.0</td><td>native</td><td><code>diffusion_gemma</code></td><td></td></tr>
-<tr><td><code>DomynEdgeForCausalLM</code></td><td>v0.33.0</td><td>native</td><td></td><td></td></tr>
+<tr><td><code>DomynEdgeForCausalLM</code></td><td>v0.33.0</td><td>native</td><td></td><td><code>domynedge</code> b12568</td></tr>
 <tr><td><code>DonutForConditionalGeneration</code></td><td>v0.10.2</td><td>removed (last v0.10.2)</td><td></td><td></td></tr>
-<tr><td><code>DoryForCausalLM</code></td><td>v0.33.0</td><td>native</td><td></td><td></td></tr>
+<tr><td><code>DoryForCausalLM</code></td><td>v0.33.0</td><td>native</td><td><code>dory</code></td><td></td></tr>
 <tr><td><code>Dots1ForCausalLM</code></td><td>v0.9.2</td><td>removed (last v0.23.0)</td><td><code>dots1</code></td><td><code>dots1</code> b5668</td></tr>
 <tr><td><code>Dots3NoteForCausalLM</code></td><td>v0.28.0</td><td>native</td><td><code>dots3_note</code></td><td><code>dots3note</code> b10569</td></tr>
 <tr><td><code>Dots3NoteMTPModel</code></td><td>v0.28.0</td><td>native</td><td></td><td></td></tr>
@@ -1484,16 +1525,16 @@ h3{font-size:1.05rem;margin:1.4em 0 .3em}
 <tr><td><code>XverseForCausalLM</code></td><td>v0.4.0</td><td>removed (last v0.23.0)</td><td></td><td><code>xverse</code> b2576</td></tr>
 <tr><td><code>YiForCausalLM</code></td><td>v0.2.2</td><td>gone (last v0.3.0)</td><td></td><td></td></tr>
 <tr><td><code>Zamba2ForCausalLM</code></td><td>v0.8.0</td><td>native</td><td><code>zamba2</code></td><td></td></tr>
-<tr><td><code>ZayaForCausalLM</code></td><td>v0.34.0</td><td>native</td><td><code>zaya</code></td><td></td></tr>
+<tr><td><code>ZayaForCausalLM</code></td><td>v0.34.0</td><td>native</td><td><code>zaya</code></td><td><code>zaya1</code> b12520</td></tr>
 </tbody></table></div>
 <p>The same data as JSON: <a href="data.json">data.json</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
 <h2 id="method">How was this built?</h2>
 <ul>
-<li><strong>Transformers:</strong> at each of 215 final release tags from v4.0.0 to v5.23.0, every <code>("model_type", "...Config")</code> pair in <code>models/auto/configuration_auto.py</code>, and in <code>auto_mappings.py</code> where newer releases moved the table. "First release" is the first tag that contains the name; release candidates are not counted.</li>
+<li><strong>Transformers:</strong> at each of 218 final release tags from v4.0.0 to v5.26.0, every <code>("model_type", "...Config")</code> pair in <code>models/auto/configuration_auto.py</code>, and in <code>auto_mappings.py</code> where newer releases moved the table. "First release" is the first tag that contains the name; release candidates are not counted.</li>
 <li><strong>vLLM:</strong> at each of 99 final release tags from v0.1.0 to v0.34.0, the model registry (<code>model_loader.py</code>, then <code>models/__init__.py</code>, then <code>models/registry.py</code>). Native classes only; the Transformers-backend, removed and plugin lists of v0.34.0 give the status column.</li>
-<li><strong>Architecture to model_type:</strong> the <code>MODEL_FOR_*_MAPPING_NAMES</code> tables in <code>modeling_auto.py</code> at v5.23.0. A class that two model types share keeps the one that registered it first.</li>
-<li><strong>GGUF:</strong> <code>@ModelBase.register(...)</code> and <code>model_arch</code> in llama.cpp's <code>conversion/</code> package at b12447, text models only. The first build registering each class: binary search over the <code>bNNNN</code> tags in <code>convert_hf_to_gguf.py</code> (and <code>convert-hf-to-gguf.py</code>, and <code>conversion/</code> after the split). Results before b2700 are dropped: the <code>register</code> decorator itself appeared in b2318 and Llama and Mistral moved into it in b2573.</li>
+<li><strong>Architecture to model_type:</strong> the <code>MODEL_FOR_*_MAPPING_NAMES</code> tables in <code>modeling_auto.py</code> at v5.26.0. A class that two model types share keeps the one that registered it first.</li>
+<li><strong>GGUF:</strong> <code>@ModelBase.register(...)</code> and <code>model_arch</code> in llama.cpp's <code>conversion/</code> package at b12971, text models only. The first build registering each class: binary search over the <code>bNNNN</code> tags in <code>convert_hf_to_gguf.py</code> (and <code>convert-hf-to-gguf.py</code>, and <code>conversion/</code> after the split). Results before b2700 are dropped: the <code>register</code> decorator itself appeared in b2318 and Llama and Mistral moved into it in b2573.</li>
 </ul>
 
 <h2 id="limits">What this page does not cover</h2>

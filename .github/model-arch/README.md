@@ -31,8 +31,9 @@ node .github/model-arch/check_browser.js http://127.0.0.1:8765
   examples the prose names (Qwen3, Qwen3.5, Gemma 4, Kimi K2.5, DeepSeek-V2, OLMo 2, the first Qwen, BART) and the special
   case of Mistral Large 4: vLLM v0.34.0 registers `MistralLarge4ForCausalLM`, the name its Mistral-format config loader
   assigns, not the Transformers class `MistralLarge4ForConditionalGeneration`. When an assert fails the prose has to change.
-- `check_browser.js` holds answers read from the registries by hand for v0.34.0 / v5.23.0 / b12447; write new ones per release.
+- `check_browser.js` holds answers read from the registries by hand for v0.34.0 / v5.23.0 / b12447 and v5.25.0 / v5.26.0 / b12969; write new ones per release.
 - `conv_first_b12352_b12447.json` is the converter_first.py output that went into the 2026-11-17 update.
+- `conv_first_b12447_b12971.json` is the one that went into the 2026-12-04 update (Transformers v5.26.0, llama.cpp b12971).
 - A class that two Transformers model types share (v5.23.0: `LlamaForCausalLM` is also listed under `internlm3`) keeps the
   model_type it had; only classes that are new get a mapping.
 - h2g dates added from 2026-11-17 are UTC dates of the tag's commit; older ones were computed in the first build.

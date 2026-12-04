@@ -99,6 +99,12 @@ FAQ = [
      "install pip install \"timm<0.9.0\" to load it, or load it once there and save model.state_dict() instead, which does not depend on module paths." % (d09, prev("0.9.0"))),
     ("How do I fix \"No module named 'timm.layers'\"?",
      "Your timm is older than 0.9.0. Upgrade with pip install -U \"timm>=0.9.0\", or, if you must stay on 0.6, import the same names from timm.models.layers."),
+    ("How do I fix \"ModuleNotFoundError: No module named 'timm'\"?",
+     "That exact message, with nothing after timm, means the Python that runs your code has no timm installed at all; no release removed the "
+     "top-level package. Install it into that same interpreter with python -m pip install timm (the PyPI package and the import name are both timm). "
+     "In a notebook, ComfyUI or another program that ships its own Python, run pip with that program's python executable, because the pip on your PATH "
+     "can belong to a different environment. If the message names a submodule, such as timm.layers or timm.models.layers.norm, timm is installed and "
+     "the two questions above apply."),
     ("Does \"from timm.models.layers import X\" still work?",
      "For the names that existed when timm.models.layers was moved, yes: timm keeps it as a mapping that warns \"Importing from timm.models.layers is "
      "deprecated, please import via timm.layers\". %d public names added to timm.layers since then are not in the mapping, so for those the old path "

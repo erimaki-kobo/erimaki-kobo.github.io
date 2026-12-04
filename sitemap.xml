@@ -74,7 +74,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/model-arch-min-version/</loc>
-<lastmod>2026-11-17</lastmod>
+<lastmod>2026-12-04</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/generation-stop-tokens-check/</loc>
@@ -162,7 +162,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/</loc>
-<lastmod>2026-11-18</lastmod>
+<lastmod>2026-12-04</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/</loc>
@@ -258,6 +258,10 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/llm-benchmark-client-overhead-check/</loc>
+<lastmod>2026-12-03</lastmod>
+</url>
+<url>
+<loc>https://erimaki-kobo.github.io/en/flask-werkzeug-jinja2-removed-name-lookup/</loc>
 <lastmod>2026-12-03</lastmod>
 </url>
 </urlset>

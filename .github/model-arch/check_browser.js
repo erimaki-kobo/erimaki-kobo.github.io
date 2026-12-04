@@ -15,7 +15,9 @@ const cases = [
   ["Mistral Large 4, vLLM's own name", "MistralLarge4ForCausalLM", "", "", ["v0.34.0 (2026-11-16)"], ["not in any release"]],
   ["converter learned a class after b12352", '{"architectures":["Inkling2ForCausalLM"],"model_type":"inkling2"}', "", "", ["v5.23.0", "inkling2", "b12406"], []],
   ["old favourite still the same", '{"architectures":["Gemma4ForConditionalGeneration"],"model_type":"gemma4"}', "5.5.0", "0.19.0", ["v5.5.0", "v0.19.0", "b8637", "new enough"], ["too old"]],
-  ["nonsense", "hello world", "", "", [], ["v0.34.0 (", "v5.23.0 ("]],
+  ["new in TF 5.26.0, converter learned it at b12969", '{"architectures":["Qwen4ForCausalLM"],"model_type":"qwen4_text"}', "5.25.1", "", ["v5.26.0", "too old", "qwen4exp", "b12969"], ["not in any release"]],
+  ["KeyError, model_type new in TF 5.25.0", "KeyError: 'ergo'", "", "", ["v5.25.0"], ["not in any release"]],
+  ["nonsense", "hello world", "", "", [], ["v0.34.0 (", "v5.23.0 (", "v5.26.0 ("]],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
@@ -29,7 +31,7 @@ const cases = [
       fam: document.querySelectorAll("#fam tbody tr").length, h1: document.querySelectorAll("h1").length,
       ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)["@graph"].length,
       over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
-    if (st.tft !== 832 || st.vlt !== 487 || st.fam !== 30 || st.h1 !== 1 || st.ld < 4 || st.over > 0) { fail++; console.log("FAIL static", w, st); }
+    if (st.tft !== 873 || st.vlt !== 487 || st.fam !== 30 || st.h1 !== 1 || st.ld < 4 || st.over > 0) { fail++; console.log("FAIL static", w, st); }
     for (const [name, q, tv, vv, want, not] of cases) {
       n++;
       await p.fill("#q", q); await p.fill("#tv", tv); await p.fill("#vv", vv); await p.click("#go");

@@ -1,0 +1,12 @@
+{"keep": ["itsdangerous|itsdangerous|json"],
+ "notes": {
+  "itsdangerous|itsdangerous|json": "Use Python's json module (import json). ItsDangerous 2.0 warned on use: \"Importing 'itsdangerous.json' is deprecated and will be removed in ItsDangerous 2.1. Use Python's 'json' module instead.\"",
+  "itsdangerous|itsdangerous|TimedJSONWebSignatureSerializer": "Same as JSONWebSignatureSerializer, its base class: JWS support was deprecated in ItsDangerous 2.0 and removed in 2.1; use a dedicated JWS/JWT library such as authlib.",
+  "werkzeug|werkzeug.routing|parse_rule": "An internal helper of the router with no public replacement. Upgrade the library that imports it, or pin werkzeug below 2.2.",
+  "flask|flask|_compat": "Python 2 compatibility helpers. Use the Python 3 names directly: str for string_types and text_type, d.items() for iteritems(d).",
+  "flask|flask|ext": "Import the extension's own package: flask_sqlalchemy instead of flask.ext.sqlalchemy. The Flask 1.0 wheel still contains the flask/ext directory (see the note on the 0.12.3 and 1.0 wheels below), which is why this row says 1.0.1.",
+  "werkzeug|werkzeug|contrib": "Deprecated in 0.15, removed in 1.0.0. The 0.16.1 warnings say where the parts went: cache to the cachelib project, securecookie and sessions to the secure-cookie project, lint and profiler to werkzeug.middleware.lint and werkzeug.middleware.profiler; ProxyFix is in werkzeug.middleware.proxy_fix.",
+  "werkzeug|werkzeug|_compat": "Python 2 compatibility helpers, removed with Python 2 support in Werkzeug 2.0.0. Use the Python 3 names directly.",
+  "jinja2|jinja2|_compat": "Python 2 compatibility helpers, removed with Python 2 support in Jinja2 3.0.0. Use the Python 3 names directly.",
+  "markupsafe|markupsafe|_compat": "Python 2 compatibility helpers, removed with Python 2 support in MarkupSafe 2.0.0. Use the Python 3 names directly."
+ }}
