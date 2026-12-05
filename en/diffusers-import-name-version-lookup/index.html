@@ -56,14 +56,15 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 .s.p{color:var(--warn)}.pin code{white-space:nowrap}.ex button{font-size:.82rem;padding:3px 9px;margin:0 4px 6px 0;background:transparent;color:var(--acc)}
 #res td:first-child{min-width:9em}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'diffusers' (or diffusers.utils, diffusers.models ...): which release", "description": "FluxPipeline needs diffusers 0.30.0; randn_tensor left diffusers.utils in 0.21.0; ONNX pipelines left in 0.43.0. Paste the error: get the releases and the pin.", "url": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "inLanguage": "en", "about": ["diffusers", "ImportError", "Stable Diffusion", "FLUX"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/", "isBasedOn": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/data.json"}, {"@type": "WebApplication", "name": "diffusers import name lookup", "url": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/#lookup", "description": "Paste an ImportError or an import statement and get the diffusers releases in which that name can be imported from that module, the range to pin, and where the name lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from diffusers and its modules, by release", "url": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/data.json", "dateModified": "2026-11-18", "description": "For 43 releases of diffusers (0.0.2 to 0.43.0): the names importable from diffusers and from each of its 1380 modules as release ranges, the life of each module, and the lazy-table entries that cannot resolve. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/data.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/names-core.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/names-modular.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/names-pipelines.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/where.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which diffusers version has FluxPipeline?", "acceptedAnswer": {"@type": "Answer", "text": "diffusers 0.30.0 (2024-08-07) and every release after it. On an older release, or on a 0.30.0.dev0 build made before the pipeline was merged, \"from diffusers import FluxPipeline\" fails with ImportError. Upgrade: pip install -U \"diffusers>=0.30.0\"."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'randn_tensor' from 'diffusers.utils'\"?", "acceptedAnswer": {"@type": "Answer", "text": "Change the import to \"from diffusers.utils.torch_utils import randn_tensor\". diffusers.utils exported randn_tensor from 0.12.0 through 0.20.2 and stopped in 0.21.0 (2023-09-13); diffusers.utils.torch_utils has had it since 0.12.0, so the new import works on old and new releases. If the import is inside a package you do not maintain, pin instead: pip install \"diffusers<0.21.0\"."}}, {"@type": "Question", "name": "Why can't I import OnnxStableDiffusionPipeline from diffusers any more?", "acceptedAnswer": {"@type": "Answer", "text": "diffusers 0.43.0 (2026-11-12) removed the ONNX Runtime pipelines and OnnxRuntimeModel; 0.42.1 is the last release that has them. The deprecation message in 0.42.1 says: \"Please use Optimum for ONNX Runtime support.\" To keep the old code running: pip install \"diffusers<0.43.0\"."}}, {"@type": "Question", "name": "Which diffusers version removed the Flax classes?", "acceptedAnswer": {"@type": "Answer", "text": "diffusers 0.40.0 (2026-08-20) removed all 20 Flax names from the top level, FlaxStableDiffusionPipeline and FlaxUNet2DConditionModel included; 0.39.0 is the last release that has them. Its message recommends migrating to the PyTorch classes or pinning the version."}}, {"@type": "Question", "name": "My diffusers is newer than the version the name needs, and the import still fails. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Three usual reasons. Another copy of diffusers is being imported: print diffusers.__version__ and diffusers.__file__ in the same interpreter. The install is a development build (for example 0.30.0.dev0) made before the name was merged. Or the error names another package: \"Failed to import diffusers.pipelines... because of the following error: cannot import name ... from 'transformers'\" is about transformers or huggingface_hub, not diffusers."}}, {"@type": "Question", "name": "The name in my error is not a pipeline. Does this page cover it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The lookup covers every name that every module of diffusers binds, from 0.0.2 to 0.43.0: 798 top-level names (51 gone from the newest release) and 37577 module-and-name pairs across 1380 modules, 228 of which no longer exist."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name from 'diffusers': the version that has it", "item": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'diffusers' (or diffusers.utils, diffusers.models ...): which release", "description": "FluxPipeline needs diffusers 0.30.0; randn_tensor left diffusers.utils in 0.21.0; ONNX pipelines left in 0.43.0. Paste the error: get the releases and the pin.", "url": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-12-05", "inLanguage": "en", "about": ["diffusers", "ImportError", "Stable Diffusion", "FLUX"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/", "isBasedOn": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/data.json"}, {"@type": "WebApplication", "name": "diffusers import name lookup", "url": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/#lookup", "description": "Paste an ImportError or an import statement and get the diffusers releases in which that name can be imported from that module, the range to pin, and where the name lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from diffusers and its modules, by release", "url": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/data.json", "dateModified": "2026-12-05", "description": "For 43 releases of diffusers (0.0.2 to 0.43.0): the names importable from diffusers and from each of its 1380 modules as release ranges, the life of each module, and the lazy-table entries that cannot resolve. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/data.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/names-core.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/names-modular.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/names-pipelines.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/where.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which diffusers version has FluxPipeline?", "acceptedAnswer": {"@type": "Answer", "text": "diffusers 0.30.0 (2024-08-07) and every release after it. On an older release, or on a 0.30.0.dev0 build made before the pipeline was merged, \"from diffusers import FluxPipeline\" fails with ImportError. Upgrade: pip install -U \"diffusers>=0.30.0\"."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'randn_tensor' from 'diffusers.utils'\"?", "acceptedAnswer": {"@type": "Answer", "text": "Change the import to \"from diffusers.utils.torch_utils import randn_tensor\". diffusers.utils exported randn_tensor from 0.12.0 through 0.20.2 and stopped in 0.21.0 (2023-09-13); diffusers.utils.torch_utils has had it since 0.12.0, so the new import works on old and new releases. If the import is inside a package you do not maintain, pin instead: pip install \"diffusers<0.21.0\"."}}, {"@type": "Question", "name": "Why can't I import OnnxStableDiffusionPipeline from diffusers any more?", "acceptedAnswer": {"@type": "Answer", "text": "diffusers 0.43.0 (2026-11-12) removed the ONNX Runtime pipelines and OnnxRuntimeModel; 0.42.1 is the last release that has them. The deprecation message in 0.42.1 says: \"Please use Optimum for ONNX Runtime support.\" To keep the old code running: pip install \"diffusers<0.43.0\"."}}, {"@type": "Question", "name": "Which diffusers version removed the Flax classes?", "acceptedAnswer": {"@type": "Answer", "text": "diffusers 0.40.0 (2026-08-20) removed all 20 Flax names from the top level, FlaxStableDiffusionPipeline and FlaxUNet2DConditionModel included; 0.39.0 is the last release that has them. Its message recommends migrating to the PyTorch classes or pinning the version."}}, {"@type": "Question", "name": "My diffusers is newer than the version the name needs, and the import still fails. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Three usual reasons. Another copy of diffusers is being imported: print diffusers.__version__ and diffusers.__file__ in the same interpreter. The install is a development build (for example 0.30.0.dev0) made before the name was merged. Or the error names another package: \"Failed to import diffusers.pipelines... because of the following error: cannot import name ... from 'transformers'\" is about transformers or huggingface_hub, not diffusers."}}, {"@type": "Question", "name": "The name in my error is not a pipeline. Does this page cover it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The lookup covers every name that every module of diffusers binds, from 0.0.2 to 0.43.0: 798 top-level names (51 gone from the newest release) and 37577 module-and-name pairs across 1380 modules, 228 of which no longer exist."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name from 'diffusers': the version that has it", "item": "https://erimaki-kobo.github.io/en/diffusers-import-name-version-lookup/"}]}]}</script>
 </head>
 <body>
 <main>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>ImportError: cannot import name 'X' from 'diffusers' (or diffusers.utils, diffusers.models ...): which releases have it</h1>
 <p class="lede"><strong>The error has one of three causes: your diffusers is older than the release that added the name, the name was removed, or it moved to another module.</strong> Added: <code>FluxPipeline</code> needs diffusers 0.30.0, <code>WanPipeline</code> 0.33.0, <code>StableDiffusion3Pipeline</code> 0.29.0. Removed: the ONNX pipelines in 0.43.0 (2026-11-12; last release with them 0.42.1), the Flax classes in 0.40.0 (2026-08-20; last 0.39.0), the k-diffusion pipelines in 0.37.0 (2026-03-05; last 0.36.0). Moved: <code>randn_tensor</code> left <code>diffusers.utils</code> in 0.21.0 (2023-09-13) and imports from <code>diffusers.utils.torch_utils</code> in every release since 0.12.0. For any other name, in any module of diffusers, paste the error below.</p>
-<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; diffusers 0.0.2 to 0.43.0, the first release of each of 43 minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; diffusers 0.0.2 to 0.43.0, the first release of each of 43 minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected 2026-12-05</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from diffusers import HunyuanDiTPipeline</code> works from 0.28.1 (2024-06-04), not only from 0.29.0. Every release was then read once from PyPI: 72 top-level names (and 1,439 module-and-name pairs in all) differ, in a release this page did not read, from what the page said for that release (0.1.1 to 0.1.3, which have no git tag, had been given the names of 0.0.2). The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -74,7 +75,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 </div>
 <p class="ex note">Examples: <button type="button" data-ex="ImportError: cannot import name &#x27;FluxPipeline&#x27; from &#x27;diffusers&#x27; (/usr/local/lib/python3.11/site-packages/diffusers/__init__.py)" data-v="0.29.2">FluxPipeline on 0.29.2</button><button type="button" data-ex="ImportError: cannot import name &#x27;randn_tensor&#x27; from &#x27;diffusers.utils&#x27;" data-v="">randn_tensor</button><button type="button" data-ex="from diffusers import OnnxStableDiffusionPipeline, FlaxStableDiffusionPipeline, StableDiffusionKDiffusionPipeline" data-v="0.43.0">removed families</button><button type="button" data-ex="ModuleNotFoundError: No module named &#x27;diffusers.models.unet_2d_condition&#x27;" data-v="">a module that moved</button><button type="button" data-ex="from diffusers.models.embeddings import PositionNet" data-v="">PositionNet</button><button type="button" data-ex="cannot import name &#x27;OnnxStableDiffusionInpaintPipelineLegacy&#x27; from &#x27;diffusers&#x27;" data-v="0.31.0">listed but broken</button><button type="button" data-ex="retrieve_timesteps" data-v="">a bare name</button></p>
 <div id="res" aria-live="polite"></div>
-<p class="note">Runs in your browser on <a href="data.json">data.json</a> and four more files it loads when needed (1147 KB in all); nothing you paste is sent anywhere. Understands <code>cannot import name</code>, <code>No module named 'diffusers...'</code>, <code>module diffusers has no attribute</code>, <code>Failed to import diffusers...</code> and plain <code>from diffusers... import ...</code> lines. Covers 798 top-level names and 37577 module-and-name pairs in 1380 modules.</p>
+<p class="note">Runs in your browser on <a href="data.json">data.json</a> and four more files it loads when needed (1216 KB in all); nothing you paste is sent anywhere. Understands <code>cannot import name</code>, <code>No module named 'diffusers...'</code>, <code>module diffusers has no attribute</code>, <code>Failed to import diffusers...</code> and plain <code>from diffusers... import ...</code> lines. Covers 798 top-level names and 37577 module-and-name pairs in 1380 modules.</p>
 </div>
 
 <h2 id="added">Which diffusers version added the pipeline, model or scheduler I am importing?</h2>
@@ -199,7 +200,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source; it does not mean the class works with your versions of torch or transformers.</li>
-<li>Only the first release of each minor version was read. A change made in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version. Every release was also read once (102 releases, from the wheels on PyPI, with the same rules): 72 top-level names and 1,439 module-and-name pairs in all differ, in a release this page did not read, from what the page says for that release (all 0.0.x releases count as one minor here; 0.1.1 to 0.1.3 are compared with 0.0.2, whose data the lookup uses for them). The lookup prints those patch releases under the range.</li>
 <li>The answer assumes the optional backends are installed. Without one, a top-level import of a name that needs it still succeeds and returns a placeholder; a few packages below the top level then hand out more placeholders than they have real names.</li>
 <li>Importing a name can still fail for another reason: the file that defines it imports something your transformers or huggingface_hub does not have. That shows up as "Failed to import ..." with a second error underneath.</li>
 <li>"Instead" is given only where the source of the last release with the name states it, or where the same name is defined elsewhere in 0.43.0. Community pipelines (<code>custom_pipeline=...</code>) and forks are not covered.</li>
@@ -385,13 +386,32 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     return "<tr><td>" + nameHtml + "<br><span class=\"note\">" + esc(modLabel) + "</span></td><td>" + status + "</td><td>" + cell + "</td></tr>";
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(m, name) {
+    var pr = patchFor(m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(m, name) {
+    var pr = patchFor(m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(m, mine) {
     var cell, status;
     if (!modEver(m)) {
-      var mv = movedModule(m);
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release from " + rel(0)[0] + " to " + D.latest + " has a module " + code(label(m)) + "." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(k)); }).join(", ") + "." : "");
+      var mv = movedModule(m), pm = patchFor(m, null);
+      status = "<span class=\"s n\">" + (pm ? "patch releases only" : "never there") + "</span>";
+      cell = (pm ? "No first release of a minor version from " : "No release from ") + rel(0)[0] + " to " + D.latest + " has a module " + code(label(m)) + "." +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(k)); }).join(", ") + "." : "") +
+        patchNote(m, null) + (mine !== null && pm ? mineText(patchExact(m, null) === true, "the module") : "");
       return row(code(label(m)), "module", status, cell);
     }
     var ps = modPairs(m), last = ps[ps.length - 1], now = last[1] === 0;
@@ -404,12 +424,14 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     } else if (last[0] > 0) {
       cell += "<br><span class=\"pin\">Needs: <code>pip install \"diffusers&gt;=" + rel(last[0])[0] + "\"</code></span>";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), "the module");
+    cell += patchNote(m, null);
+    var pxm = patchExact(m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), "the module");
     return row(code(label(m)), "module", status, cell);
   }
 
   function answerName(m, name, mine) {
-    if (!modEver(m)) {
+    if (!modEver(m) && !patchFor(m, name)) {
       var wn0 = whereNow(name, null);
       return row(code(name), label(m), "<span class=\"s n\">no such module</span>",
         "No release from " + rel(0)[0] + " to " + D.latest + " has a module " + code(label(m)) + "." +
@@ -418,13 +440,15 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     var table = namesOf(m) || {}, ri = table[name], cell, status;
     var st = staleFor(m, name);
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(name, m), mp = modPairs(m), mlast = mp[mp.length - 1];
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release from " + rel(0)[0] + " to " + D.latest + " lets you import this name from " + code(label(m)) + "." +
+      var nn = near(name, Object.keys(table)), wn = whereNow(name, m), mp = modEver(m) ? modPairs(m) : [[0, 0]], mlast = mp[mp.length - 1];
+      var pn = patchFor(m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " : "No release from ") + rel(0)[0] + " to " + D.latest + " lets you import this name from " + code(label(m)) + "." + patchNote(m, name) +
+        (mine !== null && pn ? mineText(patchExact(m, name) === true, "it") : "") +
         (mlast[1] ? " The module itself is gone since " + rel(mlast[1])[0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
     } else {
       var ps = pairsOf(ri), last = ps[ps.length - 1], now = last[1] === 0;
       status = now ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -436,7 +460,9 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
       } else if (last[0] > 0) {
         cell += "<br><span class=\"pin\">Needs: <code>pip install \"diffusers&gt;=" + rel(last[0])[0] + "\"</code></span>";
       }
-      if (mine !== null) cell += mineText(inRange(ps, mine), "it");
+      cell += patchNote(m, name);
+      var px = patchExact(m, name);
+      if (mine !== null) cell += mineText(px !== null ? px : inRange(ps, mine), "it");
     }
     st.forEach(function (s) {
       cell += "<br><span class=\"note\">From " + rel(s[4])[0] + (s[5] ? " through " + lastBefore(s[5]) : " on") + " the module's lazy table still lists this name, but the entry points to " +
@@ -448,7 +474,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
   }
 
   function answerBare(name, mine) {
-    if (D.top[name]) return answerName("", name, mine);
+    if (D.top[name] || patchFor("", name)) return answerName("", name, mine);
     var hits = [];
     ["core", "pipelines", "modular"].forEach(function (c) {
       var t = CH[c] || {};
@@ -505,7 +531,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
           return q.name === null ? answerModule(q.mod, mine) : q.mod === "?" ? answerBare(q.name, mine) : answerName(q.mod, q.name, mine);
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">Read at the first release of every minor version (" + D.releases.length + " releases, " + rel(0)[0] + " to " + D.latest +
-        "); patch releases in between are assumed to keep the names. \"Has it\" means the import statement succeeds with the optional backends installed.</p>";
+        (D.patch ? "); all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown." :
+        "); patch releases in between are assumed to keep the names.") + " \"Has it\" means the import statement succeeds with the optional backends installed.</p>";
       done();
     }).catch(function (e) { $("status").textContent = "Could not load the names (" + e.message + "). The tables below still apply."; done(); });
   }

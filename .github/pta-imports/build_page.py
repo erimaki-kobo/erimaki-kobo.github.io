@@ -57,6 +57,18 @@ def also_at(l, n, except_m, i):
     return sorted(out, key=lambda m: (m.count("."), m))
 
 
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D[l]["patch"]
+PATCH = {l: {k: (D[l].get("patch_lists", [])[x] if isinstance(x, int) else x) for k, x in D[l].get("patch", {}).items()} for l in LIBS}
+N_PATCH = {l: sum(1 for k in PATCH[l] if not k.endswith(":")) for l in LIBS}
+N_PATCH_TOP = {l: sum(1 for k in PATCH[l] if k.startswith(":")) for l in LIBS}
+assert [r[0] for r in PATCH["trl"][":SFTTrainer"]][0] == "0.4.2" and span("trl", "", "SFTTrainer")[0] == "0.5.0"
+for l, k in (("trl", ":PPOTrainer"), ("trl", "experimental.ppo:PPOTrainer"), ("peft", ":prepare_model_for_int8_training"), ("peft", ":LoraConfig"),
+             ("accelerate", ":PartialState"), ("accelerate", "utils:is_npu_available"), ("accelerate", "utils:is_tpu_available"),
+             ("accelerate", "utils:is_safetensors_available")):
+    assert k not in PATCH[l], (l, k)        # the facts the prose names hold in every patch release too
+assert not any(not r[2] for r in PATCH["trl"][":DataCollatorForCompletionOnlyLM"] + PATCH["trl"][":setup_chat_format"])   # only earlier starts
+PATCH_READ = {l: D[l].get("patch_read", 0) for l in LIBS}
+
 # ---- facts the prose states ----------------------------------------------------------------------------------------------------
 assert span("peft", "", "prepare_model_for_int8_training") == ("0.2.0", "0.10.0") and span("peft", "", "prepare_model_for_kbit_training") == ("0.4.0", None)
 assert span("trl", "", "DataCollatorForCompletionOnlyLM") == ("0.5.0", "0.20.0")
@@ -219,7 +231,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>The library named after "from" is too old for the name, or too new because the name was removed.</strong> The common ones: trl removed <code>DataCollatorForCompletionOnlyLM</code> in 0.20.0 (use <code>SFTConfig(completion_only_loss=True)</code>), <code>setup_chat_format</code> in 0.26.0 (use <code>clone_chat_template</code>), and {len(T29)} top-level names in 0.29.0, <code>PPOTrainer</code> and <code>ORPOTrainer</code> among them, most of which were then importable from <code>trl.experimental</code>. peft removed <code>prepare_model_for_int8_training</code> in 0.10.0 (use <code>prepare_model_for_kbit_training</code>). <code>accelerate.utils</code> has <code>is_npu_available</code> only from 0.21.0, which is why an older accelerate breaks <code>import peft</code>. For any other name, in any module of the three libraries, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["trl"]["asof"]} &middot; {cov}, the first release of each minor version &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["trl"]["asof"]} &middot; {cov}, the first release of each minor version, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from trl import SFTTrainer</code> works from trl 0.4.2 ({PATCH["trl"][":SFTTrainer"][0][1]}), not only from 0.5.0. Every release was then read once from PyPI: {N_PATCH_TOP["trl"]} top-level names of trl ({N_PATCH["trl"]:,} module-and-name pairs), {N_PATCH_TOP["peft"]} of peft ({N_PATCH["peft"]}) and {N_PATCH_TOP["accelerate"]} of accelerate ({N_PATCH["accelerate"]}) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -271,7 +284,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source, with the optional packages installed.</li>
-<li>Only the first release of each minor version was read (and the newest release). A change made in a patch release is attributed to the next minor. Releases on PyPI without a git tag were skipped: trl 0.9.2, so trl's 0.9 line is read at 0.9.3.</li>
+<li>The ranges use the first release of each minor version (and the newest release); trl's 0.9 line is read at 0.9.3, as 0.9.2 has no git tag. Every release was also read once from the wheels on PyPI, with the same rules (peft {PATCH_READ["peft"]}, trl {PATCH_READ["trl"]}, accelerate {PATCH_READ["accelerate"]} releases, trl 0.9.2 included): the lookup prints the patch releases whose names differ from the release read for their minor.</li>
 <li>The import can still fail for another reason: the file that defines the name imports something your transformers does not have. That shows up as a second <code>cannot import name ... from 'transformers'</code>; see the related page below.</li>
 </ul>
 

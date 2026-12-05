@@ -23,3 +23,19 @@ node check_browser.js http://127.0.0.1:PORT
 - Results on 2026-11-25: 59 releases (0.0.2 to 2.14.4), 114 modules, 6,432 module-and-name pairs; 469 module-release
   names added by mig_hist.py; 197 removed names; 1,158 hints. test_data: 7,988 top-level name-release pairs, 443 edges,
   19,496 definitions in 1,219 file versions; anchors.py 19 checks; check_browser 10 lookups x 2 widths, examples, deep link.
+- 2026-12-05: names added or removed in a patch release had been dated to the next minor (for example the module
+  `pydantic.v1` is in 1.10.15 and later 1.10.x, `AnyWebsocketUrl` in 2.7.1). New step after build_data.py:
+  `python3 -I patch_check.py pypi.json names_hist.py pydantic cache/ --min 0.0.2 --upto <latest> --data out/pydantic.json
+  --post getattr_hist.py --post mig_hist.py > patch_check.json; python3 -I add_patch.py out/pydantic.json patch_check.json <today>`.
+  patch_check.py fetches every final release once from PyPI (the wheel; nothing installed or run, no git) and runs this
+  directory's names_hist.py, getattr_hist.py and mig_hist.py, unchanged, on all releases of each minor, with a stand-in
+  for fetch.py (and for `git show`) that hands them the files. Read this way, the first release of each of the 58
+  minors with more than one release gives exactly the names in pydantic.json (0 differing pairs). add_patch.py keeps a
+  patch release only where it differs from the first release of its minor and from pydantic.json. Result: 173 releases
+  read; 35 top-level names differ in some patch release (25 of them only in 0.x; the other 10: AnyWebsocketUrl, FtpUrl,
+  WebsocketUrl from 2.7.1, GetPydanticSchema and PyObject in 2.0.3, ModelWrapValidatorHandler from 2.10.4,
+  PydanticDeprecatedSince212 from 2.12.3, v1 from 1.10.15, sys and warnings from 1.10.24); 1,542 module-and-name pairs
+  (28 modules) in all. tool.js (../pta-imports) prints them. The 2026-12-05 page was rebuilt from scratch with the
+  commands above (pd.git blobless; names_hist, getattr_hist, mig_hist, build_data reproduced the published pydantic.json
+  byte for byte, and build_page with the published tool.js reproduced the published index.html).
+  check_browser.js: 13 lookups x 2 widths ALL PASS.

@@ -24,7 +24,7 @@ for (const [tag, name, got] of expected) {
 check("statusAt agrees with the source for " + expected.length + " (tag, architecture) pairs", bad === 0);
 
 let r = ask("LLAMA_SPLIT_MODE_TENSOR not implemented for architecture 'deepseek2'", "b12000");
-check("deepseek2 b12000 refused, no enabling build", /b12000 refuses deepseek2/.test(r) && /No build up to b12860 accepts it/.test(r));
+check("deepseek2 b12000 refused, no enabling build", /b12000 refuses deepseek2/.test(r) && /No build up to b12997 accepts it/.test(r));
 r = ask("llama_model_load: error loading model: LLAMA_SPLIT_MODE_TENSOR not implemented for architecture 'lfm2'", "10548");
 check("lfm2 b10548 refused, accepted from b10549", /b10548 refuses lfm2/.test(r) && /accepted from b10549/.test(r));
 r = ask("lfm2", "b10549"); check("lfm2 b10549 accepted", /b10549 accepts lfm2/.test(r));
@@ -39,8 +39,10 @@ r = ask("deepseek2", "b9018"); check("deepseek2 b9018: error printed", /b9018 re
 r = ask("qwen35moe", "b9500"); check("qwen35moe b9500 accepted (silent window does not matter)", /b9500 accepts qwen35moe/.test(r));
 r = ask("qwen35", "b8700"); check("b8700 has no -sm tensor", /has no -sm tensor/.test(r));
 r = ask("kimi-k3", "b10000"); check("kimi-k3 unknown to b10000, added b10448", /does not know this architecture/.test(r) && /b10448/.test(r));
-r = ask("general.architecture str = bloom", ""); check("bloom refused now, history shown", /Refused in b12860/.test(r) && /from b12818/.test(r));
-r = ask("gemma4", ""); check("gemma4 accepted now", /Accepted in b12860/.test(r));
+r = ask("general.architecture str = bloom", ""); check("bloom refused now, history shown", /Refused in b12997/.test(r) && /from b12818/.test(r));
+r = ask("gemma4", ""); check("gemma4 accepted now", /Accepted in b12997/.test(r));
+r = ask("LLAMA_SPLIT_MODE_TENSOR not implemented for architecture 'apertus'", "b12898"); check("apertus b12898 refused (2026-12-05)", /b12898 refuses apertus/.test(r));
+r = ask("apertus", "b12897"); check("apertus b12897 accepted", /b12897 accepts apertus/.test(r));
 r = ask("common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort", "b12000");
 check("fit message recognised as a warning", /warning, in the source from b8738/.test(r) && /contains it/.test(r));
 r = ask("simultaneous use of SPLIT_MODE_TENSOR and KV cache quantization not implemented", "b9455");

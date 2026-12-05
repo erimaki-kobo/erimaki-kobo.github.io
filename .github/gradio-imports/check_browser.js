@@ -16,6 +16,9 @@ const cases = [
   ["typo", "cannot import name 'Textbx' from 'gradio'", "", ["never there", "Textbox"], []],
   ["nothing", "FooBarBazQux", "", ["never there", "No release of gradio"], []],
   ["markup", "<img src=x onerror=alert(1)> cannot import name 'Blocks' from 'gradio'", "", ["from 3.0.1"], []],
+  // 2026-12-05: patch releases (every release read from the wheels on PyPI)
+  ["patch 5.13.2", "from gradio import Component", "5.13.2", ["from 5.14.0", "5.13.2 (", "has it", "Your gradio 5.13.2: has it."], []],
+  ["patch 5.13.1", "from gradio import Component", "5.13.1", ["Your gradio 5.13.1: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

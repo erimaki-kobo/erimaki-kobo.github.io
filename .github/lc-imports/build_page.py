@@ -46,6 +46,12 @@ def mspan(l, m):
 
 
 L, C, K = D["langchain"], D["langchain_classic"], D["langchain_core"]
+# 2026-12-05: langchain-core (the one library read per minor) read at every release once (patch_check.py, add_patch.py)
+KP = {k: (K.get("patch_lists", [])[x] if isinstance(x, int) else x) for k, x in K.get("patch", {}).items()}
+N_KP, N_KP_TOP = sum(1 for k in KP if not k.endswith(":")), sum(1 for k in KP if k.startswith(":"))
+assert KP["rate_limiters:InMemoryRateLimiter"][0][0] == "0.2.24" and span("langchain_core", "rate_limiters", "InMemoryRateLimiter")[0] == "0.3.0"
+for k in ("memory:", "pydantic_v1:", "messages:HumanMessage", "documents:Document", "prompts:PromptTemplate"):
+    assert k not in KP, k          # the facts the prose names hold in every patch release too
 i10 = idx("langchain", "1.0.0")
 d10 = rel("langchain", i10)[1]
 last03 = rel("langchain", i10 - 1)[2]
@@ -182,7 +188,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>LangChain 1.0.0 ({d10}) removed {len(GONE10)} of its top-level modules, among them <code>langchain.chains</code>, <code>langchain.schema</code>, <code>langchain.memory</code>, <code>langchain.llms</code> and <code>langchain.vectorstores</code>; {last03} is the last release with them.</strong> {len(in_classic)} of them live on under the same path in the separate package <code>langchain-classic</code>: <code>pip install langchain-classic</code>, then <code>from langchain_classic.chains import LLMChain</code>. Messages, documents and prompts are in <code>langchain_core</code>. Model classes such as <code>ChatOpenAI</code> are in the provider packages (<code>langchain_openai</code>). Many names under <code>langchain.*</code> in 0.1 to 0.3 were never defined there: they were forwarded to <code>langchain_community</code> and worked only with it installed. For any name, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {L["asof"]} &middot; langchain {rel("langchain", 0)[0]} to {L["latest"]} (every release, {len(L["releases"])}), langchain-classic {rel("langchain_classic", 0)[0]} to {C["latest"]}, langchain-core {rel("langchain_core", 0)[0]} to {K["latest"]} &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {L["asof"]} &middot; langchain {rel("langchain", 0)[0]} to {L["latest"]} (every release, {len(L["releases"])}), langchain-classic {rel("langchain_classic", 0)[0]} to {C["latest"]}, langchain-core {rel("langchain_core", 0)[0]} to {K["latest"]} (first release of each minor, with patch releases that differ noted) &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> langchain-core was read only at the first release of each minor version, so a name added or removed in one of its patch releases was dated to the next minor. For example, <code>from langchain_core.rate_limiters import InMemoryRateLimiter</code> works from langchain-core 0.2.24 ({KP["rate_limiters:InMemoryRateLimiter"][0][1]}), not only from 0.3.0. Every langchain-core release was then read once from PyPI: {N_KP_TOP} top-level names and {N_KP:,} module-and-name pairs in all differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. langchain and langchain-classic were already read at every release.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -222,7 +229,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import resolves in the source, with langchain-community installed for forwarded names.</li>
-<li>langchain 0.0.x is not read; "0.1.0 or earlier" means the name was there in the first release read. langchain-core is read from 0.1.47 (its first git tag), at the first release of each minor.</li>
+<li>langchain 0.0.x is not read; "0.1.0 or earlier" means the name was there in the first release read. langchain-core is read from 0.1.47 (its first git tag), at the first release of each minor; every later release was also read once ({K.get("patch_read", 0)} releases, from the wheels on PyPI, with the same rules), and the lookup prints the patch releases that differ under the range.</li>
 <li>langchain_community and the provider packages (langchain_openai, ...) are not read; the lookup names them only where langchain itself points to them.</li>
 <li>A forwarded name is taken from <code>__all__</code>; in 0.1 the forwarding passed along any name of the target module, so a few more names worked.</li>
 </ul>

@@ -56,14 +56,15 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 .pin code{white-space:nowrap}.ex button{font-size:.82rem;padding:3px 9px;margin:0 4px 6px 0;background:transparent;color:var(--acc)}
 #res td:first-child{min-width:9em}td code{overflow-wrap:anywhere}main p,main h3,main li{overflow-wrap:break-word}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'sentence_transformers' (or .models, .util, .losses, ...): which vers", "description": "sentence-transformers 5.4.0 moved its modules but kept the old paths; models.BERT left in 2.0.0, util.snapshot_download in 5.1.0. Paste the error.", "url": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "inLanguage": "en", "about": ["sentence-transformers", "ImportError", "embeddings"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "sentence-transformers import name lookup", "url": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/#lookup", "description": "Paste an ImportError or an import statement and get the sentence-transformers releases in which that name can be imported from that module, the range to pin, and where it lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from sentence-transformers and its modules, by release", "url": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/sentence_transformers.json", "dateModified": "2026-11-18", "description": "For 34 releases of sentence-transformers (0.1.0 to 6.3.0): the names importable from every module, including the old module paths served by its import hook. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/sentence_transformers.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does \"from sentence_transformers.models import Transformer\" still work after 5.4.0?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. sentence-transformers 5.4.0 (2026-04-09) moved its modules, for example sentence_transformers.models to sentence_transformers.sentence_transformer.modules, and installs an import hook that serves 133 old paths from their new places, with a DeprecationWarning. An old path that fails on 5.4.0 or later fails for another reason: the name was removed, or it was never in that module."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'BERT' from 'sentence_transformers.models'\"?", "acceptedAnswer": {"@type": "Answer", "text": "sentence-transformers 2.0.0 (2021-06-24) removed the per-architecture modules (BERT, RoBERTa, DistilBERT, XLNet and others). Use models.Transformer(\"bert-base-uncased\"), which loads any Hugging Face model, or pin pip install \"sentence-transformers<2.0.0\"."}}, {"@type": "Question", "name": "Importing sentence_transformers fails with \"cannot import name 'cached_download' from 'huggingface_hub'\". What do I upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "sentence-transformers. Releases before 2.3.0 (2024-01-29) import cached_download, which huggingface_hub removed in 0.26.0. pip install -U \"sentence-transformers>=2.3.0\" fixes it; the huggingface_hub page linked below has the details."}}, {"@type": "Question", "name": "Where did sentence_transformers.util.snapshot_download go?", "acceptedAnswer": {"@type": "Answer", "text": "sentence-transformers 5.1.0 (2025-08-06) turned util into a package and stopped passing snapshot_download along. Import it from huggingface_hub, where it always came from."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name from sentence_transformers: versions", "item": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'sentence_transformers' (or .models, .util, .losses, ...): which vers", "description": "sentence-transformers 5.4.0 moved its modules but kept the old paths; models.BERT left in 2.0.0, util.snapshot_download in 5.1.0. Paste the error.", "url": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-12-05", "inLanguage": "en", "about": ["sentence-transformers", "ImportError", "embeddings"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "sentence-transformers import name lookup", "url": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/#lookup", "description": "Paste an ImportError or an import statement and get the sentence-transformers releases in which that name can be imported from that module, the range to pin, and where it lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from sentence-transformers and its modules, by release", "url": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/sentence_transformers.json", "dateModified": "2026-12-05", "description": "For 34 releases of sentence-transformers (0.1.0 to 6.3.0): the names importable from every module, including the old module paths served by its import hook. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/sentence_transformers.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does \"from sentence_transformers.models import Transformer\" still work after 5.4.0?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. sentence-transformers 5.4.0 (2026-04-09) moved its modules, for example sentence_transformers.models to sentence_transformers.sentence_transformer.modules, and installs an import hook that serves 133 old paths from their new places, with a DeprecationWarning. An old path that fails on 5.4.0 or later fails for another reason: the name was removed, or it was never in that module."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'BERT' from 'sentence_transformers.models'\"?", "acceptedAnswer": {"@type": "Answer", "text": "sentence-transformers 2.0.0 (2021-06-24) removed the per-architecture modules (BERT, RoBERTa, DistilBERT, XLNet and others). Use models.Transformer(\"bert-base-uncased\"), which loads any Hugging Face model, or pin pip install \"sentence-transformers<2.0.0\"."}}, {"@type": "Question", "name": "Importing sentence_transformers fails with \"cannot import name 'cached_download' from 'huggingface_hub'\". What do I upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "sentence-transformers. Releases before 2.3.0 (2024-01-29) import cached_download, which huggingface_hub removed in 0.26.0. pip install -U \"sentence-transformers>=2.3.0\" fixes it; the huggingface_hub page linked below has the details."}}, {"@type": "Question", "name": "Where did sentence_transformers.util.snapshot_download go?", "acceptedAnswer": {"@type": "Answer", "text": "sentence-transformers 5.1.0 (2025-08-06) turned util into a package and stopped passing snapshot_download along. Import it from huggingface_hub, where it always came from."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name from sentence_transformers: versions", "item": "https://erimaki-kobo.github.io/en/sentence-transformers-import-name-version-lookup/"}]}]}</script>
 </head>
 <body>
 <main>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>ImportError: cannot import name 'X' from 'sentence_transformers' (or .models, .util, .losses, ...): which versions have it</h1>
 <p class="lede"><strong>Old import paths still work: sentence-transformers 5.4.0 (2026-04-09) moved its modules but serves 133 old paths through an import hook, with a DeprecationWarning.</strong> So an import that fails is usually one of these. <code>models.BERT</code>, <code>models.RoBERTa</code> and the other per-architecture modules left in 2.0.0 (2021-06-24); use <code>models.Transformer</code>. <code>util.snapshot_download</code> left in 5.1.0 (2025-08-06); import it from <code>huggingface_hub</code>. <code>cannot import name 'cached_download' from 'huggingface_hub'</code> while importing sentence_transformers means your sentence-transformers is older than 2.3.0 (2024-01-29): upgrade it. Your version can also be older than the name, for example <code>SparseEncoder</code> needs 5.0.0. For any other name, paste the error below.</p>
-<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; sentence-transformers 0.1.0 to 6.3.0, the first release of each of 34 minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; sentence-transformers 0.1.0 to 6.3.0, the first release of each of 34 minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected 2026-12-05</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from sentence_transformers import CrossEncoder</code> works from 0.3.8 (2020-10-19), not only from 0.4.0. Every release was then read once from PyPI: 6 top-level names (and 642 module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -74,7 +75,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 </div>
 <p class="ex note">Examples: <button type="button" data-ex="ImportError: cannot import name &#x27;BERT&#x27; from &#x27;sentence_transformers.models&#x27;" data-v="2.2.2">models.BERT</button><button type="button" data-ex="from sentence_transformers.util import snapshot_download" data-v="5.1.0">util.snapshot_download</button><button type="button" data-ex="from sentence_transformers import SparseEncoder" data-v="4.1.0">SparseEncoder</button><button type="button" data-ex="from sentence_transformers.models import Transformer, Pooling" data-v="6.3.0">models after 5.4.0</button><button type="button" data-ex="cannot import name &#x27;cached_download&#x27; from &#x27;sentence_transformers.util&#x27;" data-v="">util.cached_download</button></p>
 <div id="res" aria-live="polite"></div>
-<p class="note">Runs in your browser on <a href="sentence_transformers.json">sentence_transformers.json</a> (166 KB); nothing you paste is sent anywhere. Covers 6,679 module-and-name pairs in 375 modules, old paths included.</p>
+<p class="note">Runs in your browser on <a href="sentence_transformers.json">sentence_transformers.json</a> (199 KB); nothing you paste is sent anywhere. Covers 6,679 module-and-name pairs in 375 modules, old paths included.</p>
 </div>
 
 <h2 id="removed">Which names were really removed?</h2>
@@ -153,7 +154,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source.</li>
-<li>Only the first release of each minor version was read (and the newest). A change in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version (and the newest). Every release was also read once (76 releases, from the files on PyPI, with the same rules, the module aliases included): 6 top-level names and 642 module-and-name pairs in all differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range.</li>
 <li>The deprecated paths may be removed in a future release; the hook's message says so. The lookup follows the release you give.</li>
 </ul>
 
@@ -210,6 +211,9 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     var reErr = new RegExp("cannot import name " + Q + "([A-Za-z_]\\w*)" + Q + "\\s+from\\s+(?:partially initialized module\\s+)?" + Q + "(" + LIBRX + "(?:\\.\\w+)*)", "g");
     while ((m = reErr.exec(text))) add(m[1], m[2]);
     rest = rest.replace(reErr, " ").replace(/\([^()]*(?:site-packages|dist-packages|__init__\.py)[^()]*\)/g, " ");
+    var reColon = new RegExp("`(" + LIBRX + "(?:\\.\\w+)*):([A-Za-z_]\\w*)`", "g");   // pydantic 2: "`pydantic:Required` has been removed in V2."
+    while ((m = reColon.exec(rest))) add(m[m.length - 1], m[1]);
+    rest = rest.replace(reColon, " ");
     var reAttr = new RegExp("module " + Q + "(" + LIBRX + "(?:\\.\\w+)*)" + Q + " has no attribute " + Q + "([A-Za-z_]\\w*)", "g");
     while ((m = reAttr.exec(rest))) add(m[3], m[1]);
     rest = rest.replace(reAttr, " ");
@@ -327,22 +331,43 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     return out.slice(0, 4);
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(D, m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(D, m, name) {
+    var pr = patchFor(D, m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(D, m, name) {
+    var pr = patchFor(D, m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(lib, m, mine) {
     var D = DATA[lib], cell, status;
     if (!modEver(D, m)) {
-      var mv = movedModule(D, m);
-      return row(code(label(lib, m)), "module", "<span class=\"s n\">never there</span>",
-        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : ""));
+      var mv = movedModule(D, m), px = patchExact(D, m, null);
+      return row(code(label(lib, m)), "module", "<span class=\"s n\">" + (patchFor(D, m, null) ? "patch releases only" : "never there") + "</span>",
+        (patchFor(D, m, null) ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " has this module." :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module.") +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : "") +
+        patchNote(D, m, null) + (mine !== null && patchFor(D, m, null) ? mineText(px === true, lib, "the module") : ""));
     }
     var ps = modPairs(D, m), last = ps[ps.length - 1];
     status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
-    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last);
+    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last) + patchNote(D, m, null);
     if (last[1]) {
       var mv2 = movedModule(D, m);
       if (mv2.length) cell += "<br>Now: " + mv2.map(function (k) { return code(label(lib, k)); }).join(", ") + " (same file name, in " + D.latest + ").";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), lib, "the module");
+    var pxm = patchExact(D, m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), lib, "the module");
     return row(code(label(lib, m)), "module", status, cell);
   }
 
@@ -384,7 +409,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
   }
   function answerName(lib, m, name, mine) {
     var D = DATA[lib];
-    if (!modEver(D, m)) {
+    if (!modEver(D, m) && !patchFor(D, m, name)) {
       var wn0 = whereNow(D, lib, name, null);
       return row(code(name), label(lib, m), "<span class=\"s n\">no such module</span>",
         "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has a module " + code(label(lib, m)) + "." +
@@ -392,17 +417,20 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     }
     var table = D.names[m] || {}, ri = table[name], cell, status;
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modPairs(D, m), ml = mp[mp.length - 1];
+      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modEver(D, m) ? modPairs(D, m) : [[0, 0]], ml = mp[mp.length - 1];
       var es = D.ext_star && D.ext_star[m];
       if (es) return row(code(name), label(lib, m), "<span class=\"s\">not listed</span>",
         code(label(lib, m)) + " passes along everything from " + es[1].map(code).join(" or ") + ", whose names this page does not list. The module exists " +
         pairs(D, es[0]).map(function (p) { return rangeText(D, p); }).join(", ") + ".");
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." +
+      var pn = patchFor(D, m, name), pnx = patchExact(D, m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." + patchNote(D, m, name) :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + ".") +
         (ml[1] ? " The module itself is gone since " + D.releases[ml[1]][0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "") +
+        (mine !== null && pn ? mineText(pnx === true, lib, "it") : "");
     } else {
       var ps = pairs(D, ri), last = ps[ps.length - 1];
       status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -415,12 +443,13 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         if (sib.length) cell += "<br>Now in another package: " + sib.join("; ") + ".";
         if (h) cell += "<br>Instead: " + h;
       }
-      cell += deferredNote(D, m, name) + proxyNote(D, m, name);
+      cell += deferredNote(D, m, name) + proxyNote(D, m, name) + patchNote(D, m, name);
       var pp = proxyPairs(D, m, name);
       if (pp && inRange(pp, D.releases.length - 1)) status = "<span class=\"s n\">placeholder</span>";
       var hp = HINTS[lib + ":" + m + ":" + name];
       if (pp && !last[1] && hp) cell += "<br>Instead: " + hp;
-      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(inRange(ps, mine), lib, "it");
+      var px = patchExact(D, m, name);
+      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(px !== null ? px : inRange(ps, mine), lib, "it");
     }
     D.stale.forEach(function (s) {
       if (s[0] === m && s[1] === name)
@@ -436,6 +465,10 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     LIBS.forEach(function (lib) {
       var D = DATA[lib];
       Object.keys(D.names).forEach(function (m) { if (D.names[m][name] !== undefined) hits.push([lib, m]); });
+      Object.keys(D.patch || {}).forEach(function (k) {
+        var i = k.lastIndexOf(":"), m = k.slice(0, i);
+        if (k.slice(i + 1) === name && !(D.names[m] && D.names[m][name] !== undefined)) hits.push([lib, m]);
+      });
     });
     if (!hits.length) {
       var nn = [];
@@ -478,7 +511,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">" + Object.keys(want).map(function (l) {
           var D = DATA[l]; return l + ": " + D.releases.length + " releases read, " + D.releases[0][0] + " to " + D.latest +
-            (D.every ? " (every tagged release)" : " (the first release of each minor version; patch releases in between are assumed to keep the names)");
+            (D.every ? " (every tagged release)" : D.patch ? " (the first release of each minor version; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown)" :
+              " (the first release of each minor version; patch releases in between are assumed to keep the names)");
         }).join("; ") + "." +
         (v && Object.keys(libsSeen).length > 1 ? " Your version was compared with every library named; give one library per lookup for a clean comparison." : "") + "</p>";
       done();

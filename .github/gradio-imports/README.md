@@ -31,3 +31,16 @@ node check_browser.js http://127.0.0.1:PORT        # the repository root served 
 - Results on 2026-11-25: 170 releases (3.0.1 to 6.32.0), 246 top-level names (41 gone), 213 modules (32 gone), 6,066
   module-and-name pairs. test_data: 26,624 top-level name-release pairs as text, 29,937 definitions in 3,331 file
   versions; anchors.py 22 release checks against the wheels; check_browser 11 lookups x 2 widths, examples, deep link.
+- 2026-12-05: names added or removed in a patch release had been dated to the next minor (for example `gr.Component` is
+  in 5.13.2). New step after build_data.py: `python3 -I patch_check.py pypi.json names_hist.py gradio cache/ --min 3.0.1
+  --upto <latest> --data out/gradio.json --range > patch_check.json; python3 -I add_patch.py out/gradio.json
+  patch_check.json <today>`. With --range, only the gradio/**/*.py members of each wheel are read, by HTTP range requests
+  as in early_repo.py (the wheels are 7.7 GB in all; nothing installed or run, no git). names_hist.py runs unchanged on
+  all releases of each minor with a stand-in for fetch.py; each release is compared with the release whose data the
+  lookup uses for it (the two-part releases 3.3, 3.4, 3.8 and 3.9, which the page skips, are compared with that one).
+  Read this way, the release the page read for each of the 170 minors gives the same top-level names as gradio.json.
+  Result: 302 releases read (about 15 minutes the first time, 1.5 minutes from the cache); 40 top-level names, 17
+  modules and 644 module-and-name pairs differ. The page was rebuilt from the published gradio.json (unchanged build:
+  identical except for the newer ../pta-imports/tool.js); anchors.json rerun (range requests), chk1.json holds the
+  summed check values taken from the page and chk0.json zeros (the page prints only the sums).
+  check_browser.js: 13 lookups x 2 widths ALL PASS.

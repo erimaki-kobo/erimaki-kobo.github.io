@@ -35,6 +35,9 @@ const cases = [
   ["markup is text", "<img src=x onerror=alert(1)> cannot import name 'FluxPipeline' from 'diffusers'", "", ["from 0.30.0"], []],
   ["bad version", "FluxPipeline", "abc", ["Version should look like"], []],
   ["nothing", "???", "", ["Found no name"], []],
+  // 2026-12-05: patch releases (every release read from the wheels on PyPI)
+  ["patch 0.28.1", "from diffusers import HunyuanDiTPipeline", "0.28.1", ["from 0.29.0", "0.28.1 (", "has it", "Your 0.28.1: has it."], []],
+  ["patch 0.28.0", "from diffusers import HunyuanDiTPipeline", "0.28.0", ["Your 0.28.0: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

@@ -23,6 +23,10 @@ const cases = [
   ["nothing", "FooBarBazQux", "", ["never there", "peft, trl, accelerate"], []],
   ["markup", "<img src=x onerror=alert(1)> cannot import name 'SFTTrainer' from 'trl'", "", ["from 0.5.0"], []],
   ["bad version", "SFTTrainer", "abc", ["Version should look like"], []],
+  // 2026-12-05: patch releases (every release read from the wheels on PyPI)
+  ["patch trl 0.4.2", "from trl import SFTTrainer", "0.4.2", ["from 0.5.0", "0.4.2 (2023-06-07) has it", "Your trl 0.4.2: has it."], []],
+  ["patch trl 0.4.1", "from trl import SFTTrainer", "0.4.1", ["Your trl 0.4.1: does not have it."], []],
+  ["patch trl 0.9.2", "from trl import CPOTrainer", "0.9.2", ["Your trl 0.9.2: has it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

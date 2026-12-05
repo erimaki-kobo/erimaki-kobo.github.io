@@ -18,3 +18,16 @@
 20261205-0253__vllm-removed-flags-lookup__0d029a2ce2827e5d.tar.gz	update
 20261205-0253__vllm-structured-output-backend-cost__2a4681543dcb0aaa.tar.gz	update
 20261205-0717__transformers-import-name-version-lookup__f5b6f856e9459116.tar.gz	update
+20261205-0804__datasets-import-name-version-lookup__5b58d094fed8bce3.tar.gz	update
+20261205-0804__diffusers-import-name-version-lookup__8b53ad67c2f6590f.tar.gz	update
+20261205-0804__flash-attn-import-name-version-lookup__7911e013cda3b1b1.tar.gz	update
+20261205-0804__gradio-import-name-version-lookup__f0822676c33f092f.tar.gz	update
+20261205-0804__langchain-import-name-version-lookup__e8f144cab224f33c.tar.gz	update
+20261205-0804__openai-python-import-name-version-lookup__4ee9c15f20513da6.tar.gz	update
+20261205-0804__peft-trl-accelerate-import-name-lookup__8ad3eb63f7ea9087.tar.gz	update
+20261205-0804__pydantic-import-name-version-lookup__85c8f816222a60a9.tar.gz	update
+20261205-0804__sentence-transformers-import-name-version-lookup__377786aca2880bc3.tar.gz	update
+20261205-0804__torchvision-import-name-version-lookup__8434870f1a725e48.tar.gz	update
+20261205-0804__triton-import-name-version-lookup__02d045140e72eb47.tar.gz	update
+20261205-0805__llama-cpp-split-mode-tensor-support-lookup__bccae55e942015b5.tar.gz	update
+20261205-0805__timm-import-name-version-lookup__c8697b7b615d9f4d.tar.gz	update

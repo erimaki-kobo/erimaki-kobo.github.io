@@ -15,6 +15,9 @@ const cases = [
   ["datapoints", "from torchvision.datapoints import BoundingBox", "", ["gone in 0.16.0"], []],
   ["weights", "from torchvision.models import ResNet50_Weights", "0.12.0", ["from 0.13.0", "Your torchvision 0.12.0: does not have it."], []],
   ["nothing", "FooBarBazQux", "", ["never there"], []],
+  // 2026-12-05: patch releases (every release read from the wheels on PyPI)
+  ["patch 0.4.2", "from torchvision import set_video_backend", "0.4.2", ["from 0.5.0", "0.4.2 (", "has it", "Your torchvision 0.4.2: has it."], []],
+  ["patch 0.4.1", "from torchvision import set_video_backend", "0.4.1", ["Your torchvision 0.4.1: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

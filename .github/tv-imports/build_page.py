@@ -52,6 +52,17 @@ def idx(v):
 date_of = lambda v: R[idx(v)][1]
 last_before = lambda v: R[idx(v) - 1][2]
 
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert [r[0] for r in PATCH[":set_video_backend"]] == ["0.4.2"] and span("", "set_video_backend")[0] == "0.5.0"
+for k in ("transforms.functional_tensor:", "transforms.functional_pil:", "io:read_video", "io:VideoReader", "io.video:", "models.utils:",
+          "datapoints:", "tv_tensors:", "transforms.v2:", "transforms:Scale", "datasets:Kinetics400", "models:get_model"):
+    assert k not in PATCH, k          # the facts the prose names hold in every patch release too
+assert all(not r[2] and r[0] in ("0.16.1", "0.16.2") for r in PATCH["prototype:"])   # the prototype package left the wheel in 0.16.1
+
 # facts the prose names (anchors.py checks them against the wheels by plain-text search)
 assert mspan("transforms.functional_tensor") == [("0.5.0", "0.17.0")] and mspan("transforms.functional_pil") == [("0.7.0", "0.17.0")]
 assert last_before("0.17.0") == "0.16.0" and span("transforms.functional", "rgb_to_grayscale") == ("0.8.0", None)
@@ -80,7 +91,7 @@ for k in sorted(minors, reverse=True):
     vs = minors[k]
     pin_rows.append("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % (
         "%d.%d" % k, ", ".join("<code>%s</code>" % v for v in vs),
-        ", ".join(sorted({"<code>torch%s</code>" % pin(v) for v in vs}, key=lambda s: key(re.search(r"(\d+\.\d+\.\d+)", s).group(1)))) ))
+        ", ".join(sorted({"<code>torch%s</code>" % pin(v) for v in vs}, key=lambda s: (key(re.search(r"(\d+\.\d+\.\d+)", s).group(1)), "==" in s))) ))   # ">=" before "==" (was set order)
 pin_rows = "\n".join(pin_rows)
 
 # hints: the name to import instead
@@ -203,7 +214,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>torchvision 0.17.0 ({d17}) removed <code>torchvision.transforms.functional_tensor</code> (0.16.x is the last with it), and 0.26.0 ({d26}) removed video decoding (<code>torchvision.io.read_video</code>, <code>VideoReader</code>).</strong> The first breaks basicsr, and with it Real-ESRGAN and GFPGAN: change <code>from torchvision.transforms.functional_tensor import rgb_to_grayscale</code> to <code>from torchvision.transforms.functional import rgb_to_grayscale</code>, or pin <code>torchvision&lt;0.17</code>. For video, use TorchCodec or pin <code>torchvision&lt;0.26</code>. Each torchvision pins one torch release, so pinning torchvision pins torch too: <a href="#torch">the table below</a> lists every pair. For any other name, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; the first release of every minor, torchvision {R[0][0]} to {LATEST} ({N} releases) &middot; read from the PyPI wheels, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; the first release of every minor, torchvision {R[0][0]} to {LATEST} ({N} releases), with patch releases that differ noted &middot; read from the PyPI wheels, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>torchvision.set_video_backend</code> is in 0.4.2 ({PATCH_DATE["0.4.2"]}), not only from 0.5.0, and the <code>torchvision.prototype</code> package of the 0.16.0 wheel is gone again in 0.16.1. Every release was then read once from PyPI: {N_PATCH_TOP} top-level names (and {N_PATCH:,} module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -252,7 +264,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the Python files of the wheel; an operator that needs the compiled extension (<code>torchvision.ops.nms</code> on a build without it) can still fail at call time.</li>
-<li>Patch releases are not read: a name added or removed in x.y.1 shows up at the next minor. torchvision before {R[0][0]} is not covered.</li>
+<li>The ranges use the first release of each minor version. Every release was also read once ({D["patch_read"]} releases, from the Python files of one Linux or macOS x86_64 wheel each, with the same rules): {N_PATCH_TOP} top-level names and {N_PATCH:,} module-and-name pairs in all differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range. torchvision before {R[0][0]} is not covered.</li>
 </ul>
 
 <h2 id="faq">Questions</h2>

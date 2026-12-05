@@ -13,6 +13,9 @@ const cases = [
   ["typo", "from timm.layers import DropPth", "", ["never there", "DropPath"], []],
   ["no module", "from timm.foo import Bar", "", ["no such module"], []],
   ["nothing", "FooBarBazQux", "", ["never there", "No release of timm"], []],
+  // 2026-12-05: releases without a git tag (read from the wheels on PyPI)
+  ["untagged 0.1.2", "from timm import list_models", "0.1.2", ["from 0.2.1", "0.1.2 (", "has it", "Your timm 0.1.2: has it."], []],
+  ["tagged 0.1.1", "from timm import list_models", "0.1.1", ["Your timm 0.1.1: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

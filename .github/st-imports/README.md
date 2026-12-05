@@ -21,3 +21,14 @@ node check_browser.js http://127.0.0.1:PORT
   in 6.3.0 (1,100 summed over releases, the same by regular expression); test_data 1,149 top-level pairs as text, 4,645
   definitions by regular expression, 8 anchors; check_browser 9 lookups x 2 widths.
 - The pip name differs from the import name: the page sets window.LOOKUP_PIP so pins say sentence-transformers.
+- 2026-12-05: names added or removed in a patch release had been dated to the next minor (for example `CrossEncoder` is
+  in 0.3.8 and 0.3.9). New step after build_data.py: `python3 -I patch_check.py pypi.json names_hist.py
+  sentence_transformers cache/ --min 0.1.0 --upto <latest> --data out/sentence_transformers.json --post alias_hist.py
+  > patch_check.json; python3 -I add_patch.py out/sentence_transformers.json patch_check.json <today>`. patch_check.py
+  fetches every final release once from PyPI (nothing installed or run, no git) and runs names_hist.py and alias_hist.py,
+  unchanged, on all releases of each minor with a stand-in for fetch.py. add_patch.py keeps a patch release only where it
+  differs from the first release of its minor and from the page's json. Result: 76 releases read; 6 top-level names, 36
+  modules and 642 module-and-name pairs differ (0.2.0's PyPI file lacks evaluation, losses and readers, which the tag
+  has; those differences are dropped). The page was rebuilt from scratch (st.git blobless; names_hist, alias_hist,
+  build_data reproduced the published json byte for byte; build_page reproduced the page except for the newer
+  ../pta-imports/tool.js). check_browser.js: 11 lookups x 2 widths ALL PASS.

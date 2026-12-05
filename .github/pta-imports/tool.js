@@ -151,22 +151,43 @@
     return out.slice(0, 4);
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(D, m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(D, m, name) {
+    var pr = patchFor(D, m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(D, m, name) {
+    var pr = patchFor(D, m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(lib, m, mine) {
     var D = DATA[lib], cell, status;
     if (!modEver(D, m)) {
-      var mv = movedModule(D, m);
-      return row(code(label(lib, m)), "module", "<span class=\"s n\">never there</span>",
-        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : ""));
+      var mv = movedModule(D, m), px = patchExact(D, m, null);
+      return row(code(label(lib, m)), "module", "<span class=\"s n\">" + (patchFor(D, m, null) ? "patch releases only" : "never there") + "</span>",
+        (patchFor(D, m, null) ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " has this module." :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module.") +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : "") +
+        patchNote(D, m, null) + (mine !== null && patchFor(D, m, null) ? mineText(px === true, lib, "the module") : ""));
     }
     var ps = modPairs(D, m), last = ps[ps.length - 1];
     status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
-    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last);
+    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last) + patchNote(D, m, null);
     if (last[1]) {
       var mv2 = movedModule(D, m);
       if (mv2.length) cell += "<br>Now: " + mv2.map(function (k) { return code(label(lib, k)); }).join(", ") + " (same file name, in " + D.latest + ").";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), lib, "the module");
+    var pxm = patchExact(D, m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), lib, "the module");
     return row(code(label(lib, m)), "module", status, cell);
   }
 
@@ -208,7 +229,7 @@
   }
   function answerName(lib, m, name, mine) {
     var D = DATA[lib];
-    if (!modEver(D, m)) {
+    if (!modEver(D, m) && !patchFor(D, m, name)) {
       var wn0 = whereNow(D, lib, name, null);
       return row(code(name), label(lib, m), "<span class=\"s n\">no such module</span>",
         "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has a module " + code(label(lib, m)) + "." +
@@ -216,17 +237,20 @@
     }
     var table = D.names[m] || {}, ri = table[name], cell, status;
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modPairs(D, m), ml = mp[mp.length - 1];
+      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modEver(D, m) ? modPairs(D, m) : [[0, 0]], ml = mp[mp.length - 1];
       var es = D.ext_star && D.ext_star[m];
       if (es) return row(code(name), label(lib, m), "<span class=\"s\">not listed</span>",
         code(label(lib, m)) + " passes along everything from " + es[1].map(code).join(" or ") + ", whose names this page does not list. The module exists " +
         pairs(D, es[0]).map(function (p) { return rangeText(D, p); }).join(", ") + ".");
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." +
+      var pn = patchFor(D, m, name), pnx = patchExact(D, m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." + patchNote(D, m, name) :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + ".") +
         (ml[1] ? " The module itself is gone since " + D.releases[ml[1]][0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "") +
+        (mine !== null && pn ? mineText(pnx === true, lib, "it") : "");
     } else {
       var ps = pairs(D, ri), last = ps[ps.length - 1];
       status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -239,12 +263,13 @@
         if (sib.length) cell += "<br>Now in another package: " + sib.join("; ") + ".";
         if (h) cell += "<br>Instead: " + h;
       }
-      cell += deferredNote(D, m, name) + proxyNote(D, m, name);
+      cell += deferredNote(D, m, name) + proxyNote(D, m, name) + patchNote(D, m, name);
       var pp = proxyPairs(D, m, name);
       if (pp && inRange(pp, D.releases.length - 1)) status = "<span class=\"s n\">placeholder</span>";
       var hp = HINTS[lib + ":" + m + ":" + name];
       if (pp && !last[1] && hp) cell += "<br>Instead: " + hp;
-      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(inRange(ps, mine), lib, "it");
+      var px = patchExact(D, m, name);
+      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(px !== null ? px : inRange(ps, mine), lib, "it");
     }
     D.stale.forEach(function (s) {
       if (s[0] === m && s[1] === name)
@@ -260,6 +285,10 @@
     LIBS.forEach(function (lib) {
       var D = DATA[lib];
       Object.keys(D.names).forEach(function (m) { if (D.names[m][name] !== undefined) hits.push([lib, m]); });
+      Object.keys(D.patch || {}).forEach(function (k) {
+        var i = k.lastIndexOf(":"), m = k.slice(0, i);
+        if (k.slice(i + 1) === name && !(D.names[m] && D.names[m][name] !== undefined)) hits.push([lib, m]);
+      });
     });
     if (!hits.length) {
       var nn = [];
@@ -302,7 +331,8 @@
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">" + Object.keys(want).map(function (l) {
           var D = DATA[l]; return l + ": " + D.releases.length + " releases read, " + D.releases[0][0] + " to " + D.latest +
-            (D.every ? " (every tagged release)" : " (the first release of each minor version; patch releases in between are assumed to keep the names)");
+            (D.every ? " (every tagged release)" : D.patch ? " (the first release of each minor version; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown)" :
+              " (the first release of each minor version; patch releases in between are assumed to keep the names)");
         }).join("; ") + "." +
         (v && Object.keys(libsSeen).length > 1 ? " Your version was compared with every library named; give one library per lookup for a clean comparison." : "") + "</p>";
       done();

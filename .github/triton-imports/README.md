@@ -27,3 +27,13 @@ node check_browser.js http://127.0.0.1:PORT
 - Results on 2026-11-25: 14 releases (2.0.0 to 3.9.0), 48 top-level names, 187 modules (39 gone), 5,531 module-and-name
   pairs. test_data: 424 top-level name-release pairs as text, 10,635 definitions in 689 file versions; anchors.py 12
   release checks against the git tags; check_browser 10 lookups x 2 widths, examples, deep link.
+- 2026-12-05: every release read once, to find names added or removed in a patch release: `python3 -I patch_check.py
+  pypi.json names_hist.py triton cache/ --min 2.0.0 --upto <latest> --data out/triton.json --post getattr_hist.py --range
+  --wheel-match x86_64 > patch_check.json; python3 -I add_patch.py out/triton.json patch_check.json <today>`. The
+  triton/**/*.py of one Linux x86_64 wheel per release are read by HTTP range requests (nothing installed or run, no git);
+  names_hist.py and getattr_hist.py run unchanged with a stand-in for fetch.py. Read this way, the release the page read
+  for each of the 14 minors gives exactly the names in triton.json. Result: 18 releases read; no top-level name differs,
+  one pair does (translator_helpers.fence_async_shared is not in 3.7.1). The page was rebuilt from scratch (wheel_repo,
+  names_hist, getattr_hist, add_finals, build_data reproduced the published triton.json byte for byte; anchors.py rerun
+  on a blobless triton.git; build_page identical except for the newer ../pta-imports/tool.js; chk.json taken from the
+  page). check_browser.js: 11 lookups x 2 widths ALL PASS.

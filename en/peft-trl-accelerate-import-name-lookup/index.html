@@ -56,14 +56,15 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 .pin code{white-space:nowrap}.ex button{font-size:.82rem;padding:3px 9px;margin:0 4px 6px 0;background:transparent;color:var(--acc)}
 #res td:first-child{min-width:9em}td code{overflow-wrap:anywhere}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'peft', 'trl' or 'accelerate' (or their submodules): which releases h", "description": "DataCollatorForCompletionOnlyLM left trl in 0.20.0, PPOTrainer in 0.29.0; prepare_model_for_int8_training left peft in 0.10.0. Paste the error for any name.", "url": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "inLanguage": "en", "about": ["PEFT", "TRL", "Accelerate", "ImportError", "Hugging Face"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/"}, {"@type": "WebApplication", "name": "peft, trl and accelerate import name lookup", "url": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/#lookup", "description": "Paste an ImportError or an import statement and get the releases of peft, trl or accelerate in which that name can be imported from that module, the range to pin, and where the name lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from peft, trl and accelerate, by release", "url": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/trl.json", "dateModified": "2026-11-18", "description": "For peft 0.0.1 to 0.21.3 (23 releases); trl 0.2.0 to 1.18.1 (48 releases); accelerate 0.1.0 to 1.16.0 (51 releases): the names importable from every module as release ranges, the life of each module, and the lazy-table entries that cannot resolve. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/peft.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/trl.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/accelerate.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"cannot import name 'DataCollatorForCompletionOnlyLM' from 'trl'\"?", "acceptedAnswer": {"@type": "Answer", "text": "trl 0.20.0 (2025-07-29) removed it; 0.19.1 is the last release with it. Either pin pip install \"trl<0.20.0\", or drop the collator and set SFTConfig(completion_only_loss=True), which is what trl 0.19.0 told you to use."}}, {"@type": "Question", "name": "Where did PPOTrainer, ORPOTrainer and the other trainers go in trl 0.29.0?", "acceptedAnswer": {"@type": "Answer", "text": "trl 0.29.0 (2026-02-25) removed 33 names from the top level. 30 of them were still importable from trl.experimental in 0.29.0, for example from trl.experimental.ppo import PPOTrainer; the full list is in the table on this page. Later releases removed some of the experimental modules as well, so the lookup also says whether each one is still there in 1.18.1."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'prepare_model_for_int8_training' from 'peft'\"?", "acceptedAnswer": {"@type": "Answer", "text": "Use prepare_model_for_kbit_training, which peft has had since 0.4.0. peft 0.10.0 (2024-03-21) removed the int8 name; 0.9.0 is the last release with it."}}, {"@type": "Question", "name": "I import from peft but the error says \"cannot import name 'is_npu_available' from 'accelerate.utils'\". Which package do I upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "accelerate. The library in quotes after \"from\" is the one that lacks the name; the import that fails can sit inside another library. accelerate.utils has is_npu_available from 0.21.0 (2023-07-13), so pip install -U \"accelerate>=0.21.0\"."}}, {"@type": "Question", "name": "Does this page cover names below the top level, like trl.trainer.utils or accelerate.utils?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every module of the three libraries is covered: 14,806 module-and-name pairs in all, read from peft 0.0.1 to 0.21.3 (23 releases); trl 0.2.0 to 1.18.1 (48 releases); accelerate 0.1.0 to 1.16.0 (51 releases)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name from peft, trl or accelerate: versions", "item": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'peft', 'trl' or 'accelerate' (or their submodules): which releases h", "description": "DataCollatorForCompletionOnlyLM left trl in 0.20.0, PPOTrainer in 0.29.0; prepare_model_for_int8_training left peft in 0.10.0. Paste the error for any name.", "url": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-12-05", "inLanguage": "en", "about": ["PEFT", "TRL", "Accelerate", "ImportError", "Hugging Face"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/"}, {"@type": "WebApplication", "name": "peft, trl and accelerate import name lookup", "url": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/#lookup", "description": "Paste an ImportError or an import statement and get the releases of peft, trl or accelerate in which that name can be imported from that module, the range to pin, and where the name lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from peft, trl and accelerate, by release", "url": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/trl.json", "dateModified": "2026-12-05", "description": "For peft 0.0.1 to 0.21.3 (23 releases); trl 0.2.0 to 1.18.1 (48 releases); accelerate 0.1.0 to 1.16.0 (51 releases): the names importable from every module as release ranges, the life of each module, and the lazy-table entries that cannot resolve. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/peft.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/trl.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/accelerate.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"cannot import name 'DataCollatorForCompletionOnlyLM' from 'trl'\"?", "acceptedAnswer": {"@type": "Answer", "text": "trl 0.20.0 (2025-07-29) removed it; 0.19.1 is the last release with it. Either pin pip install \"trl<0.20.0\", or drop the collator and set SFTConfig(completion_only_loss=True), which is what trl 0.19.0 told you to use."}}, {"@type": "Question", "name": "Where did PPOTrainer, ORPOTrainer and the other trainers go in trl 0.29.0?", "acceptedAnswer": {"@type": "Answer", "text": "trl 0.29.0 (2026-02-25) removed 33 names from the top level. 30 of them were still importable from trl.experimental in 0.29.0, for example from trl.experimental.ppo import PPOTrainer; the full list is in the table on this page. Later releases removed some of the experimental modules as well, so the lookup also says whether each one is still there in 1.18.1."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'prepare_model_for_int8_training' from 'peft'\"?", "acceptedAnswer": {"@type": "Answer", "text": "Use prepare_model_for_kbit_training, which peft has had since 0.4.0. peft 0.10.0 (2024-03-21) removed the int8 name; 0.9.0 is the last release with it."}}, {"@type": "Question", "name": "I import from peft but the error says \"cannot import name 'is_npu_available' from 'accelerate.utils'\". Which package do I upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "accelerate. The library in quotes after \"from\" is the one that lacks the name; the import that fails can sit inside another library. accelerate.utils has is_npu_available from 0.21.0 (2023-07-13), so pip install -U \"accelerate>=0.21.0\"."}}, {"@type": "Question", "name": "Does this page cover names below the top level, like trl.trainer.utils or accelerate.utils?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every module of the three libraries is covered: 14,806 module-and-name pairs in all, read from peft 0.0.1 to 0.21.3 (23 releases); trl 0.2.0 to 1.18.1 (48 releases); accelerate 0.1.0 to 1.16.0 (51 releases)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name from peft, trl or accelerate: versions", "item": "https://erimaki-kobo.github.io/en/peft-trl-accelerate-import-name-lookup/"}]}]}</script>
 </head>
 <body>
 <main>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>ImportError: cannot import name 'X' from 'peft', 'trl' or 'accelerate' (or their submodules): which releases have it</h1>
 <p class="lede"><strong>The library named after "from" is too old for the name, or too new because the name was removed.</strong> The common ones: trl removed <code>DataCollatorForCompletionOnlyLM</code> in 0.20.0 (use <code>SFTConfig(completion_only_loss=True)</code>), <code>setup_chat_format</code> in 0.26.0 (use <code>clone_chat_template</code>), and 33 top-level names in 0.29.0, <code>PPOTrainer</code> and <code>ORPOTrainer</code> among them, most of which were then importable from <code>trl.experimental</code>. peft removed <code>prepare_model_for_int8_training</code> in 0.10.0 (use <code>prepare_model_for_kbit_training</code>). <code>accelerate.utils</code> has <code>is_npu_available</code> only from 0.21.0, which is why an older accelerate breaks <code>import peft</code>. For any other name, in any module of the three libraries, paste the error below.</p>
-<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; peft 0.0.1 to 0.21.3 (23 releases); trl 0.2.0 to 1.18.1 (48 releases); accelerate 0.1.0 to 1.16.0 (51 releases), the first release of each minor version &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; peft 0.0.1 to 0.21.3 (23 releases); trl 0.2.0 to 1.18.1 (48 releases); accelerate 0.1.0 to 1.16.0 (51 releases), the first release of each minor version, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected 2026-12-05</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from trl import SFTTrainer</code> works from trl 0.4.2 (2023-06-07), not only from 0.5.0. Every release was then read once from PyPI: 36 top-level names of trl (1,123 module-and-name pairs), 0 of peft (90) and 0 of accelerate (14) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -74,7 +75,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 </div>
 <p class="ex note">Examples: <button type="button" data-ex="ImportError: cannot import name &#x27;DataCollatorForCompletionOnlyLM&#x27; from &#x27;trl&#x27; (/usr/local/lib/python3.11/site-packages/trl/__init__.py)" data-v="0.20.0">DataCollatorForCompletionOnlyLM</button><button type="button" data-ex="from trl import PPOTrainer, PPOConfig, AutoModelForCausalLMWithValueHead" data-v="1.18.1">PPOTrainer</button><button type="button" data-ex="ImportError: cannot import name &#x27;prepare_model_for_int8_training&#x27; from &#x27;peft&#x27;" data-v="">prepare_model_for_int8_training</button><button type="button" data-ex="ImportError: cannot import name &#x27;is_npu_available&#x27; from &#x27;accelerate.utils&#x27;" data-v="0.20.3">is_npu_available</button><button type="button" data-ex="cannot import name &#x27;PartialState&#x27; from &#x27;accelerate&#x27;" data-v="">PartialState</button><button type="button" data-ex="from trl import setup_chat_format" data-v="">setup_chat_format</button><button type="button" data-ex="PPOv2Trainer" data-v="">a bare name</button></p>
 <div id="res" aria-live="polite"></div>
-<p class="note">Runs in your browser on <a href="peft.json">peft.json</a>, <a href="trl.json">trl.json</a> and <a href="accelerate.json">accelerate.json</a> (398 KB in all, loaded as needed); nothing you paste is sent anywhere. Understands <code>cannot import name</code>, <code>No module named</code>, <code>module ... has no attribute</code>, <code>Failed to import</code> and plain import lines. Covers 14,806 module-and-name pairs.</p>
+<p class="note">Runs in your browser on <a href="peft.json">peft.json</a>, <a href="trl.json">trl.json</a> and <a href="accelerate.json">accelerate.json</a> (454 KB in all, loaded as needed); nothing you paste is sent anywhere. Understands <code>cannot import name</code>, <code>No module named</code>, <code>module ... has no attribute</code>, <code>Failed to import</code> and plain import lines. Covers 14,806 module-and-name pairs.</p>
 </div>
 
 <h2 id="which">The import is inside another library. Which package do I change?</h2>
@@ -209,7 +210,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source, with the optional packages installed.</li>
-<li>Only the first release of each minor version was read (and the newest release). A change made in a patch release is attributed to the next minor. Releases on PyPI without a git tag were skipped: trl 0.9.2, so trl's 0.9 line is read at 0.9.3.</li>
+<li>The ranges use the first release of each minor version (and the newest release); trl's 0.9 line is read at 0.9.3, as 0.9.2 has no git tag. Every release was also read once from the wheels on PyPI, with the same rules (peft 39, trl 105, accelerate 80 releases, trl 0.9.2 included): the lookup prints the patch releases whose names differ from the release read for their minor.</li>
 <li>The import can still fail for another reason: the file that defines the name imports something your transformers does not have. That shows up as a second <code>cannot import name ... from 'transformers'</code>; see the related page below.</li>
 </ul>
 
@@ -269,6 +270,9 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     var reErr = new RegExp("cannot import name " + Q + "([A-Za-z_]\\w*)" + Q + "\\s+from\\s+(?:partially initialized module\\s+)?" + Q + "(" + LIBRX + "(?:\\.\\w+)*)", "g");
     while ((m = reErr.exec(text))) add(m[1], m[2]);
     rest = rest.replace(reErr, " ").replace(/\([^()]*(?:site-packages|dist-packages|__init__\.py)[^()]*\)/g, " ");
+    var reColon = new RegExp("`(" + LIBRX + "(?:\\.\\w+)*):([A-Za-z_]\\w*)`", "g");   // pydantic 2: "`pydantic:Required` has been removed in V2."
+    while ((m = reColon.exec(rest))) add(m[m.length - 1], m[1]);
+    rest = rest.replace(reColon, " ");
     var reAttr = new RegExp("module " + Q + "(" + LIBRX + "(?:\\.\\w+)*)" + Q + " has no attribute " + Q + "([A-Za-z_]\\w*)", "g");
     while ((m = reAttr.exec(rest))) add(m[3], m[1]);
     rest = rest.replace(reAttr, " ");
@@ -386,22 +390,43 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     return out.slice(0, 4);
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(D, m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(D, m, name) {
+    var pr = patchFor(D, m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(D, m, name) {
+    var pr = patchFor(D, m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(lib, m, mine) {
     var D = DATA[lib], cell, status;
     if (!modEver(D, m)) {
-      var mv = movedModule(D, m);
-      return row(code(label(lib, m)), "module", "<span class=\"s n\">never there</span>",
-        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : ""));
+      var mv = movedModule(D, m), px = patchExact(D, m, null);
+      return row(code(label(lib, m)), "module", "<span class=\"s n\">" + (patchFor(D, m, null) ? "patch releases only" : "never there") + "</span>",
+        (patchFor(D, m, null) ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " has this module." :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module.") +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : "") +
+        patchNote(D, m, null) + (mine !== null && patchFor(D, m, null) ? mineText(px === true, lib, "the module") : ""));
     }
     var ps = modPairs(D, m), last = ps[ps.length - 1];
     status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
-    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last);
+    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last) + patchNote(D, m, null);
     if (last[1]) {
       var mv2 = movedModule(D, m);
       if (mv2.length) cell += "<br>Now: " + mv2.map(function (k) { return code(label(lib, k)); }).join(", ") + " (same file name, in " + D.latest + ").";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), lib, "the module");
+    var pxm = patchExact(D, m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), lib, "the module");
     return row(code(label(lib, m)), "module", status, cell);
   }
 
@@ -443,7 +468,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
   }
   function answerName(lib, m, name, mine) {
     var D = DATA[lib];
-    if (!modEver(D, m)) {
+    if (!modEver(D, m) && !patchFor(D, m, name)) {
       var wn0 = whereNow(D, lib, name, null);
       return row(code(name), label(lib, m), "<span class=\"s n\">no such module</span>",
         "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has a module " + code(label(lib, m)) + "." +
@@ -451,17 +476,20 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     }
     var table = D.names[m] || {}, ri = table[name], cell, status;
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modPairs(D, m), ml = mp[mp.length - 1];
+      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modEver(D, m) ? modPairs(D, m) : [[0, 0]], ml = mp[mp.length - 1];
       var es = D.ext_star && D.ext_star[m];
       if (es) return row(code(name), label(lib, m), "<span class=\"s\">not listed</span>",
         code(label(lib, m)) + " passes along everything from " + es[1].map(code).join(" or ") + ", whose names this page does not list. The module exists " +
         pairs(D, es[0]).map(function (p) { return rangeText(D, p); }).join(", ") + ".");
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." +
+      var pn = patchFor(D, m, name), pnx = patchExact(D, m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." + patchNote(D, m, name) :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + ".") +
         (ml[1] ? " The module itself is gone since " + D.releases[ml[1]][0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "") +
+        (mine !== null && pn ? mineText(pnx === true, lib, "it") : "");
     } else {
       var ps = pairs(D, ri), last = ps[ps.length - 1];
       status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -474,12 +502,13 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         if (sib.length) cell += "<br>Now in another package: " + sib.join("; ") + ".";
         if (h) cell += "<br>Instead: " + h;
       }
-      cell += deferredNote(D, m, name) + proxyNote(D, m, name);
+      cell += deferredNote(D, m, name) + proxyNote(D, m, name) + patchNote(D, m, name);
       var pp = proxyPairs(D, m, name);
       if (pp && inRange(pp, D.releases.length - 1)) status = "<span class=\"s n\">placeholder</span>";
       var hp = HINTS[lib + ":" + m + ":" + name];
       if (pp && !last[1] && hp) cell += "<br>Instead: " + hp;
-      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(inRange(ps, mine), lib, "it");
+      var px = patchExact(D, m, name);
+      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(px !== null ? px : inRange(ps, mine), lib, "it");
     }
     D.stale.forEach(function (s) {
       if (s[0] === m && s[1] === name)
@@ -495,6 +524,10 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     LIBS.forEach(function (lib) {
       var D = DATA[lib];
       Object.keys(D.names).forEach(function (m) { if (D.names[m][name] !== undefined) hits.push([lib, m]); });
+      Object.keys(D.patch || {}).forEach(function (k) {
+        var i = k.lastIndexOf(":"), m = k.slice(0, i);
+        if (k.slice(i + 1) === name && !(D.names[m] && D.names[m][name] !== undefined)) hits.push([lib, m]);
+      });
     });
     if (!hits.length) {
       var nn = [];
@@ -537,7 +570,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">" + Object.keys(want).map(function (l) {
           var D = DATA[l]; return l + ": " + D.releases.length + " releases read, " + D.releases[0][0] + " to " + D.latest +
-            (D.every ? " (every tagged release)" : " (the first release of each minor version; patch releases in between are assumed to keep the names)");
+            (D.every ? " (every tagged release)" : D.patch ? " (the first release of each minor version; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown)" :
+              " (the first release of each minor version; patch releases in between are assumed to keep the names)");
         }).join("; ") + "." +
         (v && Object.keys(libsSeen).length > 1 ? " Your version was compared with every library named; give one library per lookup for a clean comparison." : "") + "</p>";
       done();

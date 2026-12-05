@@ -27,3 +27,15 @@ node check_browser.js http://127.0.0.1:PORT        # serve the repository root; 
   upstream lists in one place only), 12,039 top-level name-and-release pairs found as text, 60,015 definitions found by a
   regular expression, 23 anchors; check_browser 22 lookups x 2 widths.
 - Not done: nothing was installed. The page is not on the daily refresh; rebuild after a new minor release of diffusers.
+- 2026-12-05: names added or removed in a patch release had been dated to the next minor (for example
+  `HunyuanDiTPipeline` is in 0.28.1). New step after build_data.py: `python3 -I patch_check.py pypi_diffusers.json
+  names_hist.py diffusers cache/ --min 0.0.2 --upto <latest> --data out/data.json > patch_check.json; python3 -I
+  add_patch.py out/data.json patch_check.json <today>` (both read the names-*.json files next to data.json; the result
+  goes into data.json only). patch_check.py fetches every final release once from PyPI (the wheel; nothing installed or
+  run, no git) and runs names_hist.py, unchanged, on all releases of each minor with a stand-in for fetch.py. Read this
+  way, the first release of each of the 43 minors gives exactly the names of the page (0 differences). Result: 102
+  releases read; each is compared with the release whose data the lookup uses for it (0.1.1 to 0.1.3 have no git tag
+  and the page has no 0.1 entry, so that is 0.0.2). 72 top-level names, 64 modules and 1,439 module-and-name pairs
+  differ. data.json grew from 94 KB to 162 KB. tool.js prints them under the range and answers an exact patch version from them. The page was rebuilt from
+  the published json files (unchanged build: identical output) with checks.json taken from the page.
+  check_browser.js: 24 lookups x 2 widths ALL PASS.

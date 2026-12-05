@@ -56,14 +56,15 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 .pin code{white-space:nowrap}.ex button{font-size:.82rem;padding:3px 9px;margin:0 4px 6px 0;background:transparent;color:var(--acc)}
 #res td:first-child{min-width:9em}td code,p code,li code,h1,h2,h3{overflow-wrap:anywhere}main p,main li{overflow-wrap:break-word}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/#article", "headline": "No module named 'torchvision.transforms.functional_tensor', cannot import name 'read_video' (or any name) from", "description": "LlamaIndex 0.10.0 moved the old top level to llama_index.core and split integrations into packages such as llama-index-llms-openai. Paste the error.", "url": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/", "datePublished": "2026-11-25", "dateModified": "2026-11-25", "inLanguage": "en", "about": ["torchvision", "ImportError", "ModuleNotFoundError", "PyTorch"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "torchvision import name lookup", "url": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/#lookup", "description": "Paste an ImportError, a ModuleNotFoundError or an import statement and get the torchvision releases in which that name can be imported from that module, the range to pin, and what to import instead.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from torchvision, by release", "url": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/torchvision.json", "dateModified": "2026-11-25", "description": "For 28 torchvision releases (0.3.0 to 0.29.2): the names importable from every module as release ranges. Read from the PyPI wheels.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/torchvision.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"No module named 'torchvision.transforms.functional_tensor'\" (basicsr, Real-ESRGAN, GFPGAN)?", "acceptedAnswer": {"@type": "Answer", "text": "torchvision 0.17.0 (2024-01-30) removed the module; 0.16.x warned that it would. basicsr 1.4.2, the latest basicsr on PyPI (2022), still has from torchvision.transforms.functional_tensor import rgb_to_grayscale in basicsr/data/degradations.py, line 8; Real-ESRGAN 0.3.0 and GFPGAN 1.3.8 require basicsr>=1.4.2. Change that line to from torchvision.transforms.functional import rgb_to_grayscale (for a tensor it calls the same code), or pin torchvision<0.17 (0.16.2 needs torch 2.1.2)."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'read_video' from 'torchvision.io'\"?", "acceptedAnswer": {"@type": "Answer", "text": "torchvision 0.26.0 (2026-03-23) removed video decoding: read_video, read_video_timestamps, write_video and VideoReader are gone from torchvision.io, and so are the modules torchvision.io.video and torchvision.io.video_reader. From 0.28.0 the wheel has a torchvision/io/video.py again, but it imports a Meta-internal package and fails. Use TorchCodec (pip install torchcodec; from torchcodec.decoders import VideoDecoder), or pin torchvision<0.26 (0.25.0 needs torch 2.10.0). Image decoding (read_image, decode_jpeg) is still there."}}, {"@type": "Question", "name": "How do I fix \"No module named 'torchvision.models.utils'\"?", "acceptedAnswer": {"@type": "Answer", "text": "torchvision 0.11 (2021-10-21) removed it; 0.10.1 is the last release with it. Its one useful name was load_state_dict_from_url: use from torch.hub import load_state_dict_from_url."}}, {"@type": "Question", "name": "Which torchvision version goes with my torch?", "acceptedAnswer": {"@type": "Answer", "text": "Each torchvision wheel on PyPI pins one torch release exactly: torchvision 0.16.2 requires torch==2.1.2, 0.25.0 requires torch==2.10.0. pip install torchvision without a version can therefore up- or downgrade torch. From 0.29.1 the pin is torch>=2.14.0. The table on this page lists every release."}}, {"@type": "Question", "name": "Where did torchvision.datapoints go?", "acceptedAnswer": {"@type": "Answer", "text": "torchvision 0.16.0 (2023-10-04) renamed it torchvision.tv_tensors, and renamed a few v2 transforms (ToImageTensor to ToImage, ConvertDtype to ToDtype, ClampBoundingBox to ClampBoundingBoxes, SanitizeBoundingBox to SanitizeBoundingBoxes)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "No module named torchvision.transforms.functional_tensor and more", "item": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/#article", "headline": "No module named 'torchvision.transforms.functional_tensor', cannot import name 'read_video' (or any name) from", "description": "LlamaIndex 0.10.0 moved the old top level to llama_index.core and split integrations into packages such as llama-index-llms-openai. Paste the error.", "url": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/", "datePublished": "2026-11-25", "dateModified": "2026-12-05", "inLanguage": "en", "about": ["torchvision", "ImportError", "ModuleNotFoundError", "PyTorch"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "torchvision import name lookup", "url": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/#lookup", "description": "Paste an ImportError, a ModuleNotFoundError or an import statement and get the torchvision releases in which that name can be imported from that module, the range to pin, and what to import instead.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from torchvision, by release", "url": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/torchvision.json", "dateModified": "2026-12-05", "description": "For 28 torchvision releases (0.3.0 to 0.29.2): the names importable from every module as release ranges. Read from the PyPI wheels.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/torchvision.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"No module named 'torchvision.transforms.functional_tensor'\" (basicsr, Real-ESRGAN, GFPGAN)?", "acceptedAnswer": {"@type": "Answer", "text": "torchvision 0.17.0 (2024-01-30) removed the module; 0.16.x warned that it would. basicsr 1.4.2, the latest basicsr on PyPI (2022), still has from torchvision.transforms.functional_tensor import rgb_to_grayscale in basicsr/data/degradations.py, line 8; Real-ESRGAN 0.3.0 and GFPGAN 1.3.8 require basicsr>=1.4.2. Change that line to from torchvision.transforms.functional import rgb_to_grayscale (for a tensor it calls the same code), or pin torchvision<0.17 (0.16.2 needs torch 2.1.2)."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'read_video' from 'torchvision.io'\"?", "acceptedAnswer": {"@type": "Answer", "text": "torchvision 0.26.0 (2026-03-23) removed video decoding: read_video, read_video_timestamps, write_video and VideoReader are gone from torchvision.io, and so are the modules torchvision.io.video and torchvision.io.video_reader. From 0.28.0 the wheel has a torchvision/io/video.py again, but it imports a Meta-internal package and fails. Use TorchCodec (pip install torchcodec; from torchcodec.decoders import VideoDecoder), or pin torchvision<0.26 (0.25.0 needs torch 2.10.0). Image decoding (read_image, decode_jpeg) is still there."}}, {"@type": "Question", "name": "How do I fix \"No module named 'torchvision.models.utils'\"?", "acceptedAnswer": {"@type": "Answer", "text": "torchvision 0.11 (2021-10-21) removed it; 0.10.1 is the last release with it. Its one useful name was load_state_dict_from_url: use from torch.hub import load_state_dict_from_url."}}, {"@type": "Question", "name": "Which torchvision version goes with my torch?", "acceptedAnswer": {"@type": "Answer", "text": "Each torchvision wheel on PyPI pins one torch release exactly: torchvision 0.16.2 requires torch==2.1.2, 0.25.0 requires torch==2.10.0. pip install torchvision without a version can therefore up- or downgrade torch. From 0.29.1 the pin is torch>=2.14.0. The table on this page lists every release."}}, {"@type": "Question", "name": "Where did torchvision.datapoints go?", "acceptedAnswer": {"@type": "Answer", "text": "torchvision 0.16.0 (2023-10-04) renamed it torchvision.tv_tensors, and renamed a few v2 transforms (ToImageTensor to ToImage, ConvertDtype to ToDtype, ClampBoundingBox to ClampBoundingBoxes, SanitizeBoundingBox to SanitizeBoundingBoxes)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "No module named torchvision.transforms.functional_tensor and more", "item": "https://erimaki-kobo.github.io/en/torchvision-import-name-version-lookup/"}]}]}</script>
 </head>
 <body>
 <main>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>No module named 'torchvision.transforms.functional_tensor', cannot import name 'read_video' (or any name) from 'torchvision...': which torchvision releases have it</h1>
 <p class="lede"><strong>torchvision 0.17.0 (2024-01-30) removed <code>torchvision.transforms.functional_tensor</code> (0.16.x is the last with it), and 0.26.0 (2026-03-23) removed video decoding (<code>torchvision.io.read_video</code>, <code>VideoReader</code>).</strong> The first breaks basicsr, and with it Real-ESRGAN and GFPGAN: change <code>from torchvision.transforms.functional_tensor import rgb_to_grayscale</code> to <code>from torchvision.transforms.functional import rgb_to_grayscale</code>, or pin <code>torchvision&lt;0.17</code>. For video, use TorchCodec or pin <code>torchvision&lt;0.26</code>. Each torchvision pins one torch release, so pinning torchvision pins torch too: <a href="#torch">the table below</a> lists every pair. For any other name, paste the error below.</p>
-<p class="meta">Published 2026-11-25 &middot; Data as of 2026-11-25 &middot; the first release of every minor, torchvision 0.3.0 to 0.29.2 (28 releases) &middot; read from the PyPI wheels, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published 2026-11-25 &middot; Data as of 2026-11-25 &middot; the first release of every minor, torchvision 0.3.0 to 0.29.2 (28 releases), with patch releases that differ noted &middot; read from the PyPI wheels, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected 2026-12-05</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>torchvision.set_video_backend</code> is in 0.4.2 (2019-11-07), not only from 0.5.0, and the <code>torchvision.prototype</code> package of the 0.16.0 wheel is gone again in 0.16.1. Every release was then read once from PyPI: 5 top-level names (and 1,392 module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -74,7 +75,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 </div>
 <p class="ex note">Examples: <button type="button" data-ex="ModuleNotFoundError: No module named &#x27;torchvision.transforms.functional_tensor&#x27;" data-v="0.17.1">functional_tensor</button><button type="button" data-ex="from torchvision.transforms.functional_tensor import rgb_to_grayscale" data-v="">rgb_to_grayscale</button><button type="button" data-ex="ImportError: cannot import name &#x27;read_video&#x27; from &#x27;torchvision.io&#x27;" data-v="0.26.0">read_video</button><button type="button" data-ex="from torchvision.models.utils import load_state_dict_from_url" data-v="">models.utils</button><button type="button" data-ex="from torchvision import datapoints" data-v="0.16.0">datapoints</button></p>
 <div id="res" aria-live="polite"></div>
-<p class="note">Runs in your browser on <a href="torchvision.json">torchvision.json</a> (177 KB) and 12 KB of hints in this page; nothing you paste is sent anywhere. Covers 7,344 module-and-name pairs in 252 modules (69 of them gone).</p>
+<p class="note">Runs in your browser on <a href="torchvision.json">torchvision.json</a> (243 KB) and 12 KB of hints in this page; nothing you paste is sent anywhere. Covers 7,344 module-and-name pairs in 252 modules (69 of them gone).</p>
 </div>
 
 <h2 id="fixes">What do I import instead?</h2>
@@ -156,7 +157,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the Python files of the wheel; an operator that needs the compiled extension (<code>torchvision.ops.nms</code> on a build without it) can still fail at call time.</li>
-<li>Patch releases are not read: a name added or removed in x.y.1 shows up at the next minor. torchvision before 0.3.0 is not covered.</li>
+<li>The ranges use the first release of each minor version. Every release was also read once (51 releases, from the Python files of one Linux or macOS x86_64 wheel each, with the same rules): 5 top-level names and 1,392 module-and-name pairs in all differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range. torchvision before 0.3.0 is not covered.</li>
 </ul>
 
 <h2 id="faq">Questions</h2>
@@ -335,22 +336,43 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     return out.slice(0, 4);
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(D, m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(D, m, name) {
+    var pr = patchFor(D, m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(D, m, name) {
+    var pr = patchFor(D, m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(lib, m, mine) {
     var D = DATA[lib], cell, status;
     if (!modEver(D, m)) {
-      var mv = movedModule(D, m);
-      return row(code(label(lib, m)), "module", "<span class=\"s n\">never there</span>",
-        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : ""));
+      var mv = movedModule(D, m), px = patchExact(D, m, null);
+      return row(code(label(lib, m)), "module", "<span class=\"s n\">" + (patchFor(D, m, null) ? "patch releases only" : "never there") + "</span>",
+        (patchFor(D, m, null) ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " has this module." :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module.") +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : "") +
+        patchNote(D, m, null) + (mine !== null && patchFor(D, m, null) ? mineText(px === true, lib, "the module") : ""));
     }
     var ps = modPairs(D, m), last = ps[ps.length - 1];
     status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
-    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last);
+    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last) + patchNote(D, m, null);
     if (last[1]) {
       var mv2 = movedModule(D, m);
       if (mv2.length) cell += "<br>Now: " + mv2.map(function (k) { return code(label(lib, k)); }).join(", ") + " (same file name, in " + D.latest + ").";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), lib, "the module");
+    var pxm = patchExact(D, m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), lib, "the module");
     return row(code(label(lib, m)), "module", status, cell);
   }
 
@@ -392,7 +414,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
   }
   function answerName(lib, m, name, mine) {
     var D = DATA[lib];
-    if (!modEver(D, m)) {
+    if (!modEver(D, m) && !patchFor(D, m, name)) {
       var wn0 = whereNow(D, lib, name, null);
       return row(code(name), label(lib, m), "<span class=\"s n\">no such module</span>",
         "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has a module " + code(label(lib, m)) + "." +
@@ -400,17 +422,20 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     }
     var table = D.names[m] || {}, ri = table[name], cell, status;
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modPairs(D, m), ml = mp[mp.length - 1];
+      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modEver(D, m) ? modPairs(D, m) : [[0, 0]], ml = mp[mp.length - 1];
       var es = D.ext_star && D.ext_star[m];
       if (es) return row(code(name), label(lib, m), "<span class=\"s\">not listed</span>",
         code(label(lib, m)) + " passes along everything from " + es[1].map(code).join(" or ") + ", whose names this page does not list. The module exists " +
         pairs(D, es[0]).map(function (p) { return rangeText(D, p); }).join(", ") + ".");
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." +
+      var pn = patchFor(D, m, name), pnx = patchExact(D, m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." + patchNote(D, m, name) :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + ".") +
         (ml[1] ? " The module itself is gone since " + D.releases[ml[1]][0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "") +
+        (mine !== null && pn ? mineText(pnx === true, lib, "it") : "");
     } else {
       var ps = pairs(D, ri), last = ps[ps.length - 1];
       status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -423,12 +448,13 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         if (sib.length) cell += "<br>Now in another package: " + sib.join("; ") + ".";
         if (h) cell += "<br>Instead: " + h;
       }
-      cell += deferredNote(D, m, name) + proxyNote(D, m, name);
+      cell += deferredNote(D, m, name) + proxyNote(D, m, name) + patchNote(D, m, name);
       var pp = proxyPairs(D, m, name);
       if (pp && inRange(pp, D.releases.length - 1)) status = "<span class=\"s n\">placeholder</span>";
       var hp = HINTS[lib + ":" + m + ":" + name];
       if (pp && !last[1] && hp) cell += "<br>Instead: " + hp;
-      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(inRange(ps, mine), lib, "it");
+      var px = patchExact(D, m, name);
+      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(px !== null ? px : inRange(ps, mine), lib, "it");
     }
     D.stale.forEach(function (s) {
       if (s[0] === m && s[1] === name)
@@ -444,6 +470,10 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     LIBS.forEach(function (lib) {
       var D = DATA[lib];
       Object.keys(D.names).forEach(function (m) { if (D.names[m][name] !== undefined) hits.push([lib, m]); });
+      Object.keys(D.patch || {}).forEach(function (k) {
+        var i = k.lastIndexOf(":"), m = k.slice(0, i);
+        if (k.slice(i + 1) === name && !(D.names[m] && D.names[m][name] !== undefined)) hits.push([lib, m]);
+      });
     });
     if (!hits.length) {
       var nn = [];
@@ -486,7 +516,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">" + Object.keys(want).map(function (l) {
           var D = DATA[l]; return l + ": " + D.releases.length + " releases read, " + D.releases[0][0] + " to " + D.latest +
-            (D.every ? " (every tagged release)" : " (the first release of each minor version; patch releases in between are assumed to keep the names)");
+            (D.every ? " (every tagged release)" : D.patch ? " (the first release of each minor version; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown)" :
+              " (the first release of each minor version; patch releases in between are assumed to keep the names)");
         }).join("; ") + "." +
         (v && Object.keys(libsSeen).length > 1 ? " Your version was compared with every library named; give one library per lookup for a clean comparison." : "") + "</p>";
       done();

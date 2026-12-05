@@ -49,6 +49,15 @@ def mspan(m):
     a, b = pairs(D["mods"][m])[-1]
     return R[a][0], (R[b][0] if b else None)
 
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert [r[0] for r in PATCH[":HunyuanDiTPipeline"]] == ["0.28.1", "0.28.2"] and span("", "HunyuanDiTPipeline")[0] == "0.29.0"
+for k in (":FluxPipeline", ":randn_tensor", ":StableDiffusionPipeline", ":DiffusionPipeline"):
+    assert k not in PATCH, k          # the facts the prose names hold in every patch release too
+
 
 def label(m):
     return "diffusers." + m if m else "diffusers"
@@ -301,7 +310,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>The error has one of three causes: your diffusers is older than the release that added the name, the name was removed, or it moved to another module.</strong> Added: <code>FluxPipeline</code> needs diffusers 0.30.0, <code>WanPipeline</code> 0.33.0, <code>StableDiffusion3Pipeline</code> 0.29.0. Removed: the ONNX pipelines in 0.43.0 ({d43}; last release with them {l42}), the Flax classes in 0.40.0 ({d40}; last {l39}), the k-diffusion pipelines in 0.37.0 ({d37}; last {l36}). Moved: <code>randn_tensor</code> left <code>diffusers.utils</code> in 0.21.0 ({d21}) and imports from <code>diffusers.utils.torch_utils</code> in every release since 0.12.0. For any other name, in any module of diffusers, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; diffusers {R[0][0]} to {LATEST}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; diffusers {R[0][0]} to {LATEST}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from diffusers import HunyuanDiTPipeline</code> works from 0.28.1 ({PATCH_DATE["0.28.1"]}), not only from 0.29.0. Every release was then read once from PyPI: {N_PATCH_TOP} top-level names (and {N_PATCH:,} module-and-name pairs in all) differ, in a release this page did not read, from what the page said for that release (0.1.1 to 0.1.3, which have no git tag, had been given the names of 0.0.2). The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -373,7 +383,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source; it does not mean the class works with your versions of torch or transformers.</li>
-<li>Only the first release of each minor version was read. A change made in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version. Every release was also read once ({D["patch_read"]} releases, from the wheels on PyPI, with the same rules): {N_PATCH_TOP} top-level names and {N_PATCH:,} module-and-name pairs in all differ, in a release this page did not read, from what the page says for that release (all 0.0.x releases count as one minor here; 0.1.1 to 0.1.3 are compared with 0.0.2, whose data the lookup uses for them). The lookup prints those patch releases under the range.</li>
 <li>The answer assumes the optional backends are installed. Without one, a top-level import of a name that needs it still succeeds and returns a placeholder; a few packages below the top level then hand out more placeholders than they have real names.</li>
 <li>Importing a name can still fail for another reason: the file that defines it imports something your transformers or huggingface_hub does not have. That shows up as "Failed to import ..." with a second error underneath.</li>
 <li>"Instead" is given only where the source of the last release with the name states it, or where the same name is defined elsewhere in {LATEST}. Community pipelines (<code>custom_pipeline=...</code>) and forks are not covered.</li>

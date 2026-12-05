@@ -56,14 +56,15 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 .pin code{white-space:nowrap}.ex button{font-size:.82rem;padding:3px 9px;margin:0 4px 6px 0;background:transparent;color:var(--acc)}
 #res td:first-child{min-width:9em}td code{overflow-wrap:anywhere}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'datasets' (load_metric, list_datasets, ...): which releases have it", "description": "datasets 3.0.0 removed load_metric (use evaluate.load), list_datasets, Metric and set_caching_enabled; 2.21.0 is the last with them. Paste the error.", "url": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "inLanguage": "en", "about": ["Hugging Face Datasets", "ImportError", "load_metric"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "datasets import name lookup", "url": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/#lookup", "description": "Paste an ImportError or an import statement and get the datasets releases in which that name can be imported from that module, the range to pin, and where the name lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from datasets and its modules, by release", "url": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/datasets.json", "dateModified": "2026-11-18", "description": "For 60 releases of datasets (1.0.0 to 5.2.0): the names importable from every module as release ranges and the life of each module. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/datasets.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"cannot import name 'load_metric' from 'datasets'\"?", "acceptedAnswer": {"@type": "Answer", "text": "datasets 3.0.0 (2024-09-11) removed load_metric; 2.21.0 is the last release with it. Install the Evaluate library and use evaluate.load: pip install evaluate, then import evaluate; metric = evaluate.load(\"accuracy\"). To keep old code unchanged, pin pip install \"datasets<3.0.0\"."}}, {"@type": "Question", "name": "What else did datasets 3.0.0 remove?", "acceptedAnswer": {"@type": "Answer", "text": "30 top-level names: load_metric, list_metrics, inspect_metric, Metric and MetricInfo (moved to Evaluate), list_datasets (use huggingface_hub.list_datasets), set_caching_enabled (use enable_caching or disable_caching), inspect_dataset, the task templates such as TextClassification, and a few modules. The full list is on this page."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'list_datasets' from 'datasets'\"?", "acceptedAnswer": {"@type": "Answer", "text": "Use huggingface_hub.list_datasets, which datasets 2.21.0 already pointed to. datasets 3.0.0 removed its own list_datasets."}}, {"@type": "Question", "name": "The error says \"cannot import name ... from 'datasets'\" and the path ends in a folder of my project. What is wrong?", "acceptedAnswer": {"@type": "Answer", "text": "A file or folder named datasets in your project (or an old datasets.py) is imported instead of the library. The path in parentheses shows which one; rename yours. The same holds for \"unknown location\", which means a datasets folder without __init__.py."}}, {"@type": "Question", "name": "Does this page cover names below the top level, like datasets.utils or datasets.arrow_writer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: every module of datasets from 1.0.0 to 5.2.0, 4,933 module-and-name pairs in 189 modules."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name from 'datasets': the version that has it", "item": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'datasets' (load_metric, list_datasets, ...): which releases have it", "description": "datasets 3.0.0 removed load_metric (use evaluate.load), list_datasets, Metric and set_caching_enabled; 2.21.0 is the last with them. Paste the error.", "url": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-12-05", "inLanguage": "en", "about": ["Hugging Face Datasets", "ImportError", "load_metric"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "datasets import name lookup", "url": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/#lookup", "description": "Paste an ImportError or an import statement and get the datasets releases in which that name can be imported from that module, the range to pin, and where the name lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from datasets and its modules, by release", "url": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/datasets.json", "dateModified": "2026-12-05", "description": "For 60 releases of datasets (1.0.0 to 5.2.0): the names importable from every module as release ranges and the life of each module. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/datasets.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"cannot import name 'load_metric' from 'datasets'\"?", "acceptedAnswer": {"@type": "Answer", "text": "datasets 3.0.0 (2024-09-11) removed load_metric; 2.21.0 is the last release with it. Install the Evaluate library and use evaluate.load: pip install evaluate, then import evaluate; metric = evaluate.load(\"accuracy\"). To keep old code unchanged, pin pip install \"datasets<3.0.0\"."}}, {"@type": "Question", "name": "What else did datasets 3.0.0 remove?", "acceptedAnswer": {"@type": "Answer", "text": "30 top-level names: load_metric, list_metrics, inspect_metric, Metric and MetricInfo (moved to Evaluate), list_datasets (use huggingface_hub.list_datasets), set_caching_enabled (use enable_caching or disable_caching), inspect_dataset, the task templates such as TextClassification, and a few modules. The full list is on this page."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'list_datasets' from 'datasets'\"?", "acceptedAnswer": {"@type": "Answer", "text": "Use huggingface_hub.list_datasets, which datasets 2.21.0 already pointed to. datasets 3.0.0 removed its own list_datasets."}}, {"@type": "Question", "name": "The error says \"cannot import name ... from 'datasets'\" and the path ends in a folder of my project. What is wrong?", "acceptedAnswer": {"@type": "Answer", "text": "A file or folder named datasets in your project (or an old datasets.py) is imported instead of the library. The path in parentheses shows which one; rename yours. The same holds for \"unknown location\", which means a datasets folder without __init__.py."}}, {"@type": "Question", "name": "Does this page cover names below the top level, like datasets.utils or datasets.arrow_writer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: every module of datasets from 1.0.0 to 5.2.0, 4,933 module-and-name pairs in 189 modules."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name from 'datasets': the version that has it", "item": "https://erimaki-kobo.github.io/en/datasets-import-name-version-lookup/"}]}]}</script>
 </head>
 <body>
 <main>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>ImportError: cannot import name 'X' from 'datasets' (load_metric, list_datasets, ...): which releases have it</h1>
 <p class="lede"><strong>Most of these errors come from datasets 3.0.0 (2024-09-11), which removed 30 top-level names; 2.21.0 is the last release that has them.</strong> <code>load_metric</code>, <code>list_metrics</code> and <code>Metric</code> moved to the Evaluate library (<code>evaluate.load</code>). <code>list_datasets</code> is now <code>huggingface_hub.list_datasets</code>. <code>set_caching_enabled</code> is now <code>enable_caching</code> or <code>disable_caching</code>. The task templates, such as <code>TextClassification</code>, were dropped with no replacement in datasets. To run old code unchanged, pin <code>pip install "datasets&lt;3.0.0"</code>. For any other name, in any module of datasets, paste the error below.</p>
-<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; datasets 1.0.0 to 5.2.0, the first release of each of 60 minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; datasets 1.0.0 to 5.2.0, the first release of each of 60 minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected 2026-12-05</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from datasets import StreamingDownloadManager</code> works from 2.2.2 (2022-05-20), not only from 2.3.0. Every release was then read once from PyPI: 22 top-level names (and 502 module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -74,7 +75,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 </div>
 <p class="ex note">Examples: <button type="button" data-ex="ImportError: cannot import name &#x27;load_metric&#x27; from &#x27;datasets&#x27; (/usr/local/lib/python3.10/site-packages/datasets/__init__.py)" data-v="3.0.1">load_metric</button><button type="button" data-ex="from datasets import list_datasets, set_caching_enabled" data-v="">list_datasets</button><button type="button" data-ex="from datasets.tasks import TextClassification" data-v="">task templates</button><button type="button" data-ex="ImportError: cannot import name &#x27;SchemaInferenceError&#x27; from &#x27;datasets.arrow_writer&#x27;" data-v="2.6.1">SchemaInferenceError</button><button type="button" data-ex="from datasets import List" data-v="3.6.0">List (4.0.0)</button></p>
 <div id="res" aria-live="polite"></div>
-<p class="note">Runs in your browser on <a href="datasets.json">datasets.json</a> (133 KB); nothing you paste is sent anywhere. Covers 237 top-level names and 4,933 module-and-name pairs in 189 modules.</p>
+<p class="note">Runs in your browser on <a href="datasets.json">datasets.json</a> (152 KB); nothing you paste is sent anywhere. Covers 237 top-level names and 4,933 module-and-name pairs in 189 modules.</p>
 </div>
 
 <h2 id="v3">What did datasets 3.0.0 remove, and what replaces each name?</h2>
@@ -155,7 +156,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source.</li>
-<li>Only the first release of each minor version was read (and the newest). A change in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version (and the newest). Every release was also read once (120 releases, from the wheels on PyPI, with the same rules): 22 top-level names and 502 module-and-name pairs in all differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range.</li>
 <li>A star import of a package carries along the submodules that package has loaded; the lookup counts all of its submodules, so for a few old releases it may list a submodule name at the top level that was not loaded yet.</li>
 <li>Errors that are not about import names, such as dataset loading scripts no longer being run, are not covered.</li>
 </ul>
@@ -216,6 +217,9 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     var reErr = new RegExp("cannot import name " + Q + "([A-Za-z_]\\w*)" + Q + "\\s+from\\s+(?:partially initialized module\\s+)?" + Q + "(" + LIBRX + "(?:\\.\\w+)*)", "g");
     while ((m = reErr.exec(text))) add(m[1], m[2]);
     rest = rest.replace(reErr, " ").replace(/\([^()]*(?:site-packages|dist-packages|__init__\.py)[^()]*\)/g, " ");
+    var reColon = new RegExp("`(" + LIBRX + "(?:\\.\\w+)*):([A-Za-z_]\\w*)`", "g");   // pydantic 2: "`pydantic:Required` has been removed in V2."
+    while ((m = reColon.exec(rest))) add(m[m.length - 1], m[1]);
+    rest = rest.replace(reColon, " ");
     var reAttr = new RegExp("module " + Q + "(" + LIBRX + "(?:\\.\\w+)*)" + Q + " has no attribute " + Q + "([A-Za-z_]\\w*)", "g");
     while ((m = reAttr.exec(rest))) add(m[3], m[1]);
     rest = rest.replace(reAttr, " ");
@@ -333,22 +337,43 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     return out.slice(0, 4);
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(D, m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(D, m, name) {
+    var pr = patchFor(D, m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(D, m, name) {
+    var pr = patchFor(D, m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(lib, m, mine) {
     var D = DATA[lib], cell, status;
     if (!modEver(D, m)) {
-      var mv = movedModule(D, m);
-      return row(code(label(lib, m)), "module", "<span class=\"s n\">never there</span>",
-        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : ""));
+      var mv = movedModule(D, m), px = patchExact(D, m, null);
+      return row(code(label(lib, m)), "module", "<span class=\"s n\">" + (patchFor(D, m, null) ? "patch releases only" : "never there") + "</span>",
+        (patchFor(D, m, null) ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " has this module." :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module.") +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : "") +
+        patchNote(D, m, null) + (mine !== null && patchFor(D, m, null) ? mineText(px === true, lib, "the module") : ""));
     }
     var ps = modPairs(D, m), last = ps[ps.length - 1];
     status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
-    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last);
+    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last) + patchNote(D, m, null);
     if (last[1]) {
       var mv2 = movedModule(D, m);
       if (mv2.length) cell += "<br>Now: " + mv2.map(function (k) { return code(label(lib, k)); }).join(", ") + " (same file name, in " + D.latest + ").";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), lib, "the module");
+    var pxm = patchExact(D, m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), lib, "the module");
     return row(code(label(lib, m)), "module", status, cell);
   }
 
@@ -390,7 +415,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
   }
   function answerName(lib, m, name, mine) {
     var D = DATA[lib];
-    if (!modEver(D, m)) {
+    if (!modEver(D, m) && !patchFor(D, m, name)) {
       var wn0 = whereNow(D, lib, name, null);
       return row(code(name), label(lib, m), "<span class=\"s n\">no such module</span>",
         "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has a module " + code(label(lib, m)) + "." +
@@ -398,17 +423,20 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     }
     var table = D.names[m] || {}, ri = table[name], cell, status;
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modPairs(D, m), ml = mp[mp.length - 1];
+      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modEver(D, m) ? modPairs(D, m) : [[0, 0]], ml = mp[mp.length - 1];
       var es = D.ext_star && D.ext_star[m];
       if (es) return row(code(name), label(lib, m), "<span class=\"s\">not listed</span>",
         code(label(lib, m)) + " passes along everything from " + es[1].map(code).join(" or ") + ", whose names this page does not list. The module exists " +
         pairs(D, es[0]).map(function (p) { return rangeText(D, p); }).join(", ") + ".");
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." +
+      var pn = patchFor(D, m, name), pnx = patchExact(D, m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." + patchNote(D, m, name) :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + ".") +
         (ml[1] ? " The module itself is gone since " + D.releases[ml[1]][0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "") +
+        (mine !== null && pn ? mineText(pnx === true, lib, "it") : "");
     } else {
       var ps = pairs(D, ri), last = ps[ps.length - 1];
       status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -421,12 +449,13 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         if (sib.length) cell += "<br>Now in another package: " + sib.join("; ") + ".";
         if (h) cell += "<br>Instead: " + h;
       }
-      cell += deferredNote(D, m, name) + proxyNote(D, m, name);
+      cell += deferredNote(D, m, name) + proxyNote(D, m, name) + patchNote(D, m, name);
       var pp = proxyPairs(D, m, name);
       if (pp && inRange(pp, D.releases.length - 1)) status = "<span class=\"s n\">placeholder</span>";
       var hp = HINTS[lib + ":" + m + ":" + name];
       if (pp && !last[1] && hp) cell += "<br>Instead: " + hp;
-      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(inRange(ps, mine), lib, "it");
+      var px = patchExact(D, m, name);
+      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(px !== null ? px : inRange(ps, mine), lib, "it");
     }
     D.stale.forEach(function (s) {
       if (s[0] === m && s[1] === name)
@@ -442,6 +471,10 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     LIBS.forEach(function (lib) {
       var D = DATA[lib];
       Object.keys(D.names).forEach(function (m) { if (D.names[m][name] !== undefined) hits.push([lib, m]); });
+      Object.keys(D.patch || {}).forEach(function (k) {
+        var i = k.lastIndexOf(":"), m = k.slice(0, i);
+        if (k.slice(i + 1) === name && !(D.names[m] && D.names[m][name] !== undefined)) hits.push([lib, m]);
+      });
     });
     if (!hits.length) {
       var nn = [];
@@ -484,7 +517,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">" + Object.keys(want).map(function (l) {
           var D = DATA[l]; return l + ": " + D.releases.length + " releases read, " + D.releases[0][0] + " to " + D.latest +
-            (D.every ? " (every tagged release)" : " (the first release of each minor version; patch releases in between are assumed to keep the names)");
+            (D.every ? " (every tagged release)" : D.patch ? " (the first release of each minor version; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown)" :
+              " (the first release of each minor version; patch releases in between are assumed to keep the names)");
         }).join("; ") + "." +
         (v && Object.keys(libsSeen).length > 1 ? " Your version was compared with every library named; give one library per lookup for a clean comparison." : "") + "</p>";
       done();

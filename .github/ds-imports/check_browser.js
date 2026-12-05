@@ -16,6 +16,9 @@ const cases = [
   ["bare", "load_metric", "", ["gone in 3.0.0"], []],
   ["nothing", "FooBarBazQux", "", ["never there", "No release of datasets"], []],
   ["markup", "<img src=x onerror=alert(1)> cannot import name 'load_dataset' from 'datasets'", "", ["from 1.0.0"], []],
+  // 2026-12-05: patch releases (every release read from the wheels on PyPI)
+  ["patch 2.2.2", "from datasets import StreamingDownloadManager", "2.2.2", ["from 2.3.0", "2.2.2 (2022-05-20) has it", "Your datasets 2.2.2: has it."], []],
+  ["patch 2.2.1", "from datasets import StreamingDownloadManager", "2.2.1", ["Your datasets 2.2.1: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

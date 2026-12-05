@@ -39,6 +39,15 @@ def idx(v):
 date_of = lambda v: R[idx(v)][1]
 last_before = lambda v: R[idx(v) - 1][2]
 
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert PATCH[":StreamingDownloadManager"][0][:3] == ["2.2.2", PATCH_DATE["2.2.2"], True] and R[pairs(D["names"][""]["StreamingDownloadManager"])[0][0]][0] == "2.3.0"
+for k in (":set_caching_enabled", ":List", ":SchemaInferenceError", ":load_dataset", ":Dataset"):
+    assert k not in PATCH, k          # the facts the prose names hold in every patch release too
+
 for n in ("load_metric", "list_metrics", "Metric", "list_datasets", "inspect_metric", "inspect_dataset"):
     assert span("", n)[1] == "3.0.0", n
 assert span("", "set_caching_enabled") == ("1.3.0", "3.0.0") and span("", "disable_caching")[1] is None and span("", "enable_caching")[1] is None
@@ -162,7 +171,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>Most of these errors come from datasets 3.0.0 ({d30}), which removed {len(G30)} top-level names; {l21} is the last release that has them.</strong> <code>load_metric</code>, <code>list_metrics</code> and <code>Metric</code> moved to the Evaluate library (<code>evaluate.load</code>). <code>list_datasets</code> is now <code>huggingface_hub.list_datasets</code>. <code>set_caching_enabled</code> is now <code>enable_caching</code> or <code>disable_caching</code>. The task templates, such as <code>TextClassification</code>, were dropped with no replacement in datasets. To run old code unchanged, pin <code>pip install "datasets&lt;3.0.0"</code>. For any other name, in any module of datasets, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; datasets {R[0][0]} to {LATEST}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; datasets {R[0][0]} to {LATEST}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from datasets import StreamingDownloadManager</code> works from 2.2.2 ({PATCH_DATE["2.2.2"]}), not only from 2.3.0. Every release was then read once from PyPI: {N_PATCH_TOP} top-level names (and {N_PATCH:,} module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -206,7 +216,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source.</li>
-<li>Only the first release of each minor version was read (and the newest). A change in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version (and the newest). Every release was also read once ({D["patch_read"]} releases, from the wheels on PyPI, with the same rules): {N_PATCH_TOP} top-level names and {N_PATCH:,} module-and-name pairs in all differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range.</li>
 <li>A star import of a package carries along the submodules that package has loaded; the lookup counts all of its submodules, so for a few old releases it may list a submodule name at the top level that was not loaded yet.</li>
 <li>Errors that are not about import names, such as dataset loading scripts no longer being run, are not covered.</li>
 </ul>

@@ -15,6 +15,8 @@ const cases = [
   ["typo", "cannot import name 'autotunee' from 'triton'", "", ["never there", "autotune"], []],
   ["nothing", "FooBarBazQux", "", ["never there", "No release of triton"], []],
   ["markup", "<img src=x onerror=alert(1)> cannot import name 'jit' from 'triton'", "", ["from 2.0.0"], []],
+  // 2026-12-05: the one patch-release difference (every release read from the wheels on PyPI)
+  ["patch 3.7.1", "from triton.tools.triton_to_gluon_translater.translator_helpers import fence_async_shared", "3.7.1", ["3.7.1 (2026-06-17) lacks it", "Your triton 3.7.1: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

@@ -49,6 +49,16 @@ def idx(v):
 date_of = lambda v: R[idx(v)][1]
 last_before = lambda v: R[idx(v) - 1][2]
 
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert [r[0] for r in PATCH["models.llama:"]][0] == "1.0.4" and mspan("models.llama")[-1][0] == "2.0.1"
+for k in (":flash_attn_func", ":flash_attn_with_kvcache", "flash_attn_interface:flash_attn_func", "flash_attn_interface:flash_attn_cuda",
+          "flash_attn_interface:flash_attn_gpu", "flash_attention:", "flash_attention:FlashMHA", "flash_attn_interface:flash_attn_unpadded_func"):
+    assert k not in PATCH, k          # the facts the prose names hold in every patch release too
+
 REN = [("flash_attn_unpadded_func", "flash_attn_varlen_func"), ("flash_attn_unpadded_kvpacked_func", "flash_attn_varlen_kvpacked_func"),
        ("flash_attn_unpadded_qkvpacked_func", "flash_attn_varlen_qkvpacked_func")]
 for old, new in REN:
@@ -154,7 +164,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>flash-attn 2.0 ({d20} for 2.0.1, the first 2.x release on PyPI) renamed <code>flash_attn_unpadded_func</code>, <code>flash_attn_unpadded_kvpacked_func</code> and <code>flash_attn_unpadded_qkvpacked_func</code> to <code>flash_attn_varlen_func</code>, <code>flash_attn_varlen_kvpacked_func</code> and <code>flash_attn_varlen_qkvpacked_func</code>, and removed <code>flash_attn.flash_attention</code> (<code>FlashAttention</code>, <code>FlashMHA</code>); {l1} is the last release with the old names.</strong> The first seven arguments are the same, so renaming the import is usually the whole fix; only <code>deterministic</code> is missing in 2.0 to 2.3. The opposite error, <code>from flash_attn import flash_attn_func</code> failing, means a 1.x install. For any other name, in any module of flash-attn, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; flash-attn {R[0][0]} to {LATEST}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; flash-attn {R[0][0]} to {LATEST}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name or module added or removed in a patch release was dated to the next minor. For example, the module <code>flash_attn.models.llama</code> is in 1.0.4 ({PATCH_DATE["1.0.4"]}) and later 1.0.x, not only from 2.0.1. Every release was then read once from PyPI: {N_PATCH_TOP} top-level names (and {N_PATCH:,} module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -201,7 +212,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed, compiled or run. "Has it" means the import statement resolves in the Python source; whether the CUDA extension builds for your GPU is not covered.</li>
-<li>Only the first release of each minor version on PyPI was read (and the newest). A change in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version on PyPI (and the newest). Every release was also read once ({D["patch_read"]} releases, from the source archives on PyPI, with the same rules): {N_PATCH_TOP} top-level names and {N_PATCH:,} module-and-name pairs in all differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range. Some of those archives hold files that the git tags do not (test and scratch modules); a difference that comes only from that is left out.</li>
 <li>FlashAttention-3 (the <code>hopper/</code> directory of the repository) is built and installed separately and is not covered.</li>
 </ul>
 

@@ -56,14 +56,15 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 .pin code{white-space:nowrap}.ex button{font-size:.82rem;padding:3px 9px;margin:0 4px 6px 0;background:transparent;color:var(--acc)}
 #res td:first-child{min-width:9em}td code,p code,li code,h1,h2,h3{overflow-wrap:anywhere}main p,main li{overflow-wrap:break-word}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'BaseSettings' (or ModelMetaclass, field_validator, any name) from 'pydantic..", "description": "pydantic 2.0 moved BaseSettings to pydantic-settings and removed 197 names, which raise PydanticImportError. The v1 API stays in pydantic.v1. Paste the error.", "url": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/", "datePublished": "2026-11-25", "dateModified": "2026-11-25", "inLanguage": "en", "about": ["pydantic", "ImportError", "PydanticImportError", "pydantic-settings"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "pydantic import name lookup", "url": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/#lookup", "description": "Paste an ImportError, a PydanticImportError or an import statement and get the pydantic releases in which that name can be imported from that module, the range to pin, and what to import instead.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from pydantic, by release", "url": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/pydantic.json", "dateModified": "2026-11-25", "description": "For 59 pydantic releases (0.0.2 to 2.14.4): the names importable from every module as release ranges, including those served by the 2.x migration table.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/pydantic.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"cannot import name 'BaseSettings' from 'pydantic'\"?", "acceptedAnswer": {"@type": "Answer", "text": "pydantic 2.0 (2023-06-30) moved it to its own package: pip install pydantic-settings, then from pydantic_settings import BaseSettings. In 2.x the error is PydanticImportError: \"`BaseSettings` has been moved to the `pydantic-settings` package.\" To keep old code unchanged, pin pip install \"pydantic<2\" (1.10.27 is the last 1.x)."}}, {"@type": "Question", "name": "What does \"PydanticImportError: `pydantic:Required` has been removed in V2\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "197 names (in 2.14.4) are listed in pydantic's migration table as removed; importing one raises this error. Each has a 2.x replacement (Required becomes a field without a default, ConstrainedStr becomes Annotated[str, StringConstraints(...)], parse_raw_as becomes TypeAdapter(T).validate_json). To keep the 1.x behaviour, import it from pydantic.v1, which carries the whole 1.x API from 2.0 on."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'ModelMetaclass' from 'pydantic.main'\"?", "acceptedAnswer": {"@type": "Answer", "text": "pydantic 2.0 moved the metaclass to the private module pydantic._internal._model_construction. Code that needs it on 2.x imports it from there (it can change without notice); code written for 1.x can use from pydantic.v1.main import ModelMetaclass."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'field_validator' from 'pydantic'\"?", "acceptedAnswer": {"@type": "Answer", "text": "You have pydantic 1.x: field_validator, model_validator, TypeAdapter and computed_field are new in 2.0. pip install \"pydantic>=2\", or keep validator and root_validator, which work in both."}}, {"@type": "Question", "name": "Can one codebase import from pydantic.v1 on both 1.x and 2.x?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from pydantic 1.10.15: that release added a pydantic.v1 module that aliases the 1.x namespace, so from pydantic.v1 import BaseModel works on 1.10.15 and later and on every 2.x."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name 'BaseSettings' from 'pydantic' and other v2 errors", "item": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'BaseSettings' (or ModelMetaclass, field_validator, any name) from 'pydantic..", "description": "pydantic 2.0 moved BaseSettings to pydantic-settings and removed 197 names, which raise PydanticImportError. The v1 API stays in pydantic.v1. Paste the error.", "url": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/", "datePublished": "2026-11-25", "dateModified": "2026-12-05", "inLanguage": "en", "about": ["pydantic", "ImportError", "PydanticImportError", "pydantic-settings"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "pydantic import name lookup", "url": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/#lookup", "description": "Paste an ImportError, a PydanticImportError or an import statement and get the pydantic releases in which that name can be imported from that module, the range to pin, and what to import instead.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from pydantic, by release", "url": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/pydantic.json", "dateModified": "2026-12-05", "description": "For 59 pydantic releases (0.0.2 to 2.14.4): the names importable from every module as release ranges, including those served by the 2.x migration table.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/pydantic.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"cannot import name 'BaseSettings' from 'pydantic'\"?", "acceptedAnswer": {"@type": "Answer", "text": "pydantic 2.0 (2023-06-30) moved it to its own package: pip install pydantic-settings, then from pydantic_settings import BaseSettings. In 2.x the error is PydanticImportError: \"`BaseSettings` has been moved to the `pydantic-settings` package.\" To keep old code unchanged, pin pip install \"pydantic<2\" (1.10.27 is the last 1.x)."}}, {"@type": "Question", "name": "What does \"PydanticImportError: `pydantic:Required` has been removed in V2\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "197 names (in 2.14.4) are listed in pydantic's migration table as removed; importing one raises this error. Each has a 2.x replacement (Required becomes a field without a default, ConstrainedStr becomes Annotated[str, StringConstraints(...)], parse_raw_as becomes TypeAdapter(T).validate_json). To keep the 1.x behaviour, import it from pydantic.v1, which carries the whole 1.x API from 2.0 on."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'ModelMetaclass' from 'pydantic.main'\"?", "acceptedAnswer": {"@type": "Answer", "text": "pydantic 2.0 moved the metaclass to the private module pydantic._internal._model_construction. Code that needs it on 2.x imports it from there (it can change without notice); code written for 1.x can use from pydantic.v1.main import ModelMetaclass."}}, {"@type": "Question", "name": "How do I fix \"cannot import name 'field_validator' from 'pydantic'\"?", "acceptedAnswer": {"@type": "Answer", "text": "You have pydantic 1.x: field_validator, model_validator, TypeAdapter and computed_field are new in 2.0. pip install \"pydantic>=2\", or keep validator and root_validator, which work in both."}}, {"@type": "Question", "name": "Can one codebase import from pydantic.v1 on both 1.x and 2.x?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from pydantic 1.10.15: that release added a pydantic.v1 module that aliases the 1.x namespace, so from pydantic.v1 import BaseModel works on 1.10.15 and later and on every 2.x."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "cannot import name 'BaseSettings' from 'pydantic' and other v2 errors", "item": "https://erimaki-kobo.github.io/en/pydantic-import-name-version-lookup/"}]}]}</script>
 </head>
 <body>
 <main>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>ImportError: cannot import name 'BaseSettings' (or ModelMetaclass, field_validator, any name) from 'pydantic...': which pydantic releases have it</h1>
 <p class="lede"><strong>pydantic 2.0 (2023-06-30) moved <code>BaseSettings</code> to the separate <code>pydantic-settings</code> package and removed 197 names, which now raise <code>PydanticImportError</code>; 1.10.27 is the last 1.x.</strong> Fix the first with <code>pip install pydantic-settings</code> and <code>from pydantic_settings import BaseSettings</code>. For the others, either move to the 2.x API (table below) or import the old name from <code>pydantic.v1</code>, which carries the whole 1.x API in every 2.x release (and, as an alias, in 1.10.15 and later). <code>validator</code> and <code>root_validator</code> still import in 2.14.4, with a deprecation warning. For any other name, paste the error below.</p>
-<p class="meta">Published 2026-11-25 &middot; Data as of 2026-11-25 &middot; the first release of every minor, pydantic 0.0.2 to 2.14.4 (59 releases) &middot; read from the release tags, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published 2026-11-25 &middot; Data as of 2026-11-25 &middot; the first release of every minor, pydantic 0.0.2 to 2.14.4 (59 releases), with patch releases that differ noted &middot; read from the release tags, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected 2026-12-05</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, the lookup said the module <code>pydantic.v1</code> exists from 2.0; it is also in 1.10.15 (2024-04-03) and every later 1.10.x. And <code>from pydantic import AnyWebsocketUrl</code> works from 2.7.1 (2024-04-23), not only from 2.8.0. Every release was then read once from PyPI: 35 top-level names (and 1,542 module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -74,7 +75,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 </div>
 <p class="ex note">Examples: <button type="button" data-ex="ImportError: cannot import name &#x27;BaseSettings&#x27; from &#x27;pydantic&#x27; (/usr/lib/python3/site-packages/pydantic/__init__.py)" data-v="2.10.0">BaseSettings</button><button type="button" data-ex="pydantic.errors.PydanticImportError: `pydantic:Required` has been removed in V2." data-v="">Required</button><button type="button" data-ex="from pydantic.main import ModelMetaclass" data-v="2.5.0">ModelMetaclass</button><button type="button" data-ex="from pydantic import field_validator, model_validator" data-v="1.10.0">field_validator</button><button type="button" data-ex="from pydantic.fields import ModelField" data-v="">ModelField</button></p>
 <div id="res" aria-live="polite"></div>
-<p class="note">Runs in your browser on <a href="pydantic.json">pydantic.json</a> (156 KB) and 165 KB of hints in this page; nothing you paste is sent anywhere. Covers 6,432 module-and-name pairs in 114 modules.</p>
+<p class="note">Runs in your browser on <a href="pydantic.json">pydantic.json</a> (217 KB) and 165 KB of hints in this page; nothing you paste is sent anywhere. Covers 6,432 module-and-name pairs in 114 modules.</p>
 </div>
 
 <h2 id="v2">What replaces the 1.x names in 2.x?</h2>
@@ -123,7 +124,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the Python files of that release.</li>
-<li>Patch releases are not read: a name added or removed in x.y.1 shows up at the next minor. pydantic-settings and pydantic-core are not covered.</li>
+<li>The ranges use the first release of each minor version. Every release was also read once (173 releases, from the files on PyPI, with the same rules): 35 top-level names and 1,542 module-and-name pairs in all differ in some patch release from the first release of their minor (all 0.0.x releases count as one minor here). The lookup prints those patch releases under the range. pydantic-settings and pydantic-core are not covered.</li>
 </ul>
 
 <h2 id="faq">Questions</h2>
@@ -301,22 +302,43 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     return out.slice(0, 4);
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(D, m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(D, m, name) {
+    var pr = patchFor(D, m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(D, m, name) {
+    var pr = patchFor(D, m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(lib, m, mine) {
     var D = DATA[lib], cell, status;
     if (!modEver(D, m)) {
-      var mv = movedModule(D, m);
-      return row(code(label(lib, m)), "module", "<span class=\"s n\">never there</span>",
-        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : ""));
+      var mv = movedModule(D, m), px = patchExact(D, m, null);
+      return row(code(label(lib, m)), "module", "<span class=\"s n\">" + (patchFor(D, m, null) ? "patch releases only" : "never there") + "</span>",
+        (patchFor(D, m, null) ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " has this module." :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module.") +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : "") +
+        patchNote(D, m, null) + (mine !== null && patchFor(D, m, null) ? mineText(px === true, lib, "the module") : ""));
     }
     var ps = modPairs(D, m), last = ps[ps.length - 1];
     status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
-    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last);
+    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last) + patchNote(D, m, null);
     if (last[1]) {
       var mv2 = movedModule(D, m);
       if (mv2.length) cell += "<br>Now: " + mv2.map(function (k) { return code(label(lib, k)); }).join(", ") + " (same file name, in " + D.latest + ").";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), lib, "the module");
+    var pxm = patchExact(D, m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), lib, "the module");
     return row(code(label(lib, m)), "module", status, cell);
   }
 
@@ -358,7 +380,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
   }
   function answerName(lib, m, name, mine) {
     var D = DATA[lib];
-    if (!modEver(D, m)) {
+    if (!modEver(D, m) && !patchFor(D, m, name)) {
       var wn0 = whereNow(D, lib, name, null);
       return row(code(name), label(lib, m), "<span class=\"s n\">no such module</span>",
         "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has a module " + code(label(lib, m)) + "." +
@@ -366,17 +388,20 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     }
     var table = D.names[m] || {}, ri = table[name], cell, status;
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modPairs(D, m), ml = mp[mp.length - 1];
+      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modEver(D, m) ? modPairs(D, m) : [[0, 0]], ml = mp[mp.length - 1];
       var es = D.ext_star && D.ext_star[m];
       if (es) return row(code(name), label(lib, m), "<span class=\"s\">not listed</span>",
         code(label(lib, m)) + " passes along everything from " + es[1].map(code).join(" or ") + ", whose names this page does not list. The module exists " +
         pairs(D, es[0]).map(function (p) { return rangeText(D, p); }).join(", ") + ".");
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." +
+      var pn = patchFor(D, m, name), pnx = patchExact(D, m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." + patchNote(D, m, name) :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + ".") +
         (ml[1] ? " The module itself is gone since " + D.releases[ml[1]][0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "") +
+        (mine !== null && pn ? mineText(pnx === true, lib, "it") : "");
     } else {
       var ps = pairs(D, ri), last = ps[ps.length - 1];
       status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -389,12 +414,13 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         if (sib.length) cell += "<br>Now in another package: " + sib.join("; ") + ".";
         if (h) cell += "<br>Instead: " + h;
       }
-      cell += deferredNote(D, m, name) + proxyNote(D, m, name);
+      cell += deferredNote(D, m, name) + proxyNote(D, m, name) + patchNote(D, m, name);
       var pp = proxyPairs(D, m, name);
       if (pp && inRange(pp, D.releases.length - 1)) status = "<span class=\"s n\">placeholder</span>";
       var hp = HINTS[lib + ":" + m + ":" + name];
       if (pp && !last[1] && hp) cell += "<br>Instead: " + hp;
-      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(inRange(ps, mine), lib, "it");
+      var px = patchExact(D, m, name);
+      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(px !== null ? px : inRange(ps, mine), lib, "it");
     }
     D.stale.forEach(function (s) {
       if (s[0] === m && s[1] === name)
@@ -410,6 +436,10 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     LIBS.forEach(function (lib) {
       var D = DATA[lib];
       Object.keys(D.names).forEach(function (m) { if (D.names[m][name] !== undefined) hits.push([lib, m]); });
+      Object.keys(D.patch || {}).forEach(function (k) {
+        var i = k.lastIndexOf(":"), m = k.slice(0, i);
+        if (k.slice(i + 1) === name && !(D.names[m] && D.names[m][name] !== undefined)) hits.push([lib, m]);
+      });
     });
     if (!hits.length) {
       var nn = [];
@@ -452,7 +482,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">" + Object.keys(want).map(function (l) {
           var D = DATA[l]; return l + ": " + D.releases.length + " releases read, " + D.releases[0][0] + " to " + D.latest +
-            (D.every ? " (every tagged release)" : " (the first release of each minor version; patch releases in between are assumed to keep the names)");
+            (D.every ? " (every tagged release)" : D.patch ? " (the first release of each minor version; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown)" :
+              " (the first release of each minor version; patch releases in between are assumed to keep the names)");
         }).join("; ") + "." +
         (v && Object.keys(libsSeen).length > 1 ? " Your version was compared with every library named; give one library per lookup for a clean comparison." : "") + "</p>";
       done();

@@ -13,6 +13,9 @@ const cases = [
   ["no module", "ModuleNotFoundError: No module named 'flash_attn.flash_attention'", "", ["module", "gone in 2.0.1"], []],
   ["typo", "cannot import name 'flash_attn_funcc' from 'flash_attn'", "", ["never there", "flash_attn_func"], []],
   ["nothing", "FooBarBazQux", "", ["never there", "No release of flash_attn"], []],
+  // 2026-12-05: patch releases (every release read from the source archives on PyPI)
+  ["patch 1.0.4", "No module named 'flash_attn.models.llama'", "1.0.4", ["from 2.0.1", "1.0.4 (", "has it", "Your flash_attn 1.0.4: has it."], []],
+  ["patch 1.0.3", "No module named 'flash_attn.models.llama'", "1.0.3", ["Your flash_attn 1.0.3: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

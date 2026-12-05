@@ -50,6 +50,16 @@ last_before = lambda v: R[idx(v) - 1][2]
 alive = lambda m, n: n in D["names"].get(m, {}) and not pairs(D["names"][m][n])[-1][1]
 gone_at = lambda m, n: n in D["names"].get(m, {}) and R[pairs(D["names"][m][n])[-1][1]][0] if pairs(D["names"][m][n])[-1][1] else None
 LM = MIG["v" + LATEST]
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert PATCH["v1:"][0][:3] == ["1.10.15", PATCH_DATE["1.10.15"], True] and mspan("v1") == [("2.0", None)]
+assert PATCH[":AnyWebsocketUrl"][0][0] == "2.7.1" and span("", "AnyWebsocketUrl")[0] == "2.8.0"
+for k in (":BaseSettings", ":field_validator", ":model_validator", ":TypeAdapter", "main:ModelMetaclass", "fields:ModelField", ":Required",
+          ":validator", ":root_validator", ":ConfigDict", ":with_config", "generics:GenericModel"):
+    assert k not in PATCH, k          # the facts the prose names hold in every patch release too
 REMOVED = LM["removed"]
 key = lambda v: tuple(int(x) for x in v.split("."))
 LAST1 = last_before("2.0")   # the last patch of 1.10
@@ -185,7 +195,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>pydantic 2.0 ({d2}) moved <code>BaseSettings</code> to the separate <code>pydantic-settings</code> package and removed {len(REMOVED)} names, which now raise <code>PydanticImportError</code>; {LAST1} is the last 1.x.</strong> Fix the first with <code>pip install pydantic-settings</code> and <code>from pydantic_settings import BaseSettings</code>. For the others, either move to the 2.x API (table below) or import the old name from <code>pydantic.v1</code>, which carries the whole 1.x API in every 2.x release (and, as an alias, in 1.10.15 and later). <code>validator</code> and <code>root_validator</code> still import in {LATEST}, with a deprecation warning. For any other name, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; the first release of every minor, pydantic {R[0][0]} to {LATEST} ({N} releases) &middot; read from the release tags, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; the first release of every minor, pydantic {R[0][0]} to {LATEST} ({N} releases), with patch releases that differ noted &middot; read from the release tags, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, the lookup said the module <code>pydantic.v1</code> exists from 2.0; it is also in 1.10.15 ({PATCH_DATE["1.10.15"]}) and every later 1.10.x. And <code>from pydantic import AnyWebsocketUrl</code> works from 2.7.1 ({PATCH_DATE["2.7.1"]}), not only from 2.8.0. Every release was then read once from PyPI: {N_PATCH_TOP} top-level names (and {N_PATCH:,} module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -219,7 +230,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the Python files of that release.</li>
-<li>Patch releases are not read: a name added or removed in x.y.1 shows up at the next minor. pydantic-settings and pydantic-core are not covered.</li>
+<li>The ranges use the first release of each minor version. Every release was also read once ({D["patch_read"]} releases, from the files on PyPI, with the same rules): {N_PATCH_TOP} top-level names and {N_PATCH:,} module-and-name pairs in all differ in some patch release from the first release of their minor (all 0.0.x releases count as one minor here). The lookup prints those patch releases under the range. pydantic-settings and pydantic-core are not covered.</li>
 </ul>
 
 <h2 id="faq">Questions</h2>

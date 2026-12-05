@@ -42,6 +42,14 @@ def span(m, n):
 
 
 date_of = lambda v: R[idx(v)][1]
+
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert PATCH[":list_models"][0][:3] == ["0.1.2", PATCH_DATE["0.1.2"], True] and R[pairs(D["names"][""]["list_models"])[0][0]][0] == "0.2.1"
+assert sorted({r[0] for v in PATCH.values() for r in v}, key=lambda v: tuple(map(int, v.split(".")))) == ["0.1.%d" % i for i in range(2, 31, 2)] + ["0.3.0", "0.3.1", "0.3.2"]
 prev = lambda v: R[idx(v) - 1][0]
 now = {m for m, ri in D["mods"].items() if pairs(ri)[-1][1] == 0}
 
@@ -166,7 +174,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>Almost all of these come from timm 0.9.0 ({d09}), which moved <code>timm.models.layers</code> to <code>timm.layers</code> and removed {len(G09)} modules.</strong> <code>No module named 'timm.layers'</code> means your timm is older than 0.9.0: upgrade. <code>No module named 'timm.models.layers.norm'</code> (or <code>.helpers</code>, <code>.drop</code>, ...) means code or a pickled model from timm {prev("0.9.0")} or older: the file is now <code>timm.layers.norm</code>, or pin <code>pip install "timm&lt;0.9.0"</code>. <code>from timm.models.layers import X</code> still works for the names that existed in 0.9.0, with a FutureWarning, but not for the {n_new_only} names added to <code>timm.layers</code> since. For any other module or name, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; every timm release with a git tag, {R[0][0]} to {LATEST} ({N} releases) &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; every timm release with a git tag, {R[0][0]} to {LATEST} ({N} releases), and the untagged ones where they differ &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the releases with a git tag. The releases on PyPI without one (the even 0.1.x releases and 0.3.0 to 0.3.2) were taken to have the names of the tagged release before them, which is not always so: <code>from timm import list_models</code> works from 0.1.2 ({PATCH_DATE["0.1.2"]}), not only from 0.2.1. Those releases were then read from their PyPI wheels: {N_PATCH_TOP} top-level names (and {N_PATCH:,} module-and-name pairs in all) differ from the tagged release before them. The lookup now gives them.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -206,7 +215,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source.</li>
-<li>Releases on PyPI without a git tag are not read: the early 0.1.x releases with even numbers and 0.3.0 to 0.3.2.</li>
+<li>Releases on PyPI without a git tag (the early 0.1.x releases with even numbers and 0.3.0 to 0.3.2) are read from their wheels, with the same rules, and the lookup prints them under the range where they differ from the tagged release before them; the ranges themselves use the tagged releases only.</li>
 <li>A name that works through the 0.9 mapping also prints a FutureWarning; the lookup does not mark that.</li>
 </ul>
 

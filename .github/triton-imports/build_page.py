@@ -48,6 +48,13 @@ def idx(v):
 date_of = lambda v: R[idx(v)][1]
 last_before = lambda v: R[idx(v) - 1][2]
 
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert N_PATCH_TOP == 0 and list(PATCH) == ["tools.triton_to_gluon_translater.translator_helpers:fence_async_shared"]
+
 for m, n, want in [("ops", "matmul", ("2.0.0", "3.2.0")), ("language", "libdevice", ("2.0.0", "2.1.0")), ("language", "math", ("2.1.0", None)),
                    ("language.extra.cuda", "libdevice", ("3.0.0", None)), ("language.extra", "libdevice", ("3.0.0", None)),
                    ("compiler.compiler", "triton_key", ("3.0.0", "3.5.0")), ("runtime.autotuner", "PTXASError", ("3.3.0", None)),
@@ -162,7 +169,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>Triton 3.2.0 ({d32}) removed <code>triton.ops</code> (<code>matmul</code>, <code>flash_attention</code>, <code>blocksparse</code>, <code>matmul_perf_model</code>); {l31} is the last release with it. Most "No module named 'triton.ops'" errors come from bitsandbytes 0.45.0 and older, which import it as soon as Triton is installed; PyTorch 2.6.0 and later install Triton 3.2 or newer. Upgrade bitsandbytes to 0.45.1 or later.</strong> The other common ones: <code>from triton.language.extra.cuda import libdevice</code> needs Triton 3.0.0 or newer (PyTorch 2.4.0 or newer), and PyTorch 2.6 to 2.8 report "Cannot find a working triton installation" with Triton 3.5.0 or newer, because they look for <code>triton_key</code>, which 3.5.0 removed. Install the Triton your PyTorch pins (table below). For any other name, in any module of Triton, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; Triton {R[0][0]} to {LATEST}, the first release of each of {N} minor versions &middot; read from the Python files of the PyPI wheels, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; Triton {R[0][0]} to {LATEST}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the Python files of the PyPI wheels, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version. Every release on PyPI was then read once ({D["patch_read"]} releases): no top-level name differs between a patch release and the first release of its minor, and only {N_PATCH} module-and-name pair does (<code>fence_async_shared</code> in <code>triton.tools.triton_to_gluon_translater.translator_helpers</code> is not in 3.7.1). The lookup now gives it.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -212,7 +220,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the Python files; Triton's compiled extension (<code>triton._C</code>) is not read.</li>
-<li>Only the first release of each minor version was read (and the newest). A change in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version (and the newest). Every release was also read once ({D["patch_read"]} releases, from the same kind of wheel, with the same rules): one module-and-name pair differs in a patch release, and the lookup prints it under the range.</li>
 <li>Only the Linux x86_64 wheel (CPython 3.12, or 3.11 for older releases) was read. Other wheels of the same release should carry the same Python files.</li>
 </ul>
 

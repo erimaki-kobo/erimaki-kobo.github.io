@@ -56,14 +56,15 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 .pin code{white-space:nowrap}.ex button{font-size:.82rem;padding:3px 9px;margin:0 4px 6px 0;background:transparent;color:var(--acc)}
 #res td:first-child{min-width:9em}td code{overflow-wrap:anywhere}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'timm.models.layers', No module named 'timm.layers' or 'timm.models.l", "description": "timm 0.9.0 moved timm.models.layers to timm.layers and removed 65 modules (timm.models.layers.norm among them). Paste the error: get the version and the fix.", "url": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-12-04", "inLanguage": "en", "about": ["timm", "PyTorch Image Models", "ImportError", "ModuleNotFoundError"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "timm import name lookup", "url": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/#lookup", "description": "Paste an ImportError, a ModuleNotFoundError or an import statement and get the timm releases in which that module or name exists, the range to pin, and where it lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from timm and its modules, by release", "url": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/timm.json", "dateModified": "2026-12-04", "description": "For 51 releases of timm (0.1.1 to 1.0.31): the names importable from every module as release ranges and the life of each module. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/timm.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"No module named 'timm.models.layers.norm'\"?", "acceptedAnswer": {"@type": "Answer", "text": "timm 0.9.0 (2023-05-12) removed the submodules of timm.models.layers; the files moved to timm.layers (timm.layers.norm). The error usually comes from loading a model that was saved whole with torch.save(model) under timm 0.6.13 or older: pickle stores the old module path. Either install pip install \"timm<0.9.0\" to load it, or load it once there and save model.state_dict() instead, which does not depend on module paths."}}, {"@type": "Question", "name": "How do I fix \"No module named 'timm.layers'\"?", "acceptedAnswer": {"@type": "Answer", "text": "Your timm is older than 0.9.0. Upgrade with pip install -U \"timm>=0.9.0\", or, if you must stay on 0.6, import the same names from timm.models.layers."}}, {"@type": "Question", "name": "How do I fix \"ModuleNotFoundError: No module named 'timm'\"?", "acceptedAnswer": {"@type": "Answer", "text": "That exact message, with nothing after timm, means the Python that runs your code has no timm installed at all; no release removed the top-level package. Install it into that same interpreter with python -m pip install timm (the PyPI package and the import name are both timm). In a notebook, ComfyUI or another program that ships its own Python, run pip with that program's python executable, because the pip on your PATH can belong to a different environment. If the message names a submodule, such as timm.layers or timm.models.layers.norm, timm is installed and the two questions above apply."}}, {"@type": "Question", "name": "Does \"from timm.models.layers import X\" still work?", "acceptedAnswer": {"@type": "Answer", "text": "For the names that existed when timm.models.layers was moved, yes: timm keeps it as a mapping that warns \"Importing from timm.models.layers is deprecated, please import via timm.layers\". 127 public names added to timm.layers since then are not in the mapping, so for those the old path fails; import them from timm.layers."}}, {"@type": "Question", "name": "Why does this page read every timm release and not one per minor version?", "acceptedAnswer": {"@type": "Answer", "text": "timm has stayed at 1.0 since 2024 and ships its changes in patch releases (1.0.3 to 1.0.31), so a module or name can appear or go in any of them."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "timm.models.layers, timm.layers: import errors by version", "item": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/#article", "headline": "ImportError: cannot import name 'X' from 'timm.models.layers', No module named 'timm.layers' or 'timm.models.l", "description": "timm 0.9.0 moved timm.models.layers to timm.layers and removed 65 modules (timm.models.layers.norm among them). Paste the error: get the version and the fix.", "url": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/", "datePublished": "2026-11-18", "dateModified": "2026-12-05", "inLanguage": "en", "about": ["timm", "PyTorch Image Models", "ImportError", "ModuleNotFoundError"], "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"}, "mainEntityOfPage": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/"}, {"@type": "WebApplication", "name": "timm import name lookup", "url": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/#lookup", "description": "Paste an ImportError, a ModuleNotFoundError or an import statement and get the timm releases in which that module or name exists, the range to pin, and where it lives now.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "Dataset", "name": "Names importable from timm and its modules, by release", "url": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/timm.json", "dateModified": "2026-12-05", "description": "For 51 releases of timm (0.1.1 to 1.0.31): the names importable from every module as release ranges and the life of each module. Read from the source of each release tag.", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "Erimaki Kobo"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/timm.json"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"No module named 'timm.models.layers.norm'\"?", "acceptedAnswer": {"@type": "Answer", "text": "timm 0.9.0 (2023-05-12) removed the submodules of timm.models.layers; the files moved to timm.layers (timm.layers.norm). The error usually comes from loading a model that was saved whole with torch.save(model) under timm 0.6.13 or older: pickle stores the old module path. Either install pip install \"timm<0.9.0\" to load it, or load it once there and save model.state_dict() instead, which does not depend on module paths."}}, {"@type": "Question", "name": "How do I fix \"No module named 'timm.layers'\"?", "acceptedAnswer": {"@type": "Answer", "text": "Your timm is older than 0.9.0. Upgrade with pip install -U \"timm>=0.9.0\", or, if you must stay on 0.6, import the same names from timm.models.layers."}}, {"@type": "Question", "name": "How do I fix \"ModuleNotFoundError: No module named 'timm'\"?", "acceptedAnswer": {"@type": "Answer", "text": "That exact message, with nothing after timm, means the Python that runs your code has no timm installed at all; no release removed the top-level package. Install it into that same interpreter with python -m pip install timm (the PyPI package and the import name are both timm). In a notebook, ComfyUI or another program that ships its own Python, run pip with that program's python executable, because the pip on your PATH can belong to a different environment. If the message names a submodule, such as timm.layers or timm.models.layers.norm, timm is installed and the two questions above apply."}}, {"@type": "Question", "name": "Does \"from timm.models.layers import X\" still work?", "acceptedAnswer": {"@type": "Answer", "text": "For the names that existed when timm.models.layers was moved, yes: timm keeps it as a mapping that warns \"Importing from timm.models.layers is deprecated, please import via timm.layers\". 127 public names added to timm.layers since then are not in the mapping, so for those the old path fails; import them from timm.layers."}}, {"@type": "Question", "name": "Why does this page read every timm release and not one per minor version?", "acceptedAnswer": {"@type": "Answer", "text": "timm has stayed at 1.0 since 2024 and ships its changes in patch releases (1.0.3 to 1.0.31), so a module or name can appear or go in any of them."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Answers for LLM inference engineers", "item": "https://erimaki-kobo.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "timm.models.layers, timm.layers: import errors by version", "item": "https://erimaki-kobo.github.io/en/timm-import-name-version-lookup/"}]}]}</script>
 </head>
 <body>
 <main>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>ImportError: cannot import name 'X' from 'timm.models.layers', No module named 'timm.layers' or 'timm.models.layers.norm': which timm versions have it</h1>
 <p class="lede"><strong>Almost all of these come from timm 0.9.0 (2023-05-12), which moved <code>timm.models.layers</code> to <code>timm.layers</code> and removed 65 modules.</strong> <code>No module named 'timm.layers'</code> means your timm is older than 0.9.0: upgrade. <code>No module named 'timm.models.layers.norm'</code> (or <code>.helpers</code>, <code>.drop</code>, ...) means code or a pickled model from timm 0.6.13 or older: the file is now <code>timm.layers.norm</code>, or pin <code>pip install "timm&lt;0.9.0"</code>. <code>from timm.models.layers import X</code> still works for the names that existed in 0.9.0, with a FutureWarning, but not for the 127 names added to <code>timm.layers</code> since. For any other module or name, paste the error below.</p>
-<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; every timm release with a git tag, 0.1.1 to 1.0.31 (51 releases) &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published 2026-11-18 &middot; Data as of 2026-11-18 &middot; every timm release with a git tag, 0.1.1 to 1.0.31 (51 releases), and the untagged ones where they differ &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected 2026-12-05</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page read only the releases with a git tag. The releases on PyPI without one (the even 0.1.x releases and 0.3.0 to 0.3.2) were taken to have the names of the tagged release before them, which is not always so: <code>from timm import list_models</code> works from 0.1.2 (2019-06-24), not only from 0.2.1. Those releases were then read from their PyPI wheels: 8 top-level names (and 2,320 module-and-name pairs in all) differ from the tagged release before them. The lookup now gives them.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -74,7 +75,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 </div>
 <p class="ex note">Examples: <button type="button" data-ex="ModuleNotFoundError: No module named &#x27;timm.models.layers.norm&#x27;" data-v="">timm.models.layers.norm</button><button type="button" data-ex="ModuleNotFoundError: No module named &#x27;timm.layers&#x27;" data-v="0.6.13">timm.layers on 0.6.13</button><button type="button" data-ex="from timm.models.layers import DropPath, trunc_normal_, use_fused_attn" data-v="1.0.31">from timm.models.layers</button><button type="button" data-ex="from timm.models.efficientnet_blocks import SqueezeExcite" data-v="">efficientnet_blocks</button><button type="button" data-ex="ImportError: cannot import name &#x27;resample_abs_pos_embed&#x27; from &#x27;timm.layers&#x27;" data-v="0.9.0">resample_abs_pos_embed</button></p>
 <div id="res" aria-live="polite"></div>
-<p class="note">Runs in your browser on <a href="timm.json">timm.json</a> (334 KB); nothing you paste is sent anywhere. Covers 12,776 module-and-name pairs in 382 modules.</p>
+<p class="note">Runs in your browser on <a href="timm.json">timm.json</a> (427 KB); nothing you paste is sent anywhere. Covers 12,776 module-and-name pairs in 382 modules.</p>
 </div>
 
 <h2 id="v09">Which modules did timm 0.9.0 remove, and where are they now?</h2>
@@ -180,7 +181,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source.</li>
-<li>Releases on PyPI without a git tag are not read: the early 0.1.x releases with even numbers and 0.3.0 to 0.3.2.</li>
+<li>Releases on PyPI without a git tag (the early 0.1.x releases with even numbers and 0.3.0 to 0.3.2) are read from their wheels, with the same rules, and the lookup prints them under the range where they differ from the tagged release before them; the ranges themselves use the tagged releases only.</li>
 <li>A name that works through the 0.9 mapping also prints a FutureWarning; the lookup does not mark that.</li>
 </ul>
 
@@ -359,22 +360,43 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     return out.slice(0, 4);
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(D, m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(D, m, name) {
+    var pr = patchFor(D, m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(D, m, name) {
+    var pr = patchFor(D, m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(lib, m, mine) {
     var D = DATA[lib], cell, status;
     if (!modEver(D, m)) {
-      var mv = movedModule(D, m);
-      return row(code(label(lib, m)), "module", "<span class=\"s n\">never there</span>",
-        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : ""));
+      var mv = movedModule(D, m), px = patchExact(D, m, null);
+      return row(code(label(lib, m)), "module", "<span class=\"s n\">" + (patchFor(D, m, null) ? "patch releases only" : "never there") + "</span>",
+        (patchFor(D, m, null) ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " has this module." :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has this module.") +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(lib, k)); }).join(", ") + "." : "") +
+        patchNote(D, m, null) + (mine !== null && patchFor(D, m, null) ? mineText(px === true, lib, "the module") : ""));
     }
     var ps = modPairs(D, m), last = ps[ps.length - 1];
     status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
-    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last);
+    cell = "The module exists " + ps.map(function (p) { return rangeText(D, p); }).join("<br>") + ".<br>" + pin(D, lib, last) + patchNote(D, m, null);
     if (last[1]) {
       var mv2 = movedModule(D, m);
       if (mv2.length) cell += "<br>Now: " + mv2.map(function (k) { return code(label(lib, k)); }).join(", ") + " (same file name, in " + D.latest + ").";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), lib, "the module");
+    var pxm = patchExact(D, m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), lib, "the module");
     return row(code(label(lib, m)), "module", status, cell);
   }
 
@@ -416,7 +438,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
   }
   function answerName(lib, m, name, mine) {
     var D = DATA[lib];
-    if (!modEver(D, m)) {
+    if (!modEver(D, m) && !patchFor(D, m, name)) {
       var wn0 = whereNow(D, lib, name, null);
       return row(code(name), label(lib, m), "<span class=\"s n\">no such module</span>",
         "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " has a module " + code(label(lib, m)) + "." +
@@ -424,17 +446,20 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     }
     var table = D.names[m] || {}, ri = table[name], cell, status;
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modPairs(D, m), ml = mp[mp.length - 1];
+      var nn = near(name, Object.keys(table)), wn = whereNow(D, lib, name, m), mp = modEver(D, m) ? modPairs(D, m) : [[0, 0]], ml = mp[mp.length - 1];
       var es = D.ext_star && D.ext_star[m];
       if (es) return row(code(name), label(lib, m), "<span class=\"s\">not listed</span>",
         code(label(lib, m)) + " passes along everything from " + es[1].map(code).join(" or ") + ", whose names this page does not list. The module exists " +
         pairs(D, es[0]).map(function (p) { return rangeText(D, p); }).join(", ") + ".");
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." +
+      var pn = patchFor(D, m, name), pnx = patchExact(D, m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + "." + patchNote(D, m, name) :
+        "No release of " + lib + " from " + D.releases[0][0] + " to " + D.latest + " lets you import this name from " + code(label(lib, m)) + ".") +
         (ml[1] ? " The module itself is gone since " + D.releases[ml[1]][0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "") +
+        (mine !== null && pn ? mineText(pnx === true, lib, "it") : "");
     } else {
       var ps = pairs(D, ri), last = ps[ps.length - 1];
       status = last[1] === 0 ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -447,12 +472,13 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         if (sib.length) cell += "<br>Now in another package: " + sib.join("; ") + ".";
         if (h) cell += "<br>Instead: " + h;
       }
-      cell += deferredNote(D, m, name) + proxyNote(D, m, name);
+      cell += deferredNote(D, m, name) + proxyNote(D, m, name) + patchNote(D, m, name);
       var pp = proxyPairs(D, m, name);
       if (pp && inRange(pp, D.releases.length - 1)) status = "<span class=\"s n\">placeholder</span>";
       var hp = HINTS[lib + ":" + m + ":" + name];
       if (pp && !last[1] && hp) cell += "<br>Instead: " + hp;
-      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(inRange(ps, mine), lib, "it");
+      var px = patchExact(D, m, name);
+      if (mine !== null) cell += pp && inRange(pp, mine) ? "<br><strong>Your " + lib + " " + esc($("v").value.trim()) + ": has only the placeholder.</strong>" : mineText(px !== null ? px : inRange(ps, mine), lib, "it");
     }
     D.stale.forEach(function (s) {
       if (s[0] === m && s[1] === name)
@@ -468,6 +494,10 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     LIBS.forEach(function (lib) {
       var D = DATA[lib];
       Object.keys(D.names).forEach(function (m) { if (D.names[m][name] !== undefined) hits.push([lib, m]); });
+      Object.keys(D.patch || {}).forEach(function (k) {
+        var i = k.lastIndexOf(":"), m = k.slice(0, i);
+        if (k.slice(i + 1) === name && !(D.names[m] && D.names[m][name] !== undefined)) hits.push([lib, m]);
+      });
     });
     if (!hits.length) {
       var nn = [];
@@ -510,7 +540,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">" + Object.keys(want).map(function (l) {
           var D = DATA[l]; return l + ": " + D.releases.length + " releases read, " + D.releases[0][0] + " to " + D.latest +
-            (D.every ? " (every tagged release)" : " (the first release of each minor version; patch releases in between are assumed to keep the names)");
+            (D.every ? " (every tagged release)" : D.patch ? " (the first release of each minor version; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown)" :
+              " (the first release of each minor version; patch releases in between are assumed to keep the names)");
         }).join("; ") + "." +
         (v && Object.keys(libsSeen).length > 1 ? " Your version was compared with every library named; give one library per lookup for a clean comparison." : "") + "</p>";
       done();

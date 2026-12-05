@@ -44,6 +44,14 @@ def mspan(m):
 
 date_of = lambda v: R[idx(v)][1]
 last_before = lambda v: R[idx(v) - 1][2]
+
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert [r[0] for r in PATCH[":CrossEncoder"]] == ["0.3.8", "0.3.9"] and span("", "CrossEncoder") == ("0.4.0", None)
+assert ":SparseEncoder" not in PATCH and ":SentenceTransformer" not in PATCH
 AL = HA["aliases"]["v" + LATEST]
 assert not HA["aliases"].get("v5.3.0", {}).get("models") and AL["models"] == "sentence_transformer.modules"
 FIRST_HOOK = next(t for t in HA["tags"] if len(HA["aliases"][t]) > 100)
@@ -156,7 +164,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>Old import paths still work: sentence-transformers 5.4.0 ({d54}) moved its modules but serves {n_alias} old paths through an import hook, with a DeprecationWarning.</strong> So an import that fails is usually one of these. <code>models.BERT</code>, <code>models.RoBERTa</code> and the other per-architecture modules left in 2.0.0 ({d20}); use <code>models.Transformer</code>. <code>util.snapshot_download</code> left in 5.1.0 ({d51}); import it from <code>huggingface_hub</code>. <code>cannot import name 'cached_download' from 'huggingface_hub'</code> while importing sentence_transformers means your sentence-transformers is older than 2.3.0 ({d23}): upgrade it. Your version can also be older than the name, for example <code>SparseEncoder</code> needs 5.0.0. For any other name, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; sentence-transformers {R[0][0]} to {LATEST}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; sentence-transformers {R[0][0]} to {LATEST}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from sentence_transformers import CrossEncoder</code> works from 0.3.8 ({PATCH_DATE["0.3.8"]}), not only from 0.4.0. Every release was then read once from PyPI: {N_PATCH_TOP} top-level names (and {N_PATCH:,} module-and-name pairs in all) differ in some patch release from the first release of the same minor. The lookup now gives those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -200,7 +209,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source.</li>
-<li>Only the first release of each minor version was read (and the newest). A change in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version (and the newest). Every release was also read once ({D["patch_read"]} releases, from the files on PyPI, with the same rules, the module aliases included): {N_PATCH_TOP} top-level names and {N_PATCH:,} module-and-name pairs in all differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range.</li>
 <li>The deprecated paths may be removed in a future release; the hook's message says so. The lookup follows the release you give.</li>
 </ul>
 

@@ -43,6 +43,16 @@ def idx(v):
 date_of = lambda v: R[idx(v)][1]
 last_before = lambda v: R[idx(v) - 1][2]
 
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
+assert PATCH[":Component"] == [["5.13.2", PATCH_DATE["5.13.2"], True]] and span("", "Component") == ("5.14.0", None)
+for k in (":ChatInterface", ":LoginButton", ":on", ":http_server", ":render", ":ChatMessage", ":load_chat", ":Sidebar", ":Navbar", ":Server",
+          ":make_waveform", ":HuggingFaceDatasetSaver", "components:IOComponent"):
+    assert k not in PATCH, k          # the table of additions and the removals the prose names hold in every patch release too
+
 G4 = sorted(n for n, ri in D["names"][""].items() if pairs(ri)[-1][1] == idx("4.0.0"))
 assert {"inputs", "outputs", "Box", "Carousel", "Interpretation", "Variable", "StatusTracker", "Webcam", "Pil", "TimeSeries",
         "Parallel", "Series", "mix", "interpretation"} <= set(G4), G4
@@ -170,7 +180,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>Most of these errors come from gradio 4.0.0 ({d4}), which removed <code>gr.inputs</code>, <code>gr.outputs</code>, <code>Box</code>, <code>Carousel</code>, <code>Variable</code>, <code>StatusTracker</code>, interpretation and {len(G4) - 8} more top-level names, and <code>IOComponent</code> from <code>gradio.components</code>; {l3} is the last release that has them.</strong> Replace <code>gr.inputs.Textbox(...)</code> with <code>gr.Textbox(...)</code> (the same for every input and output class), <code>Variable</code> with <code>State</code> and <code>Carousel</code> with <code>Gallery</code>. To run old code unchanged, pin <code>pip install "gradio&lt;4.0.0"</code>; on a Hugging Face Space the gradio version comes from <code>sdk_version</code> in the Space's README.md. The opposite error, a new name on an old gradio, means upgrading: <code>ChatInterface</code> needs 3.37.0, <code>ChatMessage</code> 4.38.0. For any other name, in any module of gradio, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; gradio {R[0][0]} to {LATEST}, the first release of each of {N} minor versions &middot; read from the source of each release, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; gradio {R[0][0]} to {LATEST}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the source of each release, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>gr.Component</code> is in 5.13.2 ({PATCH_DATE["5.13.2"]}), not only from 5.14.0. Every release was then read once from PyPI: {N_PATCH_TOP} top-level names (and {N_PATCH:,} module-and-name pairs in all) differ in some patch release from the release this page read for the same minor. The lookup now gives those patch releases. The per-minor ranges and the tables are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -228,7 +239,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source.</li>
-<li>Only the first release of each minor version was read (and the newest). A name added in a patch release is attributed to the next minor; a name removed in a patch release shows its removal one minor later.</li>
+<li>The ranges use the first release of each minor version (and the newest). Every release was also read once ({D["patch_read"]} releases, from the wheels on PyPI by HTTP range requests, with the same rules): {N_PATCH_TOP} top-level names and {N_PATCH:,} module-and-name pairs in all differ in some patch release from the release read for their minor. The lookup prints those patch releases under the range.</li>
 <li>Releases before 3.0.1 are not covered.</li>
 <li>Errors that are not about import names, such as a component argument that was renamed (<code>source</code> to <code>sources</code> in 4.0.0), are not covered.</li>
 </ul>

@@ -128,8 +128,8 @@ MS = {m["id"]: m for m in msgs}
 assert H["fit_is_warning"] and all(H["facts"].values())
 
 # ---- claims the prose makes: stop if the history no longer says so ---------------------------------
-assert (FIRST, NEWEST) == ("b8738", "b12860"), "re-read the page text: the range moved (%s..%s)" % (FIRST, NEWEST)
-assert (N_ARCH, N_REF, len(initial_refused), len(added_later)) == (183, 45, 23, 58), (N_ARCH, N_REF, len(initial_refused), len(added_later))
+assert (FIRST, NEWEST) == ("b8738", "b12997"), "re-read the page text: the range moved (%s..%s)" % (FIRST, NEWEST)
+assert (N_ARCH, N_REF, len(initial_refused), len(added_later)) == (185, 46, 23, 60), (N_ARCH, N_REF, len(initial_refused), len(added_later))
 assert (G_DEAD_FIRST, G_DEAD_LAST, G_FIXED, PR_DEAD, PR_FIX) == ("b9019", "b9975", "b9976", 22004, 24926)
 EX = {
     "lfm2": [["b8738", "refused"], ["b10549", "accepted"]], "lfm2moe": [["b8738", "refused"], ["b10549", "accepted"]],
@@ -140,9 +140,9 @@ EX = {
     "mellum": [["b9482", "accepted"], ["b11858", "refused"]], "flint": [["b11803", "accepted"], ["b11858", "refused"]],
     "laguna": [["b10087", "accepted"], ["b11912", "refused"]],
     "bloom": [["b8738", "accepted"], ["b12818", "refused"]], "jais": [["b8738", "accepted"], ["b12818", "refused"]],
-    "refact": [["b8738", "accepted"], ["b12818", "refused"]],
+    "refact": [["b8738", "accepted"], ["b12818", "refused"]], "apertus": [["b8738", "accepted"], ["b12898", "refused"]],
 }
-assert (len(arrived_refused), len(ended_on), len(ended_off)) == (22, 7, 6), (len(arrived_refused), len(ended_on), len(ended_off))
+assert (len(arrived_refused), len(ended_on), len(ended_off)) == (22, 7, 7), (len(arrived_refused), len(ended_on), len(ended_off))
 assert sorted(a["name"] for a in flipped) == sorted(EX), sorted(a["name"] for a in flipped)
 for k, v in EX.items():
     assert [h[:2] for h in A[k]["hist"]] == v, (k, A[k]["hist"])
@@ -170,7 +170,7 @@ assert sorted(doc_listed) == sorted(DOC_NAMES), doc_listed
 doc_still_refused = [d for d in doc_listed if A[DOC_NAMES[d]]["now"] == "refused"]
 doc_now_accepted = [d for d in doc_listed if A[DOC_NAMES[d]]["now"] == "accepted"]
 N_DOC, N_DOC_MISSING = len(doc_listed), N_REF - len(doc_still_refused)
-assert (N_DOC, doc_now_accepted, N_DOC_MISSING) == (22, ["LFM2-MoE"], 24), (N_DOC, doc_now_accepted, N_DOC_MISSING)
+assert (N_DOC, doc_now_accepted, N_DOC_MISSING) == (22, ["LFM2-MoE"], 25), (N_DOC, doc_now_accepted, N_DOC_MISSING)
 assert "KV cache quantization not implemented" in DOC and "NCCL) is unavailable" in DOC and "GGML_CUDA_ALLREDUCE" not in DOC
 assert "Support for quantized KV cache is not implemented" in DOC
 
@@ -293,7 +293,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1)}</h1>
 <p class="lede"><strong>The error means the model's architecture is on a deny list compiled into llama.cpp for <code>--split-mode tensor</code>. No flag overrides it: load with <code>-sm layer</code> (the default), or use a build in which the architecture has been enabled.</strong> As of {bd(NEWEST)} the list refuses {N_REF} of {N_ARCH} architectures. Several were enabled after first being refused: <code>lfm2</code> and <code>lfm2moe</code> from b10549, <code>deepseek4</code> from b10604, <code>qwen4exp</code> from b11313, <code>lfm3</code> from b12027, <code>glm5-next</code> from b12077. Six went the other way and stopped working after an update: <code>mellum</code> and <code>flint</code> (b11858), <code>laguna</code> (b11912), <code>bloom</code>, <code>jais</code> and <code>refact</code> (b12818). The official <code>docs/multi-gpu.md</code> names {N_DOC} refused architectures; {N_DOC_MISSING} of the {N_REF} in the source are not in it.</p>
-<p class="meta">Published {PUB} &middot; llama.cpp {FIRST} ({DATES[FIRST]}) to {NEWEST} ({DATES[NEWEST]}) &middot; read from the source of {H["n_commits"]:,} first-parent commits, not from test runs &middot; dates are commit dates</p>
+<p class="meta">Published {PUB} &middot; llama.cpp {FIRST} ({DATES[FIRST]}) to {NEWEST} ({DATES[NEWEST]}) &middot; read from the source and its git history ({H["n_commits"]:,} first-parent commits), not from test runs &middot; dates are commit dates &middot; Updated {MOD}</p>
+<p class="note"><strong>Updated on {MOD}:</strong> extended from b12860 to {NEWEST}. <code>apertus</code> is refused from b12898 ({DATES["b12898"]}, {pr(32880)}), and two architectures were added as accepted (<code>clef-omni</code> in b12920, <code>ergo</code> in b12938): {N_REF} of {N_ARCH} names are refused now.</p>
 
 <h2 id="lookup">Does my llama.cpp build accept -sm tensor for this model?</h2>
 <p>Type the architecture (the value of <code>general.architecture</code> in the GGUF, which is also the name inside the error) or paste the error line. Add your build number for a yes or no.</p>
@@ -320,7 +321,7 @@ page = f"""<!DOCTYPE html>
 </table></div>
 
 <h2 id="changed">Which architectures changed sides?</h2>
-<p>Thirteen. Seven are accepted today after a period of refusal, six are refused today after having been accepted. <code>qwen4exp</code> was accepted, refused and accepted again.</p>
+<p>Fourteen. Seven are accepted today after a period of refusal, seven are refused today after having been accepted. <code>qwen4exp</code> was accepted, refused and accepted again.</p>
 <div class="tw"><table>
 <thead><tr><th>general.architecture</th><th>{NEWEST}</th><th>History</th></tr></thead>
 <tbody>

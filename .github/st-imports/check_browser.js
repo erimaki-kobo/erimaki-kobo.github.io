@@ -12,6 +12,9 @@ const cases = [
   ["new path", "from sentence_transformers.sentence_transformer.modules import Pooling", "5.3.0", ["from 5.4.0", "Your sentence_transformers 5.3.0: does not have it."], []],
   ["typo", "from sentence_transformers import SentenceTransfomer", "", ["never there", "SentenceTransformer"], []],
   ["nothing", "FooBarBazQux", "", ["never there"], []],
+  // 2026-12-05: patch releases (every release read from the files on PyPI)
+  ["patch 0.3.8", "from sentence_transformers import CrossEncoder", "0.3.8", ["from 0.4.0", "0.3.8 (", "has it", "Your sentence_transformers 0.3.8: has it."], []],
+  ["patch 0.3.7", "from sentence_transformers import CrossEncoder", "0.3.7", ["Your sentence_transformers 0.3.7: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

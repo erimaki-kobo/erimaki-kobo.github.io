@@ -29,3 +29,15 @@ python3 -I build_page.py out <repo>/en/langchain-import-name-version-lookup <pub
   langchain_community. Checks: 8,586 top-level pairs as text, 29,928 definitions by regular expression, 161,854
   __getattr__-served names by regular expression (summed over releases), 17 anchors; check_browser 12 lookups x 2 widths.
 - langchain 0.0.x is not read. Not on the daily refresh.
+- 2026-12-05: langchain-core, the one library read per minor, had names added or removed in a patch release dated to
+  the next minor (for example `langchain_core.rate_limiters.InMemoryRateLimiter` is in 0.2.24). New step after
+  build_data.py: `python3 -I patch_check.py pypi_langchain-core.json names_hist.py langchain_core cache/ --min 0.1.47
+  --upto <latest> --data out/langchain_core.json --post getattr_hist.py > patch_check.json; python3 -I add_patch.py
+  out/langchain_core.json patch_check.json <today>`. patch_check.py fetches every final release once from PyPI (the
+  wheel; nothing installed or run, no git) and runs names_hist.py and getattr_hist.py, unchanged, on all releases of each
+  minor with a stand-in for fetch.py. Read this way, the first release of each of the 12 minors gives exactly the names in
+  langchain_core.json. Result: 224 releases read; 8 top-level names, 42 modules and 2,363 module-and-name pairs differ;
+  langchain_core.json grew from 127 KB to 497 KB. langchain and langchain-classic are read at every release already. The
+  page was rebuilt from the published json files (unchanged build: identical except for the newer ../pta-imports/tool.js);
+  chk_langchain.json holds the summed check values taken from the page, the other two are empty, and the __getattr__
+  count (161,854) is taken from the page. check_browser.js: 14 lookups x 2 widths ALL PASS.

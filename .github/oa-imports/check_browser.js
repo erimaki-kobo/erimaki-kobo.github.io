@@ -12,6 +12,11 @@ const cases = [
   ["vectorstore", "from openai.types.beta import VectorStore", "1.70.0", ["gone in 1.66.0", "openai.types", "Your openai 1.70.0: does not have it."], []],
   ["error module", "No module named 'openai.error'", "", ["module", "gone in 1.0.0"], []],
   ["typo", "from openai import OpenAi", "", ["never there", "OpenAI"], []],
+  // 2026-12-05: names added in a patch release (read from the PyPI files of every release)
+  ["omit patch", "from openai import Omit", "1.56.2", ["from 1.57.0", "Patch releases differ: 1.56.2 (2024-12-04) has it", "Your openai 1.56.2: has it."], []],
+  ["omit before", "from openai import Omit", "1.56.1", ["Your openai 1.56.1: does not have it."], []],
+  ["finetuningjob 0.27.9", "from openai import FineTuningJob", "0.27.9", ["0.27.9 (2023-08-22) has it", "Your openai 0.27.9: has it."], []],
+  ["edits 1.7.2", "from openai import edits", "1.7.2", ["1.7.2 (2024-01-12) lacks it", "Your openai 1.7.2: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

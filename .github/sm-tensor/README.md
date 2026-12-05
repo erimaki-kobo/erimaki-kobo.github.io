@@ -7,8 +7,21 @@ cannot fire. Read from git history; nothing is compiled or run.
 
 Rebuild: `bash .github/sm-tensor/run.sh /tmp/smt-work 2026-11-30 <today>`, then copy `page/index.html` and
 `page/data.json` to `en/llama-cpp-split-mode-tensor-support-lookup/`. About 3 minutes (clone 20 s, extract.py
-70 s, the rest seconds). `hist.json` here is the output of extract.py for b8738..b12860, so
-`python3 build_page.py hist.json out/` rebuilds the page without a clone.
+70 s, the rest seconds). `hist.json` here is the output of extract.py for b8738..b12860, extended to b12997 by
+extend.py (below), so `python3 build_page.py hist.json out/` rebuilds the page without a clone.
+
+Extending to a newer tag without `git log -S` or `git grep` (2026-12-05, b12860 -> b12997):
+`git clone --bare --filter=blob:none https://github.com/ggml-org/llama.cpp llama.cpp.git` (a few seconds), then
+`python3 extend.py llama.cpp.git hist.json b12997 hist_new.json` (about 20 s) and build_page.py on hist_new.json.
+extend.py reads `git show refs/tags/bN:<file>` for named files only: src/llama-arch.cpp at the new tags where it
+changed (parsed as in extract.py), src/llama-model.cpp and src/llama.cpp where they changed (guard form), the files
+that held each tracked message (it stops if a message leaves all of them), and the facts and docs/multi-gpu.md at
+the new tag. Result for b12997: 100 new first-parent tags; apertus refused from b12898 (#32880); clef-omni (b12920,
+#33354) and ergo (b12938, #33485) added as accepted; 185 names, 46 refused, the same list as
+`git show b12997:src/llama-arch.cpp | sm_tensor_list.py` (an independent regex reader). docs/multi-gpu.md did not
+change: its list still has 22 names, 25 refused ones are missing. validate.py's architecture part (git show only):
+190 sampled tags, 35,150 checks, mismatches 0; its message part (git grep) was not run for this extension.
+test_page.js: 0 failures (2 apertus checks added); check_browser.js: 0 failures.
 
 | step | file | what |
 | --- | --- | --- |

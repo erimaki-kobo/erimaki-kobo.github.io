@@ -59,7 +59,27 @@ for n in ERR:
     err_rows.append("<tr><td><code>openai.error.%s</code></td><td>%s</td></tr>" % (n, "<code>openai.%s</code> (from 1.0.0)" % n if now else "no class of that name in %s" % LATEST))
 n_err_same = sum(1 for n in ERR if n in top_now)
 assert {"RateLimitError", "APIError", "AuthenticationError", "APIConnectionError"} <= {n for n in ERR if n in top_now}
-proxy_rows = "\n".join("<tr><td><code>openai.%s</code></td><td>%s to %s</td></tr>" % (n, spans("", n)[0][0], last_before("1.0.0")) for n in PROXY)
+PL = D.get("patch_lists", [])
+PATCH = {k: (PL[x] if isinstance(x, int) else x) for k, x in D.get("patch", {}).items()}
+
+
+def first_with(m, n):
+    """The first release that has the name, patch releases included (patch_check.py)."""
+    a = pairs(D["names"][m][n])[0][0]
+    vt = lambda v: tuple(map(int, v.split(".")))
+    early = [r[0] for r in PATCH.get("%s:%s" % (m, n), []) if r[2] and a and vt(R[a - 1][0]) < vt(r[0]) < vt(R[a][0])]
+    return early[0] if early else R[a][0]
+
+
+proxy_rows = "\n".join("<tr><td><code>openai.%s</code></td><td>%s to %s</td></tr>" % (n, first_with("", n), last_before("1.0.0")) for n in PROXY)
+# 2026-12-05 correction: names added in a patch release had been dated to the next minor
+assert first_with("", "FineTuningJob") == "0.27.9" and spans("", "FineTuningJob")[0][0] == "0.28.0"
+assert first_with("", "Omit") == "1.56.2" and spans("", "Omit") == [("1.57.0", None)]
+assert first_with("", "not_given") == "1.108.1" and spans("", "not_given") == [("1.109.0", None)]
+for k in (":OpenAI", ":AzureOpenAI", ":AsyncOpenAI", ":ChatCompletion", "error:", "api_resources:", "types.beta:VectorStore", "types:VectorStore", ":BadRequestError"):
+    assert k not in PATCH, k          # the facts the prose names hold in every patch release too
+N_PATCH, N_PATCH_TOP = sum(1 for k in PATCH if not k.endswith(":")), sum(1 for k in PATCH if k.startswith(":"))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
 MSG = ("<code>APIRemovedInV1</code>: \"You tried to access openai.X, but this is no longer supported in openai&gt;=1.0.0\". "
        "The same message suggests <code>openai migrate</code> or <code>pip install openai==0.28</code>.")
 n_pairs = sum(len(v) for v in D["names"].values())
@@ -139,7 +159,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong><code>from openai import OpenAI</code> needs openai 1.0.0 ({d10}) or later; on 0.x it raises this ImportError.</strong> Check which copy is imported: <code>python -c "import openai; print(openai.__version__, openai.__file__)"</code>. A 0.x version means upgrade (<code>pip install -U openai</code>) in that environment; a path into your project means a file named <code>openai.py</code> is shadowing the library. The other direction: 0.x code on 1.x. <code>openai.error</code> is gone since 1.0.0 (the exceptions are <code>openai.RateLimitError</code> and so on). <code>openai.ChatCompletion</code> imports again from 1.2.0 but is a placeholder that raises <code>APIRemovedInV1</code> when used. To keep 0.x code, pin <code>pip install "openai&lt;1.0.0"</code> ({last_before("1.0.0")}). For any other name, including <code>openai.types</code>, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; openai {R[0][0]} to {LATEST}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; openai {R[0][0]} to {LATEST}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>openai.FineTuningJob</code> is in 0.27.9 ({PATCH_DATE["0.27.9"]}), not only from 0.28.0, and <code>from openai import Omit</code> works from 1.56.2 ({PATCH_DATE["1.56.2"]}), not only from 1.57.0. Every release was then read once from PyPI: {N_PATCH_TOP} top-level names (and {"{:,}".format(N_PATCH)} module-and-name pairs in all) differ, in a release this page did not read, from what the page said for that release (0.11.0, which has no git tag, had been given the names of 0.10.0). The lookup and the placeholder table now give those patch releases. The per-minor ranges are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The error line, the import statement, or just the names</label>
@@ -179,7 +200,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. "Has it" means the import statement resolves in the source.</li>
-<li>Only the first release of each minor version was read (and the newest). A change in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version (and the newest). Every release was also read once ({D["patch_read"]} releases, from the files on PyPI, with the same rules): {N_PATCH_TOP} top-level names and {"{:,}".format(N_PATCH)} module-and-name pairs in all differ, in a release this page did not read, from what the page says for that release (for 0.11.0 that is 0.10.0's data). The lookup prints those releases under the range. The placeholders were not read patch by patch.</li>
 <li>Errors from other packages that use openai (for example <code>cannot import name ... from 'httpx'</code>) are not covered.</li>
 </ul>
 

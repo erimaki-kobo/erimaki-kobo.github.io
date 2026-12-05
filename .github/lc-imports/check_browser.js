@@ -16,6 +16,9 @@ const cases = [
   ["messages new", "from langchain.messages import HumanMessage", "", ["from 1.0.0"], []],
   ["bare", "RecursiveCharacterTextSplitter", "", ["langchain_classic", "text_splitter"], []],
   ["typo", "from langchain.agents import create_agnt", "", ["never there", "create_agent"], []],
+  // 2026-12-05: langchain-core patch releases (every release read from the wheels on PyPI)
+  ["core patch 0.2.24", "from langchain_core.rate_limiters import InMemoryRateLimiter", "0.2.24", ["from 0.3.0", "0.2.24 (", "has it", "Your langchain_core 0.2.24: has it."], []],
+  ["core patch 0.2.23", "from langchain_core.rate_limiters import InMemoryRateLimiter", "0.2.23", ["Your langchain_core 0.2.23: does not have it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

@@ -15,6 +15,10 @@ const cases = [
   ["GenericModel", "from pydantic.generics import GenericModel", "2.0", ["Your pydantic 2.0: does not have it."], []],
   ["with_config", "from pydantic import with_config", "2.6.0", ["from 2.7.0", "Your pydantic 2.6.0: does not have it."], []],
   ["nothing", "FooBarBazQux", "", ["never there"], []],
+  // 2026-12-05: names added in a patch release (read from the PyPI files of every release)
+  ["v1 on 1.10.15", "from pydantic.v1 import BaseModel", "1.10.15", ["1.10.15 (2024-04-03) has it", "Your pydantic 1.10.15: has it."], []],
+  ["v1 on 1.10.14", "from pydantic.v1 import BaseModel", "1.10.14", ["Your pydantic 1.10.14: does not have it."], []],
+  ["websocket 2.7.1", "from pydantic import AnyWebsocketUrl", "2.7.1", ["from 2.8.0", "2.7.1 (2024-04-23) has it", "Your pydantic 2.7.1: has it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

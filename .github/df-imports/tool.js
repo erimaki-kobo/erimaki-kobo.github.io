@@ -152,13 +152,32 @@
     return "<tr><td>" + nameHtml + "<br><span class=\"note\">" + esc(modLabel) + "</span></td><td>" + status + "</td><td>" + cell + "</td></tr>";
   }
 
+  // patch releases whose names differ from the first release of their minor (patch_check.py; only when D.patch is there)
+  function patchFor(m, name) {
+    var x = D.patch ? D.patch[m + ":" + (name === null ? "" : name)] : undefined;
+    return x === undefined ? null : typeof x === "number" ? D.patch_lists[x] : x;
+  }
+  function patchNote(m, name) {
+    var pr = patchFor(m, name);
+    if (!pr) return "";
+    return "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+      return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+      "; the ranges above leave them out.</span>";
+  }
+  function patchExact(m, name) {
+    var pr = patchFor(m, name), v = $("v").value.trim().replace(/^v/, ""), out = null;
+    (pr || []).forEach(function (r) { if (r[0] === v) out = r[2]; });
+    return out;
+  }
+
   function answerModule(m, mine) {
     var cell, status;
     if (!modEver(m)) {
-      var mv = movedModule(m);
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release from " + rel(0)[0] + " to " + D.latest + " has a module " + code(label(m)) + "." +
-        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(k)); }).join(", ") + "." : "");
+      var mv = movedModule(m), pm = patchFor(m, null);
+      status = "<span class=\"s n\">" + (pm ? "patch releases only" : "never there") + "</span>";
+      cell = (pm ? "No first release of a minor version from " : "No release from ") + rel(0)[0] + " to " + D.latest + " has a module " + code(label(m)) + "." +
+        (mv.length ? " Modules with the same last part in " + D.latest + ": " + mv.map(function (k) { return code(label(k)); }).join(", ") + "." : "") +
+        patchNote(m, null) + (mine !== null && pm ? mineText(patchExact(m, null) === true, "the module") : "");
       return row(code(label(m)), "module", status, cell);
     }
     var ps = modPairs(m), last = ps[ps.length - 1], now = last[1] === 0;
@@ -171,12 +190,14 @@
     } else if (last[0] > 0) {
       cell += "<br><span class=\"pin\">Needs: <code>pip install \"diffusers&gt;=" + rel(last[0])[0] + "\"</code></span>";
     }
-    if (mine !== null) cell += mineText(inRange(ps, mine), "the module");
+    cell += patchNote(m, null);
+    var pxm = patchExact(m, null);
+    if (mine !== null) cell += mineText(pxm !== null ? pxm : inRange(ps, mine), "the module");
     return row(code(label(m)), "module", status, cell);
   }
 
   function answerName(m, name, mine) {
-    if (!modEver(m)) {
+    if (!modEver(m) && !patchFor(m, name)) {
       var wn0 = whereNow(name, null);
       return row(code(name), label(m), "<span class=\"s n\">no such module</span>",
         "No release from " + rel(0)[0] + " to " + D.latest + " has a module " + code(label(m)) + "." +
@@ -185,13 +206,15 @@
     var table = namesOf(m) || {}, ri = table[name], cell, status;
     var st = staleFor(m, name);
     if (ri === undefined) {
-      var nn = near(name, Object.keys(table)), wn = whereNow(name, m), mp = modPairs(m), mlast = mp[mp.length - 1];
-      status = "<span class=\"s n\">never there</span>";
-      cell = "No release from " + rel(0)[0] + " to " + D.latest + " lets you import this name from " + code(label(m)) + "." +
+      var nn = near(name, Object.keys(table)), wn = whereNow(name, m), mp = modEver(m) ? modPairs(m) : [[0, 0]], mlast = mp[mp.length - 1];
+      var pn = patchFor(m, name);
+      status = "<span class=\"s n\">" + (pn ? "patch releases only" : "never there") + "</span>";
+      cell = (pn ? "No first release of a minor version from " : "No release from ") + rel(0)[0] + " to " + D.latest + " lets you import this name from " + code(label(m)) + "." + patchNote(m, name) +
+        (mine !== null && pn ? mineText(patchExact(m, name) === true, "it") : "") +
         (mlast[1] ? " The module itself is gone since " + rel(mlast[1])[0] + "." : "") +
         (wn.length ? "<br>Now: " + wn.join("; ") + "." : "") +
         (nn.length ? "<br>Close names in this module: " + nn.map(code).join(", ") + "." : "") +
-        (!wn.length && !nn.length ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
+        (!wn.length && !nn.length && !pn ? " It may come from a fork, from the development branch, or from a release newer than " + D.latest + "." : "");
     } else {
       var ps = pairsOf(ri), last = ps[ps.length - 1], now = last[1] === 0;
       status = now ? "<span class=\"s y\">in " + D.latest + "</span>" : "<span class=\"s n\">gone</span>";
@@ -203,7 +226,9 @@
       } else if (last[0] > 0) {
         cell += "<br><span class=\"pin\">Needs: <code>pip install \"diffusers&gt;=" + rel(last[0])[0] + "\"</code></span>";
       }
-      if (mine !== null) cell += mineText(inRange(ps, mine), "it");
+      cell += patchNote(m, name);
+      var px = patchExact(m, name);
+      if (mine !== null) cell += mineText(px !== null ? px : inRange(ps, mine), "it");
     }
     st.forEach(function (s) {
       cell += "<br><span class=\"note\">From " + rel(s[4])[0] + (s[5] ? " through " + lastBefore(s[5]) : " on") + " the module's lazy table still lists this name, but the entry points to " +
@@ -215,7 +240,7 @@
   }
 
   function answerBare(name, mine) {
-    if (D.top[name]) return answerName("", name, mine);
+    if (D.top[name] || patchFor("", name)) return answerName("", name, mine);
     var hits = [];
     ["core", "pipelines", "modular"].forEach(function (c) {
       var t = CH[c] || {};
@@ -272,7 +297,8 @@
           return q.name === null ? answerModule(q.mod, mine) : q.mod === "?" ? answerBare(q.name, mine) : answerName(q.mod, q.name, mine);
         }).join("") + "</tbody></table></div>" +
         "<p class=\"note\">Read at the first release of every minor version (" + D.releases.length + " releases, " + rel(0)[0] + " to " + D.latest +
-        "); patch releases in between are assumed to keep the names. \"Has it\" means the import statement succeeds with the optional backends installed.</p>";
+        (D.patch ? "); all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown." :
+        "); patch releases in between are assumed to keep the names.") + " \"Has it\" means the import statement succeeds with the optional backends installed.</p>";
       done();
     }).catch(function (e) { $("status").textContent = "Could not load the names (" + e.message + "). The tables below still apply."; done(); });
   }
