@@ -8,10 +8,10 @@ curl -sS https://pypi.org/pypi/transformers/json -o pypi.json
 python3 -I .github/tf-imports/pypi_dates.py pypi.json > tf_pypi.json                         # dates, yanked releases
 python3 -I .github/tf-imports/names_hist.py tf.git tf_pypi.json > names_hist.json            # ~1.5 min
 python3 -I .github/tf-imports/test_data.py tf.git names_hist.json checks.json                # second reading; ~1 min
-# which versions of other libraries import a removed name (same script as the huggingface_hub page; clones and dates as in ../hub-imports/README.md)
+# which versions of other libraries import a removed name (downstream_hist.py here is the 2026-11-18 copy; clones and dates as in ../hub-imports/README.md)
 export TARGET_MODS=transformers:top,transformers.utils:utils,transformers.file_utils:file_utils
 for spec in "diffusers src/diffusers" "sentence-transformers sentence_transformers" "peft src/peft" "accelerate src/accelerate" "optimum optimum" "trl trl"; do
-  set -- $spec; python3 -I .github/hub-imports/downstream_hist.py $1.git dates_$1.json $2 > ds_$1.json; done
+  set -- $spec; python3 -I .github/tf-imports/downstream_hist.py $1.git dates_$1.json $2 > ds_$1.json; done
 python3 -I .github/tf-imports/build_data.py names_hist.json tf_pypi.json <today> diffusers=ds_diffusers.json sentence-transformers=ds_sentence-transformers.json \
   peft=ds_peft.json accelerate=ds_accelerate.json optimum=ds_optimum.json trl=ds_trl.json > data.json
 python3 -I .github/tf-imports/test_users.py data.json checks.json diffusers=diffusers.git:src/diffusers:ds_diffusers.json ...   # lib=<clone>:<package dir>:<ds json>, all six
@@ -38,3 +38,12 @@ node .github/tf-imports/check_browser.js http://127.0.0.1:8771        # LATEST_R
 - 2026-11-18: added "users" (44 runs over 38 names, all confirmed by plain-text search; check_browser 34 lookups x 2 widths). No
   "which transformers does library X need" table on purpose: diffusers and optimum load most files on demand, so the range
   computed from all files contradicts itself there (a file needing >= 5.0.0 next to one needing < 5.0.0).
+- 2026-12-05: rebuilt for 5.24.0, 5.25.0 and 5.26.0: 103 releases, 6,043 top-level names (150 new, none dropped from the data);
+  test_data: 83 lazy releases, no mirrored name missing, `__all__` 5,068 files identical, 19 anchors; users 44 runs confirmed;
+  check_browser 34 lookups x 2 widths with LATEST_RELEASE=5.26.0. `downstream_hist.py` is now a copy in this directory, as it was
+  on 2026-11-18. The one in ../hub-imports has counted, since 2026-11-25, every import under an `if` that mentions "version" or
+  "available" as soft; with it this page loses 2 names and 4 ranges without any new upstream release (optimum's `cached_path`
+  and `hf_bucket_url` under `if transformers < 4.22`, `TFPreTrainedModel` under `if is_tf_available()`, and diffusers'
+  `FLAX_WEIGHTS_NAME` under `if is_transformers_available()`, which does run when transformers is installed). Not decided
+  yet which of those rows should stay; until then the page keeps the 2026-11-18 reading. The "Updated" note in the meta line
+  keeps its own date (2026-11-18); the data date and dateModified follow the rebuild.

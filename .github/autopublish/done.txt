@@ -17,3 +17,4 @@
 20261205-0253__vllm-consumer-multi-gpu-p2p-check__067017c839c78e95.tar.gz	update
 20261205-0253__vllm-removed-flags-lookup__0d029a2ce2827e5d.tar.gz	update
 20261205-0253__vllm-structured-output-backend-cost__2a4681543dcb0aaa.tar.gz	update
+20261205-0717__transformers-import-name-version-lookup__f5b6f856e9459116.tar.gz	update

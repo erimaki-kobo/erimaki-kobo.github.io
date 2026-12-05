@@ -294,7 +294,7 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>The installed transformers release does not export that name: it is either older than the release that added it or newer than the last release that had it.</strong> The fix is to install a release inside the range that has the name, or to import the replacement. Paste the error below to get the range for any of the {n_top:,} names that <code>from transformers import ...</code> has resolved between {R[0][0]} and {D["latest"]}: {n_top_now:,} import in {D["latest"]}, and {n_gone:,} are gone ({tf5 + flax5:,} of them are the TensorFlow and Flax classes that 5.0.0 removed).</p>
-<p class="meta">Published {PUB} &middot; Updated {MOD}: which versions of diffusers, peft, optimum and trl import a removed name &middot; Data as of {D["asof"]} &middot; transformers {R[0][0]} to {D["latest"]}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Updated 2026-11-18: which versions of diffusers, peft, optimum and trl import a removed name &middot; Data as of {D["asof"]} &middot; transformers {R[0][0]} to {D["latest"]}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
 
 <div class="card" id="lookup">
 <label for="q">The ImportError line, the import statement, or just the names</label>
