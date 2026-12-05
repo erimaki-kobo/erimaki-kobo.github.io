@@ -1,0 +1,10 @@
+prompt inspection: llama-server /apply-template
+effort   verdict   HTTP   detail
+none     HONORED   200    same prompt as off
+off      HONORED   200    same prompt as none
+minimal  REJECTED  400    reasoning_effort "minimal" is not supported by the chat template, supported levels: low, high, xhigh
+low      HONORED   200    
+medium   REJECTED  400    reasoning_effort "medium" is not supported by the chat template, supported levels: low, high, xhigh
+high     DEFAULT   200    
+xhigh    HONORED   200    
+max      REJECTED  400    reasoning_effort "max" is not supported by the chat template, supported levels: low, high, xhigh

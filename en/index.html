@@ -24,6 +24,11 @@ a{color:var(--acc)}
 <h1>Answers for LLM inference engineers</h1>
 <p>Each page answers one question people who run inference servers keep asking, with a tool, a table or a test you can use, and the primary sources behind it.</p>
 <article class="card">
+<h2><a href="reasoning-effort-level-check/">reasoning_effort levels by model and engine</a></h2>
+<p>Which <code>reasoning_effort</code> values each model's chat template accepts (Qwen4, gpt-oss, DeepSeek V4, Hy3 and 9 more) and what vLLM, llama-server, SGLang and Ollama do with the rest: 400, 500 or silently ignored. Includes <code>effortcheck.py</code> to test your own server.</p>
+<p class="meta">Published 2026-12-05</p>
+</article>
+<article class="card">
 <h2><a href="tokenizers-json-min-version-lookup/">"untagged enum ModelWrapper": which tokenizers release reads your tokenizer.json</a></h2>
 <p><code>data did not match any variant of untagged enum ModelWrapper</code> (or <code>PyPreTokenizerTypeWrapper</code>, <code>PyDecoderWrapper</code>) means the installed <code>tokenizers</code> cannot parse one section of <code>tokenizer.json</code>; merges written as pairs need 0.20.0, which transformers requires from 4.45.0. 411 forms loaded in all 46 releases from 0.8.0 to 0.23.3. Load your file to get the releases that read it, the exact message the others print, and repairs.</p>
 <p class="meta">Published 2026-12-04</p>
