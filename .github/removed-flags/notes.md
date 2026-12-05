@@ -46,3 +46,10 @@
 - build_page.py：env_error がこの 2 個であることを assert している。上流が一覧に足したら止まるので、本文（lede・#silent の表・FAQ）を書き直す
 - 検査：test_data.py 60/60、check_browser.js 23 ケース×幅 2 つ ALL PASS。実際に vllm serve を動かしてはいない（ソースの読み）
 - SGLang は v0.5.23 のまま
+
+## 2026-12-05 訂正：--enable-X と --disable-X の対（v0.33.0 から）
+- v0.33.0 の vllm/utils/argparse_utils.py に EnableDisableAction が入り、真偽値の --enable-X に --disable-X が（--disable-X には --enable-X が）自動で付く。add_argument の文字列を読む vllm_cli_hist.py には見えない。v0.17.0 で消えた --disable-log-requests は v0.33.0・v0.34.0 でまた通る（0.33.0・0.34.0 で実行して通った）。
+- 作り直しの手順に1段足す：build_data.py のあと `python3 pair_inverse.py out/data.json vllm_cli_paired.json`、それから build_page.py。
+- vllm_cli_paired.json：v0.34.0 は vllm_serve_opts.py で vLLM 0.34.0 の serve のパーサーを CPU で組んで全部の名前を出し、データに無い EnableDisableAction の名前（--no-X を除く）51個。v0.33.0 はソースから（argparse_utils.py が 0.34.0 と同一、元の名前が 0.33.0 に bool としてある）50個。新しい版が出たら、その版を入れて vllm_serve_opts.py を回し、版のキーを足す。
+- 消えた引数の数は 81 → 80。build_page.py の assert も直した。tool.js は、名前が一度消えてまた入った版の間を「removed after A and accepted again from B」と出す。
+- 2026-12-05 のページはページに埋め込まれたデータ（rf-data）から out/data.json を組み直し（env_error のヒントは vLLM 0.34.0 の envs.py から）、未変更の build_page.py で元のページと同じものが出ることを確かめてから作り直した。test_data.py（git が要る）は回していない。check_browser.js は 26 ケース×幅2つで ALL PASS。

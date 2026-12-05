@@ -29,3 +29,12 @@ node .github/llama-args/check_browser.js http://127.0.0.1:8765
   directory) after the GGUF page and `finish.py` (publish when the tables changed or the data is 7 days old). When an assert
   in `build_page.py` stops the build, the published page stays, the GGUF page is still published, and the run ends red.
   `check_browser.js` takes the newest build from `LATEST_BUILD`, so a new build alone does not fail it.
+- 2026-12-05: `args_hist.py` read only `.set_examples({...})`; options registered with `.set_examples(mmproj_examples)` (a list
+  defined by name in arg.cpp since b5177) counted as COMMON, so llama-completion showed 264 names instead of 251 and the mmproj
+  group had wrong ranges in every binary. `named_lists()` now resolves the name (comments inside the list are skipped: b5177 to
+  b5330 have "// TODO: add LLAMA_EXAMPLE_SERVER"), and an unknown name stops the run. The 2026-12-05 page was made without git:
+  arg.cpp at 89 build tags (raw.githubusercontent.com) was read with the fixed parser, the srv/cli/cmp ranges of the 16 affected
+  names were recomputed from it (change builds bisected: 5177, 5178, 5331, 6935, 7348, 7366, 7376, 10541, 10647) and written into
+  the published data.json; no other name differed at the sampled builds. The next run of run.sh rebuilds everything from git
+  with the fixed parser. Release binaries agreed: llama-server b5330 rejects --mmproj, b5331 accepts it; in b12997
+  llama-completion rejects --mmproj, --image-min-tokens and --no-mmproj, llama-cli accepts them. test_data.py was not rerun.

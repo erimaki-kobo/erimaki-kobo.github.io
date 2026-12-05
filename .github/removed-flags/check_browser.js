@@ -1,7 +1,10 @@
 const { chromium } = require(process.env.PW || "playwright");
 const URL = process.argv[2];
 const cases = [
-  ["serve old", "VLLM_ATTENTION_BACKEND=FLASHINFER vllm serve Qwen/Qwen3-8B --task generate --disable-log-requests --guided-decoding-backend xgrammar --max_model_len 8192", "auto", "", ["--task", "--runner pooling", "VLLM_ATTENTION_BACKEND", "--attention-backend", "--max_model_len", "Current in v0.34.0", "4 of 5 names will not work"]],
+  ["serve old", "VLLM_ATTENTION_BACKEND=FLASHINFER vllm serve Qwen/Qwen3-8B --task generate --disable-log-requests --guided-decoding-backend xgrammar --max_model_len 8192", "auto", "", ["--task", "--runner pooling", "VLLM_ATTENTION_BACKEND", "--attention-backend", "--max_model_len", "Current in v0.34.0", "3 of 5 names will not work"]],
+  ["paired switch back in v0.33.0", "vllm serve m --disable-log-requests", "auto", "0.20.0", ["Not in your 0.20.0", "removed after v0.16.0 and accepted again from v0.33.0", "1 of 1"]],
+  ["paired switch, v0.33.0", "vllm serve m --disable-log-requests --disable-chunked-prefill", "auto", "0.33.0", ["All 2 names are valid", "--enable-log-requests"]],
+  ["paired switch, too old", "vllm serve m --enable-custom-all-reduce", "auto", "0.32.0", ["Added in v0.33.0", "1 of 1"]],
   ["old version ok", "vllm serve m --speculative-model x --num-speculative-tokens 5", "auto", "0.6.3", ["Still there in your 0.6.3", "All 2 names are valid"]],
   ["too new", "vllm serve m --speculative-config '{}'", "auto", "0.7.3", ["Added in v0.8.2", "1 of 1"]],
   ["negated", "vllm serve m --no-enable-chunked-prefill", "auto", "", ["negated form of --enable-chunked-prefill"]],

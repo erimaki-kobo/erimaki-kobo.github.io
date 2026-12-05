@@ -1,0 +1,461 @@
+{
+ "what": "Backend that vLLM 0.34.0's own SamplingParams._validate_structured_outputs (backend auto, HF fast tokenizer with the Qwen2 vocabulary) resolved for each schema, on CPU, 2026-12-05. xgrammar 0.2.8, llguidance 1.7.6, outlines_core 0.2.14. 'rejected' = VLLMValidationError.",
+ "known_differences": {
+  "minprops": "xgrammar's compiler (not vLLM's pre-check) refuses this schema; the checker does not run the compiler"
+ },
+ "cases": {
+  "flat": {
+   "type": "object",
+   "properties": {
+    "a": {
+     "type": "string"
+    },
+    "e": {
+     "type": "string",
+     "format": "email"
+    }
+   }
+  },
+  "uniq": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   }
+  },
+  "uniqfalse": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": false
+    }
+   }
+  },
+  "contains": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "contains": {
+      "const": "a"
+     }
+    }
+   }
+  },
+  "mincontains": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "contains": {
+      "const": "a"
+     },
+     "minContains": 1
+    }
+   }
+  },
+  "maxcontains": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "contains": {
+      "const": "a"
+     },
+     "maxContains": 3
+    }
+   }
+  },
+  "uniq_typelist": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   }
+  },
+  "patlen": {
+   "type": "object",
+   "properties": {
+    "s": {
+     "type": "string",
+     "pattern": "^[a-z]+$",
+     "maxLength": 5
+    }
+   }
+  },
+  "fmtlen": {
+   "type": "object",
+   "properties": {
+    "s": {
+     "type": "string",
+     "format": "date",
+     "minLength": 5
+    }
+   }
+  },
+  "multipleof": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "multipleOf": 5
+    }
+   }
+  },
+  "multipleof_num": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "number",
+     "multipleOf": 0.5
+    }
+   }
+  },
+  "fmt_color": {
+   "type": "object",
+   "properties": {
+    "c": {
+     "type": "string",
+     "format": "color"
+    }
+   }
+  },
+  "fmt_regex": {
+   "type": "object",
+   "properties": {
+    "c": {
+     "type": "string",
+     "format": "regex"
+    }
+   }
+  },
+  "fmt_uuid": {
+   "type": "object",
+   "properties": {
+    "c": {
+     "type": "string",
+     "format": "uuid"
+    }
+   }
+  },
+  "allof2": {
+   "allOf": [
+    {
+     "type": "object",
+     "properties": {
+      "a": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "required": [
+      "a"
+     ]
+    }
+   ]
+  },
+  "allof1": {
+   "allOf": [
+    {
+     "type": "string"
+    }
+   ]
+  },
+  "pn_props": {
+   "type": "object",
+   "properties": {
+    "a": {
+     "type": "string"
+    }
+   },
+   "propertyNames": {
+    "pattern": "^[a-z]+$"
+   }
+  },
+  "pn_only": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^[a-z]+$"
+   }
+  },
+  "pn_addl": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^[a-z]+$"
+   },
+   "additionalProperties": {
+    "type": "integer"
+   }
+  },
+  "pn_patprops": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^[a-z]+$"
+   },
+   "patternProperties": {
+    "^a": {
+     "type": "integer"
+    }
+   }
+  },
+  "pn_patlen": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^[a-z]+$",
+    "maxLength": 4
+   }
+  },
+  "pp_one": {
+   "type": "object",
+   "patternProperties": {
+    "^a": {
+     "type": "integer"
+    }
+   }
+  },
+  "pp_props": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    }
+   },
+   "patternProperties": {
+    "^x": {
+     "type": "integer"
+    }
+   }
+  },
+  "pp_two": {
+   "type": "object",
+   "patternProperties": {
+    "^a": {
+     "type": "integer"
+    },
+    "^b": {
+     "type": "string"
+    }
+   }
+  },
+  "pp_props_uniq": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "t": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   },
+   "patternProperties": {
+    "^x": {
+     "type": "integer"
+    }
+   }
+  },
+  "minitems": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "maxItems": 3
+    }
+   }
+  },
+  "minprops": {
+   "type": "object",
+   "minProperties": 1
+  },
+  "defs_uniq": {
+   "$defs": {
+    "T": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   },
+   "type": "object",
+   "properties": {
+    "t": {
+     "$ref": "#/$defs/T"
+    }
+   }
+  },
+  "anyof_contains": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "contains": {
+        "const": "x"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "prop_named_contains": {
+   "type": "object",
+   "properties": {
+    "contains": {
+     "type": "string"
+    },
+    "format": {
+     "type": "string"
+    }
+   }
+  },
+  "prop_named_contains_plus_multipleof": {
+   "type": "object",
+   "properties": {
+    "contains": {
+     "type": "string"
+    },
+    "n": {
+     "type": "integer",
+     "multipleOf": 2
+    }
+   }
+  },
+  "multipleof_plus_uniq": {
+   "type": "object",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "multipleOf": 2
+    },
+    "t": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   }
+  },
+  "patlen_plus_fmtcolor": {
+   "type": "object",
+   "properties": {
+    "s": {
+     "type": "string",
+     "pattern": "^a",
+     "maxLength": 3
+    },
+    "c": {
+     "type": "string",
+     "format": "color"
+    }
+   }
+  },
+  "fallback_sotime": {
+   "type": "object",
+   "properties": {
+    "slug": {
+     "type": "string",
+     "pattern": "^[a-z-]+$",
+     "maxLength": 24
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 4
+    },
+    "score": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100,
+     "multipleOf": 5
+    }
+   },
+   "required": [
+    "slug",
+    "tags",
+    "score"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "vllm": {
+  "flat": "xgrammar",
+  "uniq": "rejected",
+  "uniqfalse": "rejected",
+  "contains": "rejected",
+  "mincontains": "rejected",
+  "maxcontains": "rejected",
+  "uniq_typelist": "rejected",
+  "patlen": "guidance",
+  "fmtlen": "guidance",
+  "multipleof": "guidance",
+  "multipleof_num": "guidance",
+  "fmt_color": "rejected",
+  "fmt_regex": "rejected",
+  "fmt_uuid": "xgrammar",
+  "allof2": "guidance",
+  "allof1": "xgrammar",
+  "pn_props": "rejected",
+  "pn_only": "xgrammar",
+  "pn_addl": "xgrammar",
+  "pn_patprops": "outlines",
+  "pn_patlen": "rejected",
+  "pp_one": "xgrammar",
+  "pp_props": "outlines",
+  "pp_two": "outlines",
+  "pp_props_uniq": "outlines",
+  "minitems": "xgrammar",
+  "minprops": "guidance",
+  "defs_uniq": "rejected",
+  "anyof_contains": "rejected",
+  "prop_named_contains": "xgrammar",
+  "prop_named_contains_plus_multipleof": "guidance",
+  "multipleof_plus_uniq": "rejected",
+  "patlen_plus_fmtcolor": "rejected",
+  "fallback_sotime": "guidance"
+ }
+}

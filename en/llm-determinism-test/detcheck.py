@@ -32,7 +32,7 @@ import time
 import urllib.error
 import urllib.request
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 DEFAULT_PROMPT = "Tell me about Richard Feynman"
 PASSAGE = (
     "The harbour town of Velmar keeps a ledger of every ship that has entered its bay since the "
@@ -102,20 +102,30 @@ class Client:
 
 def parse_response(resp, completions):
     """-> dict(text, tokens, lps, top). tokens/lps/top are None without logprobs.
-    lps[i] is the logprob of the chosen token; top[i] is [(token, logprob), ...]."""
+    lps[i] is the logprob of the chosen token; top[i] is [(token, logprob), ...].
+
+    Two logprobs shapes are read, on both endpoints:
+      legacy  {"tokens": [...], "token_logprobs": [...], "top_logprobs": [{token: logprob}, ...]}
+              (/completions on vLLM, SGLang and the OpenAI API)
+      content {"content": [{"token", "logprob", "top_logprobs": [{"token", "logprob"}]}, ...]}
+              (/chat/completions everywhere, and /completions on llama.cpp's llama-server)
+    1.0.0 read only the legacy shape on /completions, so on llama-server it fell back to
+    comparing text and could miss logprob drift."""
     ch = resp["choices"][0]
-    out = {"text": "", "tokens": None, "lps": None, "top": None,
+    out = {"text": "", "tokens": None, "lps": None, "top": None, "lp_returned": False,
            "finish": ch.get("finish_reason"), "fingerprint": resp.get("system_fingerprint")}
     lp = ch.get("logprobs")
     if completions:
         out["text"] = ch.get("text") or ""
-        if lp and lp.get("tokens"):
+    else:
+        out["text"] = (ch.get("message") or {}).get("content") or ""
+    if isinstance(lp, dict):
+        out["lp_returned"] = bool(lp)
+        if lp.get("tokens"):
             out["tokens"] = list(lp["tokens"])
             out["lps"] = list(lp.get("token_logprobs") or [])
             out["top"] = [sorted((d or {}).items(), key=lambda kv: -kv[1]) for d in (lp.get("top_logprobs") or [])]
-    else:
-        out["text"] = (ch.get("message") or {}).get("content") or ""
-        if lp and lp.get("content"):
+        elif lp.get("content"):
             out["tokens"] = [t.get("token", "") for t in lp["content"]]
             out["lps"] = [t.get("logprob") for t in lp["content"]]
             out["top"] = [sorted(((a.get("token", ""), a.get("logprob", float("nan")))
@@ -276,6 +286,11 @@ def main():
     print("detcheck %s  endpoint=%s  model=%s" % (VERSION, A.url, A.model))
     print("max_tokens=%d  seed=%s  compare=%s" % (
         args.max_tokens, args.seed, "tokens+logprobs" if warm["lps"] else ("tokens" if warm["tokens"] else "text")))
+    if A.use_lp and not warm["lps"]:
+        print("note: logprobs were requested but %s. Comparing %s only: identical text does not show that the "
+              "numbers are identical, so drift can go unseen." % (
+                  "came back in a shape detcheck does not read" if warm.get("lp_returned") else "none came back",
+                  "tokens" if warm["tokens"] else "text"))
     print()
     print("%-22s %4s %4s %7s %7s %14s %12s" % ("probe", "ok", "err", "unique", "differ", "shared prefix", "max |dlogp|"))
 

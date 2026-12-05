@@ -6,6 +6,10 @@ const BASE = process.argv[2];
 const LATEST = "b" + (process.env.LATEST_BUILD || "12465");
 // [name, text, binary select, version, must appear, must not appear]
 const cases = [
+  // 2026-12-05: options registered with .set_examples(mmproj_examples) are not for llama-completion (checked on the b12997 binaries)
+  ["mmproj on llama-completion", "llama-completion -m m.gguf --mmproj mm.gguf -p hi", "auto", "", ["1 of 3 names will stop llama-completion", "llama-completion never took it", "Accepted now by: llama-server, llama-cli"], ["All 3 names are valid for llama-completion"]],
+  ["mmproj on an old llama-server", "llama-server --mmproj mm.gguf", "auto", "b5330", ["Your b5330: the option exists, but not for llama-server."], []],
+  ["mmproj on llama-server b5331", "llama-server --mmproj mm.gguf", "auto", "b5331", ["Your b5331: accepted."], []],
   ["classic server line", "llama-server -m model.gguf --mlock --no-mmap --defrag-thold 0.1 -ngl 99", "auto", "",
     ["3 of 5 names will stop llama-server", "removed in b10875 (2026-09-09)", "use --load-mode mlock instead", "removed in b12347 (2026-11-12)", "no longer necessary", "accepted by llama-server"], ["not an option in any build"]],
   ["error text only", "error: invalid argument: --direct-io", "auto", "", ["removed in b10875", "use --load-mode dio instead", "this is for llama-server"], []],

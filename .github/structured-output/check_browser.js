@@ -3,7 +3,9 @@
 // and gets the same answers as v0.33.0 and v0.32.0 for schemas whose answers are known from the page's own tables.
 const { chromium } = require(process.env.PW || "playwright");
 const URL = process.argv[2];
-const NEW = "v0.34.0", SAME = ["v0.33.0", "v0.32.0"];
+// v0.32.0 is no longer in SAME: since 2026-12-05 the page tells v0.32.0 (a mixed request is accepted) apart from
+// v0.33.0+ (a mixed request is rejected with "only supports one backend per engine").
+const NEW = "v0.34.0", SAME = ["v0.33.0"];
 const schemas = [
   ['{"type":"object","properties":{"a":{"type":"string"}},"required":["a"]}', "xgrammar"],
   ['{"type":"object","properties":{"n":{"type":"number","multipleOf":0.5}}}', "guidance"],

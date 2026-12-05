@@ -56,8 +56,34 @@ def brace(s, i):
             return [x.group(1) for x in STR.finditer(s[i:j])], j
 
 
+NAMED = re.compile(r"(?:static\s+)?(?:const\s+)?std::(?:initializer_list|vector|set)\s*<\s*(?:enum\s+)?llama_example\s*>\s+(\w+)\s*=\s*\{([^}]*)\}")
+
+
+def named_lists(src):
+    """Example lists defined by name in arg.cpp, e.g. `static std::initializer_list<enum llama_example> mmproj_examples = {...}`
+    (used as `.set_examples(mmproj_examples)` since b5310)."""
+    # comments inside the list are not members: b5177 to b5311 have "// TODO: add LLAMA_EXAMPLE_SERVER when it's ready"
+    nocomment = lambda s: re.sub(r"//[^\n]*|/\*.*?\*/", "", s, flags=re.S)
+    return {m.group(1): sorted(re.findall(r"LLAMA_EXAMPLE_(\w+)", nocomment(m.group(2)))) for m in NAMED.finditer(src)}
+
+
+def examples(b, call, lists):
+    """Examples of `.set_examples({...})` / `.set_excludes({...})` or of `.set_examples(<named list>)`; None if not called.
+    Before 2026-12-05 only the brace form was read, so an option registered with a named list counted as COMMON."""
+    m = re.search(r"\.%s\(\s*\{([^}]*)\}\s*\)" % call, b)
+    if m:
+        return sorted(re.findall(r"LLAMA_EXAMPLE_(\w+)", m.group(1)))
+    m = re.search(r"\.%s\(\s*(\w+)\s*\)" % call, b)
+    if m:
+        if m.group(1) not in lists:
+            raise SystemExit("%s(%s): named example list not found in arg.cpp; read it first" % (call, m.group(1)))
+        return lists[m.group(1)]
+    return None
+
+
 def options(src):
     out = []
+    lists = named_lists(src)
     for b in blocks(src):
         i = b.index("{")
         names, j = brace(b, i)
@@ -68,8 +94,8 @@ def options(src):
         lam = b.find("[]", j)
         head = b[j:lam if lam > 0 else len(b)]
         help_ = "".join(x.group(1) for x in STR.finditer(head))
-        ex = re.search(r"\.set_examples\(\{([^}]*)\}\)", b)
-        exc = re.search(r"\.set_excludes\(\{([^}]*)\}\)", b)
+        ex = examples(b, "set_examples", lists)
+        exc = examples(b, "set_excludes", lists)
         env = re.search(r'\.set_env\("([^"]+)"\)', b)
         removed = None
         if "arg_removed(" in b or "the argument has been removed" in help_:
@@ -81,8 +107,8 @@ def options(src):
         if not names:
             continue
         out.append({"names": names, "neg": [x for x in neg if x.startswith("-")],
-                    "ex": sorted(re.findall(r"LLAMA_EXAMPLE_(\w+)", ex.group(1))) if ex else None,
-                    "exc": sorted(re.findall(r"LLAMA_EXAMPLE_(\w+)", exc.group(1))) if exc else [],
+                    "ex": ex,
+                    "exc": exc or [],
                     "env": env.group(1) if env else None, "removed": removed,
                     "deprecated": bool(re.search(r"deprecated", help_, re.I) or warn) and not removed,
                     "warn": re.sub(r"\\n", "", warn) if warn else None,

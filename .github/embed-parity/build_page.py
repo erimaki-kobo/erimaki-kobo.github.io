@@ -22,7 +22,9 @@ FAQ = [
     ("Why do Ollama embeddings not match Hugging Face cosine similarity?",
      "Ollama's /api/embed and /v1/embeddings L2-normalize and truncate to the GGUF context_length (or num_ctx), not to the model's "
      "max_seq_length, and never add the model's query or document prefix. Texts longer than max_seq_length and models with a default "
-     "prompt (E5-style \"query: \") differ from sentence-transformers. The legacy /api/embeddings returns unnormalized vectors."),
+     "prompt (E5-style \"query: \") differ from sentence-transformers. The legacy /api/embeddings returns what the runner returns, which "
+     "depends on the model: raw vectors only for BERT GGUFs whose tokenizer is not BERT's or that set normalize_embeddings to false, and "
+     "for nomic-bert GGUFs unless they set normalize_embeddings to true; otherwise L2-normalized (Ollama v0.40.21 source)."),
     ("Why does llama-server /v1/rerank return wrong or tiny scores (like 4.5e-23)?",
      "The GGUF has no classifier head. A Qwen3-Reranker converted as a plain Qwen3 model has no cls.output.weight and no rank pooling; "
      "llama-server then returns softmax over the last hidden state, which is tiny on a real model and changes with the other documents "
@@ -41,7 +43,7 @@ FAQ = [
 
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "TechArticle", "@id": URL + "#article", "headline": TITLE, "description": DESC, "url": URL,
-     "datePublished": "2026-11-28", "dateModified": "2026-11-28", "inLanguage": "en",
+     "datePublished": "2026-11-28", "dateModified": "2026-12-05", "inLanguage": "en",
      "author": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"},
      "publisher": {"@type": "Organization", "name": "Erimaki Kobo", "url": "https://erimaki-kobo.github.io/"},
      "mainEntityOfPage": URL},
@@ -69,7 +71,15 @@ For rerankers, the GGUF may have lost part of the model. BERT cross-encoders con
 <p class="meta">Published 2026-11-28 &middot; llama-server measured at b12826 (2026-11-27) on CPU, with GGUFs converted by b12826 and by
 b12816 (the last build before the pooler fix). The models were small random-weight checkpoints with the real BERT (bge) and Qwen2 vocabularies.
 References came from sentence-transformers 6.3.0 and transformers 5.24.1. Ollama v0.40.19, TEI v1.10.0 and vLLM v0.34.0 were read from source,
-not run &middot; Tool version 1.0 (Python 3.9+, needs sentence-transformers and requests)</p>
+not run &middot; Corrected 2026-12-05 &middot; Tool version 1.0 (Python 3.9+, needs sentence-transformers and requests)</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page said that Ollama's legacy <code>/api/embeddings</code> returns unnormalized
+vectors. It depends on the model. The legacy endpoint passes on what Ollama's llama-server runner returns, and Ollama asks the runner for raw
+vectors (<code>embd_normalize: -1</code>) only when <code>legacyEmbeddingsWereRaw</code> in <code>llm/llama_server.go</code> says so: when the GGUF has a <code>pooling_type</code>, for a
+<code>bert</code> GGUF whose <code>tokenizer.ggml.model</code> is not <code>bert</code> or whose <code>normalize_embeddings</code> is false,
+and for a <code>nomic-bert</code> GGUF unless <code>normalize_embeddings</code> is true. Otherwise the vector is L2-normalized, as llama-server
+does by default. Read from the Ollama v0.40.21 source (the function is the same in v0.40.19). With Ollama v0.40.21 and two small BERT test
+models with the BERT tokenizer (CLS and mean pooling), <code>/api/embeddings</code>, <code>/api/embed</code> and <code>/v1/embeddings</code>
+all returned vectors of length 1.0; nomic-bert models were not run.</p>
 
 <h2 id="answer">The six causes, and what each engine does</h2>
 <p>Each row is a setting where an engine can quietly compute something different from <code>SentenceTransformer.encode()</code> or
@@ -81,7 +91,7 @@ not run &middot; Tool version 1.0 (Python 3.9+, needs sentence-transformers and 
 <tr><td>Pooling</td><td>1_Pooling/config.json</td><td class="warn">GGUF <code>pooling_type</code>, set by the converter from 1_Pooling. <code>--pooling</code> overrides it. No pooling_type: <code>/v1/embeddings</code> answers 400 <em>Pooling type 'none' is not OAI compatible</em> (measured)</td><td>GGUF <code>pooling_type</code></td><td>1_Pooling. If it is missing on a BERT: CLS with a warning. <code>--pooling</code> overrides it</td><td>1_Pooling via modules.json. <code>--pooler-config</code> overrides it</td></tr>
 <tr><td>Prompt prefix (<code>query: </code>, <code>search_query: </code>)</td><td>adds <code>default_prompt_name</code> from config_sentence_transformers.json on every <code>encode()</code></td><td class="bad">never</td><td class="bad">never</td><td class="warn">only with <code>--default-prompt-name</code> or <code>prompt_name</code> in the request</td><td class="warn">only on the Cohere-style <code>/v2/embed</code> with <code>input_type</code>. Never on <code>/v1/embeddings</code></td></tr>
 <tr><td>Long input</td><td>cut at <code>max_seq_length</code></td><td class="bad">no cut. Over <code>-ub</code> (default 512): HTTP 500 <em>input (N tokens) is too large to process. increase the physical batch size</em> (measured)</td><td class="bad">cut at the GGUF <code>context_length</code> (= max_position_embeddings) or <code>num_ctx</code>, not max_seq_length. <code>"truncate": false</code> gives a 400 instead</td><td class="ok">cut at <code>max_seq_length</code> (<code>--auto-truncate</code>, default true)</td><td class="warn">refused over <code>max_model_len</code> (= max_seq_length) unless <code>truncate_prompt_tokens</code> is set</td></tr>
-<tr><td>Normalization</td><td>only if the model has a Normalize module</td><td><code>/v1/embeddings</code>: L2 by default (<code>--embd-normalize 2</code>). <code>-1</code> returns raw vectors (measured)</td><td><code>/api/embed</code> and <code>/v1/embeddings</code>: always L2. Legacy <code>/api/embeddings</code>: raw</td><td><code>normalize</code> defaults to true</td><td>follows the Normalize module</td></tr>
+<tr><td>Normalization</td><td>only if the model has a Normalize module</td><td><code>/v1/embeddings</code>: L2 by default (<code>--embd-normalize 2</code>). <code>-1</code> returns raw vectors (measured)</td><td><code>/api/embed</code> and <code>/v1/embeddings</code>: always L2. Legacy <code>/api/embeddings</code>: depends on the model (raw for some <code>bert</code> and <code>nomic-bert</code> GGUFs, otherwise L2; see the note above)</td><td><code>normalize</code> defaults to true</td><td>follows the Normalize module</td></tr>
 <tr><td>Cross-encoder segment ids</td><td>query 0, document 1</td><td class="bad">0 for every token (<code>type_row0</code> in src/models/bert.cpp). Scores shift slightly (measured)</td><td>no rerank endpoint</td><td>passes them</td><td>passes them</td></tr>
 <tr><td>Rerank score scale</td><td><code>predict()</code>: sigmoid for 1 label (use <code>activation_fn=Identity()</code> for logits)</td><td>raw logit for BERT. P(yes) for Qwen3-Reranker</td><td>&ndash;</td><td>sigmoid unless <code>"raw_scores": true</code></td><td>sigmoid for 1 label unless <code>use_activation: false</code></td></tr>
 </tbody></table></div>

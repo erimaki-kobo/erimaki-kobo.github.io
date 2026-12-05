@@ -37,3 +37,14 @@ node check_browser.js http://127.0.0.1:PORT        # serve the repository root; 
   (datasets 4.8.0 to 5.0.x gate `BucketNotFoundError` on `config.HF_HUB_VERSION >= 1.6.0`; the table had said they need hub 1.5.0).
   Checked by installing: datasets 5.0.1 imports with hub 0.36.0; datasets 5.1.0 with hub 1.4.1 or 0.36.0 fails with
   "cannot import name 'BucketNotFoundError' from 'huggingface_hub.errors'". peft 0.22.0 added.
+- 2026-12-05: `is_offline_mode` is in 1.2.1 (a patch), not only from 1.3.0, which the page had said. New step after
+  build_data.py: `curl -sS https://pypi.org/pypi/huggingface-hub/json -o hub_pypi.json; python3 -I patch_check.py hub_pypi.json
+  data.json wheels/ > patch_check.json; python3 -I add_patch.py data.json patch_check.json`. patch_check.py reads every final
+  release from its PyPI wheel (no git, nothing installed) with the rules of names_hist.py and lists, per name, the patch
+  releases that differ from the first release of their minor: 34 names, 21 of them only inside 0.0.x (which counts as one
+  minor), 13 later (JobAccelerator, JobHardware, list_jobs_hardware from 1.3.3; is_offline_mode from 1.2.1; offline_mode
+  absent in 1.2.1-1.2.4; utils fix_hf_endpoint_in_url in 0.22.2, get_token in 0.20.1-0.20.3, is_simple_optional_type and
+  unwrap_simple_optional_type in 0.23.4-0.23.5; errors StrictDataclass* in 0.31.4). The page prints them under the ranges.
+  The 2026-12-05 page was rebuilt from the published data.json (unchanged build first: identical output), with
+  checks.json = {"CHK_LAZY": 66, "CHK_SAME": 66, "CHK_RUNS": 8, "CHK_ANCHORS": 16} taken from the page; test_data.py
+  (needs the git clones) was not rerun. check_browser.js: 28 lookups x 2 widths ALL PASS.

@@ -8,3 +8,12 @@
 20261203-2015__timm-import-name-version-lookup__44f008cdfbaabd84.tar.gz	update
 20261204-0712__model-arch-min-version__fe560d27f7a3a83f.tar.gz	update
 20261204-1311__tokenizers-json-min-version-lookup__fbcadd6fa37f7c24.tar.gz	new
+20261205-0253__engine-logprob-parity-check__d5933a2f4a410e6c.tar.gz	update
+20261205-0253__gguf-embedding-rerank-parity-check__530d2f4fffd32356.tar.gz	update
+20261205-0253__huggingface-hub-import-name-version-lookup__bb5a4abf3c37c953.tar.gz	update
+20261205-0253__llama-cpp-removed-args-lookup__1f98b04af9612a25.tar.gz	update
+20261205-0253__llama-server-prompt-cache-miss-check__12038666234e9aaa.tar.gz	update
+20261205-0253__llm-determinism-test__5972a9dd61f46a71.tar.gz	update
+20261205-0253__vllm-consumer-multi-gpu-p2p-check__067017c839c78e95.tar.gz	update
+20261205-0253__vllm-removed-flags-lookup__0d029a2ce2827e5d.tar.gz	update
+20261205-0253__vllm-structured-output-backend-cost__2a4681543dcb0aaa.tar.gz	update

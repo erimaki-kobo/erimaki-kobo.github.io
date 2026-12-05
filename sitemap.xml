@@ -42,7 +42,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/llm-determinism-test/</loc>
-<lastmod>2026-11-12</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/vllm-torch-cuda-driver-matrix/</loc>
@@ -50,7 +50,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/engine-logprob-parity-check/</loc>
-<lastmod>2026-11-12</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/gguf-arch-min-build-lookup/</loc>
@@ -58,7 +58,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/vllm-structured-output-backend-cost/</loc>
-<lastmod>2026-11-17</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/japanese-tokenizer-efficiency/</loc>
@@ -66,7 +66,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/vllm-consumer-multi-gpu-p2p-check/</loc>
-<lastmod>2026-11-12</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/vllm-kv-concurrency-planner/</loc>
@@ -82,7 +82,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/vllm-removed-flags-lookup/</loc>
-<lastmod>2026-11-17</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/vllm-sm120-moe-backend-lookup/</loc>
@@ -90,7 +90,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/llama-server-prompt-cache-miss-check/</loc>
-<lastmod>2026-11-25</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/pillow-removed-name-lookup/</loc>
@@ -178,7 +178,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/huggingface-hub-import-name-version-lookup/</loc>
-<lastmod>2026-11-18</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/transformers-import-name-version-lookup/</loc>
@@ -186,7 +186,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/llama-cpp-removed-args-lookup/</loc>
-<lastmod>2026-12-04</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/peft-trl-args-version-lookup/</loc>
@@ -234,7 +234,7 @@
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/gguf-embedding-rerank-parity-check/</loc>
-<lastmod>2026-11-28</lastmod>
+<lastmod>2026-12-05</lastmod>
 </url>
 <url>
 <loc>https://erimaki-kobo.github.io/en/hf-quantized-checkpoint-to-gguf-lookup/</loc>

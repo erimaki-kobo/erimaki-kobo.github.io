@@ -49,7 +49,11 @@ function verdict(lib, raw, name, mine, label) {
   var now = r[r.length - 1][1] === last;
   var mi = mine ? idxOf(L, mine) : null, inMine = null;
   if (mi !== null && mi >= 0) inMine = r.some(function (p) { return p[0] <= mi && mi <= p[1]; });
-  if (now) { row.cls = "y"; row.text = "Current in " + latest + "."; if (inMine === false) { row.cls = "n"; row.text = "Added in " + L.tags[r[0][0]] + "; your " + esc(mine) + " is older. Upgrade, or drop it."; } }
+  if (now) { row.cls = "y"; row.text = "Current in " + latest + "."; if (inMine === false) { row.cls = "n";
+    // a name can come back (vLLM v0.33.0 re-added --disable-log-requests as a paired switch): say so instead of "older"
+    var gapAfter = null; for (var g = 0; g < r.length - 1; g++) if (r[g][1] < mi && mi < r[g + 1][0]) gapAfter = g;
+    row.text = gapAfter !== null ? "Not in your " + esc(mine) + ": removed after " + L.tags[r[gapAfter][1]] + " and accepted again from " + L.tags[r[gapAfter + 1][0]] + "."
+      : "Added in " + L.tags[r[0][0]] + "; your " + esc(mine) + " is older. Upgrade, or drop it."; } }
   else { row.cls = "n"; row.text = "Removed after " + L.tags[r[r.length - 1][1]] + "."; if (inMine === true) { row.cls = "y"; row.text = "Still there in your " + esc(mine) + "; removed after " + L.tags[r[r.length - 1][1]] + "."; } }
   if (hint) row.text += " " + hint;
   return row;

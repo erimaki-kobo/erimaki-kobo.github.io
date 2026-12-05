@@ -9,7 +9,9 @@ It sends the same prompt in four ways and compares them:
            (the first request is reported separately: it pays the compile)
   cold     a schema that differs on every request (a nonce in "description"),
            so a grammar cache cannot help
-  compact  vLLM only: structured_outputs.json with disable_any_whitespace
+  compact  structured_outputs.json with disable_any_whitespace in the request.
+           Not run by default: vLLM up to 0.34.0 ignores the request field
+           (only --structured-outputs-config.disable_any_whitespace works).
 
 and reports time to first token (TTFT), inter-token latency (ITL), total time,
 tokens, how many outputs are valid JSON that matches the schema, and why a
@@ -28,9 +30,13 @@ Exit codes: 0 = constrained output looked fine, 1 = the constraint was not
 applied or outputs did not match the schema, 3 = runaway whitespace
 (outputs hit max_tokens padded with whitespace), 2 = could not run.
 
-Backends are chosen at server start in vLLM (--structured-outputs-config.backend,
-default "auto"); a request cannot pick one. To compare xgrammar and guidance,
-start the server twice and run this script against each, with --label.
+A vLLM server uses one structured output backend. With
+--structured-outputs-config.backend set, it is that one; with the default
+"auto" it is the backend picked for the first structured-output request after
+startup, and in vLLM 0.33.0-0.34.0 a later schema that "auto" sends to another
+backend is rejected ("only supports one backend per engine"). To compare
+xgrammar and guidance, start the server twice with the backend set and run
+this script against each, with --label.
 
 https://erimaki-kobo.github.io/en/vllm-structured-output-backend-cost/
 """
@@ -46,7 +52,7 @@ import urllib.error
 import urllib.request
 import uuid
 
-VERSION = "1.0 (2026-11-11)"
+VERSION = "1.1 (2026-12-05)"  # 1.1: fallback schema without uniqueItems; compact not run by default
 
 BUILTIN = {
     "flat": {
@@ -93,9 +99,12 @@ BUILTIN = {
         "required": ["invoice_id", "currency", "customer", "lines"],
         "additionalProperties": False,
     },
-    # Uses keywords that vLLM's "auto" mode sends to guidance instead of
-    # xgrammar (uniqueItems on an array, pattern + maxLength on a string),
-    # so on a default vLLM server this measures the fallback path.
+    # Uses keywords that vLLM's "auto" mode resolves to guidance instead of
+    # xgrammar (pattern + maxLength on a string, multipleOf on an integer).
+    # 1.0 used uniqueItems here; vLLM 0.32.0-0.34.0 with llguidance 1.7.6
+    # reject uniqueItems in auto mode. A server keeps the backend of its first
+    # request, so run this on a server started with
+    # --structured-outputs-config.backend guidance, not mixed with flat/nested.
     "fallback": {
         "type": "object",
         "properties": {
@@ -103,10 +112,9 @@ BUILTIN = {
             "tags": {
                 "type": "array",
                 "items": {"type": "string"},
-                "uniqueItems": True,
                 "maxItems": 4,
             },
-            "score": {"type": "number"},
+            "score": {"type": "integer", "minimum": 0, "maximum": 100, "multipleOf": 5},
         },
         "required": ["slug", "tags", "score"],
         "additionalProperties": False,
@@ -116,7 +124,7 @@ BUILTIN = {
 PROMPTS = {
     "flat": "Invent a user record for a fictional person. Reply with JSON only.",
     "nested": "Invent an invoice with two or three lines for a fictional customer. Reply with JSON only.",
-    "fallback": "Invent a short blog post slug, up to four tags and a quality score. Reply with JSON only.",
+    "fallback": "Invent a short blog post slug, up to four tags and a quality score from 0 to 100 in steps of 5. Reply with JSON only.",
 }
 GENERIC_PROMPT = "Fill in this JSON schema with plausible made-up values. Reply with JSON only.\n\nSchema:\n{schema}"
 
@@ -169,6 +177,9 @@ def mini_validate(v, s, path="$"):
             errs.append(f"{path}: below minimum")
         if "maximum" in s and v > s["maximum"]:
             errs.append(f"{path}: above maximum")
+        m = s.get("multipleOf")
+        if isinstance(m, (int, float)) and m > 0 and abs(v / m - round(v / m)) > 1e-9:
+            errs.append(f"{path}: not a multiple of {m}")
     if isinstance(v, list):
         if "minItems" in s and len(v) < s["minItems"]:
             errs.append(f"{path}: fewer than minItems")
@@ -428,7 +439,8 @@ def diagnose(res):
     if warm["hit_max_tokens"] and ws > 0.25:
         lines.append(f"RUNAWAY WHITESPACE: {warm['hit_max_tokens']} constrained outputs hit max_tokens and are {ws:.0%} whitespace. "
                      "The grammar allows whitespace between JSON tokens and the model keeps emitting it. "
-                     "On vLLM set disable_any_whitespace (per request in structured_outputs, or --structured-outputs-config.disable_any_whitespace true).")
+                     "On vLLM start the server with --structured-outputs-config.disable_any_whitespace true "
+                     "(xgrammar and guidance; the request field of the same name is ignored up to vLLM 0.34.0).")
         if compact and compact["requests"] > compact["errors"]:
             lines.append(f"  compact run: {compact['hit_max_tokens']} hit max_tokens, median total {fmt_ms(compact['total_median'])} "
                          f"vs {fmt_ms(warm['total_median'])} with whitespace allowed.")
@@ -479,13 +491,14 @@ def main():
     ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", ""))
     ap.add_argument("--schema", help="path to a JSON schema file (default: built-in schemas)")
     ap.add_argument("--prompt", help="prompt to use with --schema")
-    ap.add_argument("--builtin", default="flat,nested", help="built-in schemas to run: flat, nested, fallback, or all (default flat,nested)")
+    ap.add_argument("--builtin", default="flat,nested", help="built-in schemas to run: flat, nested, fallback, or all (default flat,nested). "
+                    "On a vLLM 'auto' server do not mix fallback with the others: the server keeps the backend of its first request")
     ap.add_argument("-n", type=int, default=6, help="requests per probe (default 6)")
     ap.add_argument("--max-tokens", type=int, default=400)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--concurrency", type=int, default=1, help="parallel requests per probe (default 1, so TTFT is not queueing)")
     ap.add_argument("--timeout", type=float, default=180)
-    ap.add_argument("--probes", default="free,warm,cold,compact")
+    ap.add_argument("--probes", default="free,warm,cold", help="any of free,warm,cold,compact (default free,warm,cold)")
     ap.add_argument("--no-think", action="store_true", help="send chat_template_kwargs enable_thinking=false (Qwen3-style models)")
     ap.add_argument("--label", default="", help="name for this run, e.g. the backend the server was started with")
     ap.add_argument("--json", dest="json_out", help="write the full report as JSON")
@@ -503,6 +516,10 @@ def main():
                 print(f"unknown built-in schema: {x}", file=sys.stderr)
                 return 2
         jobs = [(x, BUILTIN[x], PROMPTS[x]) for x in names]
+        if "fallback" in names and len(names) > 1:
+            print("note: on a vLLM server in 'auto' mode, 'fallback' resolves to guidance and the others to xgrammar; "
+                  "the server keeps the backend of its first request, so on vLLM 0.33.0-0.34.0 one group will be rejected. "
+                  "Start the server with an explicit --structured-outputs-config.backend.", file=sys.stderr)
     probes = [p.strip() for p in args.probes.split(",") if p.strip()]
 
     report = {"version": VERSION, "base_url": args.base_url, "model": args.model, "label": args.label,

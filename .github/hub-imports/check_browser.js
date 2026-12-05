@@ -4,6 +4,8 @@ const { chromium } = require(process.env.PW || "playwright");
 const BASE = process.argv[2], PATH = "/en/huggingface-hub-import-name-version-lookup/";
 const LATEST = process.env.LATEST_RELEASE || "2.4.0";
 const cases = [
+  ["added in a patch release", "cannot import name 'is_offline_mode' from 'huggingface_hub'", "1.2.1", ["Patch releases differ", "1.2.1 (2025-12-05) has it", "Your 1.2.1: has it."], ["does not have it"]],
+  ["patch release, minor start lacks it", "cannot import name 'is_offline_mode' from 'huggingface_hub'", "1.2.0", ["Your 1.2.0: does not have it."], []],
   ["cached_download error", "ImportError: cannot import name 'cached_download' from 'huggingface_hub' (/usr/local/lib/python3.10/site-packages/huggingface_hub/__init__.py)", "",
     ["through 0.25.2; gone in 0.26.0 (2024-10-18)", "hf_hub_download", 'pip install "huggingface_hub<0.26.0"', "diffusers 0.1.0 to 0.28.x (no longer from 0.29.0", "sentence-transformers 2.0.0 to 2.2.x (no longer from 2.3.0"], ["never there", "site"]],
   ["old app on 1.0.0", "from huggingface_hub import HfFolder, Repository, hf_hub_url, cached_download", "1.0.0",

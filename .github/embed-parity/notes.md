@@ -36,3 +36,6 @@
 ## 公開の前に（erimaki-en-publish で）
 - seo-onpage → seo-aeo-geo → schema-markup の手当て、本番をスマホ幅で確認、Search Console に登録リクエスト。
 - 未確認：学習済みモデル（bge-small、all-MiniLM-L6-v2、ms-marco-MiniLM、Qwen3-Reranker-0.6B）での数字。コンテナから huggingface.co に届かないので測っていない。
+
+## 2026-12-05 訂正
+- 旧 /api/embeddings の正規化は「しない」ではなく、モデル次第。v0.40.21（v0.40.19 も同じ）の llm/llama_server.go の legacyEmbeddingsWereRaw が真のとき（pooling_type があり、bert で tokenizer.ggml.model が bert 以外か normalize_embeddings が false、nomic-bert で normalize_embeddings が true でない）だけ、runner に embd_normalize: -1 を送って生のベクトルを返す。それ以外は llama-server の既定どおり L2。ページは build_page.py を直して作り直した。

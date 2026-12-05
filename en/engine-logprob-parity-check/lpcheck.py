@@ -43,7 +43,7 @@ import sys
 import urllib.error
 import urllib.request
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PASSAGE = (
     "The harbour town of Velmar keeps a ledger of every ship that has entered its bay since the "
     "lighthouse was built. Each entry records the name of the vessel, the colour of its sails, the "
@@ -128,6 +128,18 @@ def parse_steps(choice):
     return steps
 
 
+def misaligned(r):
+    """Number of generated tokens when the endpoint returned a different number of logprob entries, else None.
+    llama.cpp's llama-server (checked on b12995 and b12997) emits no logprob entry for a token that ends inside
+    a UTF-8 character, e.g. the byte-fallback pieces of a CJK character: 13 tokens generated, 5 entries returned.
+    The entries can then not be matched to positions, so such a generation is left out of the comparison."""
+    n = r.get("completion_tokens")
+    steps = r.get("steps") or []
+    if isinstance(n, int) and steps and len(steps) != n:
+        return n
+    return None
+
+
 def _safe_log(p):
     if p is None:
         return None
@@ -191,8 +203,10 @@ class Endpoint:
     def complete(self, prompt, n, temperature=0.0, extra=None):
         resp = self._post(self.url, self.payload(prompt, n, temperature, extra))
         choice = resp["choices"][0]
+        usage = resp.get("usage") or {}
         return {"steps": parse_steps(choice), "text": choice.get("text") or "",
-                "prompt_tokens": (resp.get("usage") or {}).get("prompt_tokens"), "choice": choice}
+                "prompt_tokens": usage.get("prompt_tokens"), "completion_tokens": usage.get("completion_tokens"),
+                "choice": choice}
 
     def tokenize(self, text):
         """-> token ids the endpoint would feed the model for this text prompt, or None."""
@@ -359,16 +373,20 @@ class HFEngine:
 def build_reference(eng, prompts, n, k, chat):
     """Greedy continuation of every prompt on the reference engine, with its top-k at every step.
     For transformers the numbers come from a full forward pass; for an endpoint, from its decode path."""
-    traces = []
+    traces, skipped = [], []
     for name, text in prompts:
         messages = [{"role": "user", "content": text}] if chat else None
         ids = eng.chat_ids(messages) if chat else eng.tokenize(text)
         if ids is None:
             raise RuntimeError("the reference endpoint cannot tokenize%s; use --ref-hf or --ref-file."
                                % (" chat messages" if chat else " (no /tokenize route)"))
-        steps = eng.complete(ids, n)["steps"]
+        r = eng.complete(ids, n)
+        steps = r["steps"]
         if not steps:
             continue                    # the model ends the text immediately; nothing to compare
+        if misaligned(r) is not None:
+            skipped.append("%s (%d logprob entries for %d tokens)" % (name, len(steps), misaligned(r)))
+            continue
         if any(st["id"] is None for st in steps):
             raise RuntimeError("the reference endpoint did not return token ids with its logprobs.")
         cont, self_lp = [st["id"] for st in steps], None
@@ -389,12 +407,13 @@ def build_reference(eng, prompts, n, k, chat):
         traces.append({"name": name, "text": text, "messages": messages, "prompt_ids": ids, "cont_ids": cont,
                        "lp": [st["lp"] for st in steps], "top": [st["top"][:k] for st in steps], "self_lp": self_lp})
     if not traces:
-        raise RuntimeError("the reference produced no tokens for any prompt.")
+        raise RuntimeError("the reference produced no tokens for any prompt%s." % (
+            "" if not skipped else " that could be aligned (left out: %s)" % "; ".join(skipped)))
     if eng.flavor == "hf":
         return {"source": eng.url, "dtype": eng.dtype, "device": str(eng.device), "model": eng.name, "k": k,
                 "traces": traces, "libs": eng.libs}
     return {"source": "endpoint:%s" % eng.url, "dtype": "unknown", "device": "remote", "model": eng.model, "k": k,
-            "traces": traces, "libs": {"api": eng.flavor}}
+            "traces": traces, "libs": {"api": eng.flavor}, "skipped": skipped}
 
 
 # ----------------------------------------------------------------- analysis
@@ -808,15 +827,32 @@ def main():
             report["meaning"]["processed_by"] = moved
 
     # ---- G: greedy from identical ids
-    gens = []
+    gens, left_out = [], []
     for t in traces:
         try:
-            gens.append(ep.complete(t["prompt_ids"] if ep.id_prompts else t["text"], len(t["cont_ids"]))["steps"] or None)
+            r = ep.complete(t["prompt_ids"] if ep.id_prompts else t["text"], len(t["cont_ids"]))
         except Exception as e:  # noqa: BLE001
             ep.notes.append("generation failed for %s: %s" % (t["name"], str(e)[:100]))
             gens.append(None)
+            continue
+        n_tok = misaligned(r)
+        if n_tok is not None:
+            # entries missing for some tokens: lining them up with the reference would compare wrong positions
+            left_out.append("%s (%d logprob entries for %d generated tokens)" % (t["name"], len(r["steps"]), n_tok))
+            gens.append(None)
+            continue
+        gens.append(r["steps"] or None)
     g = analyze_greedy(traces, gens)
     report["greedy"] = {k: v for k, v in g.items() if k != "shared"}
+    report["greedy"]["left_out"] = left_out
+    if ref.get("skipped"):
+        report["reference"]["skipped"] = ref["skipped"]
+        print("note: left out of the reference: %s. The reference endpoint returned fewer logprob entries than "
+              "tokens, so positions cannot be matched." % "; ".join(ref["skipped"]))
+    if left_out:
+        print("note: left out of step G: %s. The candidate returned fewer logprob entries than tokens "
+              "(llama-server omits tokens that end inside a UTF-8 character), so positions cannot be matched; "
+              "step S still scores them one position at a time, skipping positions where no entry comes back." % "; ".join(left_out))
     if g["prompts"] == 0:
         print("error: the candidate returned no logprobs for any prompt.", file=sys.stderr)
         return 2

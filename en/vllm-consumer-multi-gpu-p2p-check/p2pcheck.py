@@ -47,7 +47,7 @@ import sys
 import tempfile
 import time
 
-VERSION = "1.0.0"
+VERSION = "1.0.2"
 MiB = 1 << 20
 NCCL_SIZES = [512, 64 * 1024, 1 * MiB, 8 * MiB, 64 * MiB]
 
@@ -231,7 +231,7 @@ def acs_info(sysfs_ids):
     """Return {bridge: 'on'|'off'|'none'|'unknown'} for bridges above each GPU."""
     res = {}
     if not shutil.which("lspci"):
-        return {"_": "lspci not installed"}
+        return {"_": "unknown (lspci not installed)"}
     for sid in sysfs_ids:
         for br in upstream_bridges(sid or ""):
             if br in res:
@@ -299,8 +299,11 @@ def child_peer(args):
     except Exception:
         res["vllm"] = None
     for i in args.gpus:
+        # check every index first: can_device_access_peer raises a bare
+        # "Invalid peer device id" when the peer does not exist (one-GPU box)
         if i >= n:
             raise SystemExit("GPU %d not visible (device_count=%d)" % (i, n))
+    for i in args.gpus:
         res["cap"][str(i)] = "%d.%d" % torch.cuda.get_device_capability(i)
         for j in args.gpus:
             if i != j:
@@ -791,7 +794,7 @@ def main():
     acs_on = [k for k, v in rep["acs"].items() if v == "on"]
     acs_unknown = [k for k, v in rep["acs"].items() if v.startswith("unknown")]
     print("  ACS on bridges above GPUs: %s" % (
-        ", ".join(acs_on) if acs_on else ("unknown (run as root)" if acs_unknown else "off/none")))
+        ", ".join(acs_on) if acs_on else (sorted(set(rep["acs"][k] for k in acs_unknown))[0] if acs_unknown else "off/none")))
     v = rep["virt"]
     print("  VM: %s  WSL: %s  container: %s  /dev/shm: %s MiB" % (
         v["hypervisor"] or "no", "yes" if v["wsl"] else "no", v["container"] or "no",

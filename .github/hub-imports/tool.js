@@ -151,8 +151,16 @@
           cell += "<br><span class=\"pin\">Needs: <code>pip install \"huggingface_hub&gt;=" + rel(last[0])[0] + "\"</code></span>";
         }
         if (k === "top" && ps.length) cell += "<br><span class=\"note\">" + (now ? "Lives in" : "Lived in") + " <code>huggingface_hub." + esc(D.modules[D.top[name][0]]) + "</code></span>";
+        // patch releases where the name's presence differs from the first release of the minor (patch_check.py)
+        var pr = D.patch && D.patch[k + ":" + name], vraw = $("v").value.trim(), exact = null;
+        if (pr) {
+          cell += "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+            return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+            ". The ranges above use the first release of each minor version.</span>";
+          pr.forEach(function (r) { if (r[0] === vraw) exact = r[2]; });
+        }
         if (mine !== null) {
-          var has = inRange(ps, mine) || (k === "top" && aliasAt(name, mine));
+          var has = exact !== null ? exact : inRange(ps, mine) || (k === "top" && aliasAt(name, mine));
           cell += "<br><strong>Your " + esc($("v").value.trim()) + ": " + (has ? "has it" : "does not have it") + ".</strong>" +
             (has ? " If the error still names it, another copy of huggingface_hub is being imported: check <code>python -c \"import huggingface_hub as h; print(h.__version__, h.__file__)\"</code>." : "");
         }

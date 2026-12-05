@@ -99,6 +99,26 @@ COMMON += [("utils", n) for n in "OfflineModeIsEnabled HfHubHTTPError EntryNotFo
 COMMON += [("errors", n) for n in "EntryNotFoundError RepositoryNotFoundError HfHubHTTPError OfflineModeIsEnabled HFValidationError".split()]
 
 
+PATCH = D.get("patch", {})
+
+
+def patch_text(key):
+    """Patch releases where the name's presence differs from the first release of their minor (patch_check.py)."""
+    rs = PATCH.get(key)
+    if not rs:
+        return ""
+    groups = {}
+    for v, d, has in rs:
+        groups.setdefault((minor(v), has), []).append((v, d))
+    parts = []
+    for (m, has), vs in groups.items():
+        first = next((r[0] for r in R if minor(r[0]) == m), m)
+        vtxt = vs[0][0] if len(vs) == 1 else "%s to %s" % (vs[0][0], vs[-1][0])
+        parts.append("%s (from %s) %s it; %s %s" % (vtxt, vs[0][1], ("has" if has else "lacks") if len(vs) == 1 else ("have" if has else "lack"),
+                                                    first, "does not" if has else "has it"))
+    return "<br><span class=\"note\"><strong>Patch releases:</strong> " + "; ".join(parts) + ".</span>"
+
+
 def common_row(kind, name):
     assert name in D[kind], (kind, name)
     ps = pairs(kind, name)
@@ -107,7 +127,7 @@ def common_row(kind, name):
     h = HINTS.get(key, "") if not now else ""
     return "<tr><td><code>%s</code><br><span class=\"note\">%s</span></td><td><span class=\"s %s\">%s</span></td><td>%s%s%s</td></tr>" % (
         e(name), LABEL[kind], "y" if now else "n", "imports" if now else "gone", "; ".join(range_text(p) for p in ps),
-        ("<br>Instead: " + h) if h else "", users_text(key) if not now else "")
+        ("<br>Instead: " + h) if h else "", (users_text(key) if not now else "") + patch_text(key))
 
 
 common_rows = "\n".join(common_row(k, n) for k, n in COMMON)
@@ -232,7 +252,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong><code>cached_download</code> was removed in huggingface_hub 0.26.0 ({R[i26][1]}); the last release that has it is {last25}. <code>HfFolder</code>, <code>Repository</code> and <code>InferenceApi</code> were removed in 1.0.0 ({R[i10][1]}); the last release that has them is {last0}.</strong> The error means a library written for an older hub is running against a newer one. Fix it by upgrading that library (diffusers 0.29.0 or later and sentence-transformers 2.3.0 or later no longer import <code>cached_download</code>; gradio 5.8.0 or later and datasets 2.16.0 or later no longer import <code>HfFolder</code>), or by pinning the hub below the release that dropped the name: <code>pip install "huggingface_hub&lt;0.26.0"</code> or <code>"huggingface_hub&lt;1.0.0"</code>. For any other name, paste the error below.</p>
-<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; huggingface_hub {R[0][0]} to {D["latest"]}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Data as of {D["asof"]} &middot; huggingface_hub {R[0][0]} to {D["latest"]}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page said <code>is_offline_mode</code> is in <code>huggingface_hub</code> from 1.3.0 (2026-01-09). It is there from 1.2.1 (2025-12-05); 1.2.0 does not have it. The page reads only the first release of each minor version, so a name added in a patch release was dated to the next minor. Reading every release once found {len(PATCH)} names whose presence in some patch release differs from the first release of the same minor ({sum(1 for k, v in PATCH.items() if any(not r[0].startswith("0.0.") for r in v))} after the 0.0.x series); the lookup and the table now list those patch releases. The per-minor ranges themselves are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The ImportError line, the import statement, or just the names</label>
@@ -293,7 +314,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed or run. The library ranges say which hub releases let the library's files import; they do not say every feature works across that range.</li>
-<li>Only the first release of each minor version was read, for the hub and for the libraries. A change made in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version, for the hub and for the libraries. For the hub, every release was also read once (patch_check.py, {D.get("patch_read", 0)} releases, from the wheels on PyPI): {len(PATCH)} names differ in some patch release from the first release of their minor, {sum(1 for k, v in PATCH.items() if any(not r[0].startswith("0.0.") for r in v))} of them after 0.0.x (all 0.0.x releases count as one minor here). The lookup and the table print those patch releases under the range. The five libraries were not read patch by patch.</li>
 <li>A module-level import in a file that the library itself only loads on demand does not break <code>import library</code>, only the feature that loads that file. The lookup names one such file per range in <a href="data.json">data.json</a>.</li>
 <li>Submodules of the hub other than <code>utils</code> and <code>errors</code> are not covered (<code>huggingface_hub.constants</code>, <code>huggingface_hub.file_download</code>, <code>huggingface_hub.inference</code> and so on), and libraries other than the five are not read.</li>
 <li>"Instead" is given only where the hub's own deprecation message or docstring names a replacement.</li>
