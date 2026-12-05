@@ -31,3 +31,4 @@
 20261205-0804__triton-import-name-version-lookup__02d045140e72eb47.tar.gz	update
 20261205-0805__llama-cpp-split-mode-tensor-support-lookup__bccae55e942015b5.tar.gz	update
 20261205-0805__timm-import-name-version-lookup__c8697b7b615d9f4d.tar.gz	update
+20261205-0819__transformers-import-name-version-lookup__8ff39ef02e803dc6.tar.gz	update

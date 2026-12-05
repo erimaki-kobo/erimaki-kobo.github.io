@@ -107,11 +107,23 @@
         (D.top[name] ? "The same name at the top level: " + pairs("top", name).map(rangeText).join("; ") + "." : "") + "</td></tr>";
     }
     var kinds = kind === "any" ? ["top", "utils", "file_utils"].filter(function (k) { return D[k][name]; }) : [kind];
+    if (kind === "any" && !kinds.length && D.patch)     // a name that only patch releases have
+      kinds = ["top", "utils", "file_utils"].filter(function (k) { return D.patch[k + ":" + name]; });
     if (kind === "any" && !kinds.length) kinds = ["top"];
     kinds.forEach(function (k) {
       var ps = pairs(k, name), cell, status;
       var alias = k === "top" ? D.alias[name] : null;
-      if (!ps && !alias) {
+      // patch releases where the name's presence differs from the first release of the minor (patch_check.py)
+      var pr = D.patch ? D.patch[k + ":" + name] : null, vraw = $("v").value.trim().replace(/^v/, ""), exact = null;
+      var prNote = pr ? "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+        return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+        "; the ranges above leave them out.</span>" : "";
+      (pr || []).forEach(function (r) { if (r[0] === vraw) exact = r[2]; });
+      if (!ps && !alias && pr) {
+        status = "<span class=\"s n\">patch releases only</span>";
+        cell = "No first release of a minor version from " + rel(0)[0] + " to " + D.latest + " has this name in <code>" + LABEL[k] + "</code>." + prNote;
+        if (mine !== null) cell += "<br><strong>Your " + esc($("v").value.trim()) + ": " + (exact ? "has it" : "does not have it") + ".</strong>";
+      } else if (!ps && !alias) {
         var also = ["top", "utils", "file_utils"].filter(function (o) { return o !== k && D[o][name]; });
         var nn = near(name, k);
         status = "<span class=\"s n\">never there</span>";
@@ -139,8 +151,9 @@
           cell += "<br><span class=\"pin\">Needs: <code>pip install \"transformers&gt;=" + rel(last[0])[0] + "\"</code></span>";
         }
         if (k === "top" && ps.length) cell += "<br><span class=\"note\">" + (now ? "Lives in" : "Lived in") + " <code>transformers." + esc(D.modules[D.top[name][0]]) + "</code></span>";
+        cell += prNote;
         if (mine !== null) {
-          var has = inRange(ps, mine) || (k === "top" && aliasAt(name, mine));
+          var has = exact !== null ? exact : inRange(ps, mine) || (k === "top" && aliasAt(name, mine));
           cell += "<br><strong>Your " + esc($("v").value.trim()) + ": " + (has ? "has it" : "does not have it") + ".</strong>" +
             (has ? " If the error still names it, another copy of transformers is being imported: check <code>python -c \"import transformers; print(transformers.__version__, transformers.__file__)\"</code>." : "");
         }
@@ -162,7 +175,8 @@
     if (!qs.length) { $("res").innerHTML = "<p class=\"note\">Found no name. Paste the ImportError line, the import statement, or just the name.</p>"; return; }
     $("res").innerHTML = "<div class=\"tw\"><table><thead><tr><th>Name</th><th>Now</th><th>Releases that have it</th></tr></thead><tbody>" +
       qs.map(function (q) { return answer(q, mine); }).join("") + "</tbody></table></div>" +
-      "<p class=\"note\">Read at the first release of every minor version (" + D.releases.length + " releases, " + rel(0)[0] + " to " + D.latest + "); patch releases in between are assumed to keep the names.</p>";
+      "<p class=\"note\">Read at the first release of every minor version (" + D.releases.length + " releases, " + rel(0)[0] + " to " + D.latest + ")" +
+      (D.patch ? "; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown.</p>" : "; patch releases in between are assumed to keep the names.</p>");
   }
 
   $("go").addEventListener("click", run);

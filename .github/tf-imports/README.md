@@ -47,3 +47,17 @@ node .github/tf-imports/check_browser.js http://127.0.0.1:8771        # LATEST_R
   `FLAX_WEIGHTS_NAME` under `if is_transformers_available()`, which does run when transformers is installed). Not decided
   yet which of those rows should stay; until then the page keeps the 2026-11-18 reading. The "Updated" note in the meta line
   keeps its own date (2026-11-18); the data date and dateModified follow the rebuild.
+- 2026-12-05 (later, on top of the rebuild above): names added or removed in a patch release had been dated to the next
+  minor (for example `Glm4Model` is in 4.51.3, `Wav2Vec2ForCTC` in 4.3.1). New step after build_data.py: `python3 -I
+  patch_check.py pypi.json names_hist.py data.json cache/ > patch_check.json; python3 -I add_patch.py data.json
+  patch_check.json`. patch_check.py fetches every final release once from PyPI (the smallest wheel; nothing installed or
+  run, no git) and runs this directory's names_hist.py, unchanged, on one release at a time: its git calls are answered
+  from the files of the wheel (files under models/ are cached as their first `__all__` statement only, which is all
+  names_hist.py reads there). Read this way, the first release of each of the 103 minors gives exactly the top-level,
+  utils and file_utils names of data.json (0 differences). Result: 245 releases read (2.0.0 to 5.26.0); 103 names differ
+  in some patch release (93 top level, 48 of them after 3.x; 3 utils; 7 file_utils); 5.24.1 and 5.25.1 add none. A patch
+  release is listed only where it also differs from what data.json answers for it. tool.js prints `patch` under the range
+  and answers an exact patch version from it; names that only patch releases have are shown as such. The 5.x alias rules
+  and the six libraries were not read patch by patch. Built on the data.json of the rebuild above (unchanged build first:
+  identical output) with checks.json taken from that page; test_data.py was not rerun. check_browser.js with
+  LATEST_RELEASE=5.26.0: 21 lookups x 2 widths ALL PASS.

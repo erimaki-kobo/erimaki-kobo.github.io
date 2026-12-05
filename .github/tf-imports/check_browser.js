@@ -24,6 +24,11 @@ const cases = [
   ["multi-line import", "from transformers import (\n    AutoTokenizer,\n    Trainer as T,\n    glue_convert_examples_to_features,\n)", "", ["AutoTokenizer", "Trainer", "gone in 5.20.0", "Datasets library"], ["never there"]],
   ["markup is text", "<img src=x onerror=alert(1)> cannot import name 'AdamW' from 'transformers'", "", ["gone in 4.50.0"], []],
   ["nothing", "???", "", ["Found no name"], []],
+  // 2026-12-05: patch releases (every release read from the wheels on PyPI)
+  ["glm4 patch", "from transformers import Glm4Model", "4.51.3", ["from 4.52.1", "4.51.3 (2025-04-14) has it", "Your 4.51.3: has it."], []],
+  ["glm4 before", "from transformers import Glm4Model", "4.51.2", ["Your 4.51.2: does not have it."], []],
+  ["ibert layer patch", "from transformers import IBertLayer", "4.4.1", ["4.4.1 (", "lacks it", "Your 4.4.1: does not have it."], []],
+  ["utils patch", "from transformers.utils import is_flash_attn_available", "4.35.2", ["4.35.2 (", "has it", "Your 4.35.2: has it."], []],
 ];
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome" });

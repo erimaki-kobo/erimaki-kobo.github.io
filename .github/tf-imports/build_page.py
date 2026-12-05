@@ -169,6 +169,17 @@ def common_row(kind, name):
         e(name), LABEL[kind], "y" if now else "n", "imports" if now else "gone", cell, ("<br>Instead: " + h) if h else "")
 
 
+# 2026-12-05: every release read once from PyPI (patch_check.py, add_patch.py); patch releases that differ are in D["patch"]
+PATCH = D.get("patch", {})
+for k, n in COMMON:
+    assert "%s:%s" % (k, n) not in PATCH, (k, n)      # the table's ranges hold in every patch release too
+for n in ("AdamW", "Tool", "glue_convert_examples_to_features", "BertTokenizerFast"):
+    assert "top:" + n not in PATCH, n                  # names the prose dates
+assert PATCH["top:Glm4Model"] == [["4.51.3", PATCH["top:Glm4Model"][0][1], True]] and span("top", "Glm4Model") == ("4.52.1", None)
+assert [r[0] for r in PATCH["top:Wav2Vec2ForCTC"]] == ["4.3.1", "4.3.2", "4.3.3"] and span("top", "Wav2Vec2ForCTC") == ("4.4.0", None)
+N_PATCH_TOP = sum(1 for k in PATCH if k.startswith("top:"))
+N_PATCH_LATE = sum(1 for k, v in PATCH.items() if k.startswith("top:") and any(not r[0].startswith(("2.", "3.")) for r in v))
+PATCH_DATE = {r[0]: r[1] for v in PATCH.values() for r in v}
 common_rows = "\n".join(common_row(k, n) for k, n in COMMON)
 assert span("top", "pipeline")[0] == "2.3.0" and span("top", "LlamaTokenizer") == ("4.28.0", None) and span("top", "BitsAndBytesConfig")[0] == "4.27.0"
 
@@ -294,7 +305,8 @@ page = f"""<!DOCTYPE html>
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>{e(H1, quote=False)}</h1>
 <p class="lede"><strong>The installed transformers release does not export that name: it is either older than the release that added it or newer than the last release that had it.</strong> The fix is to install a release inside the range that has the name, or to import the replacement. Paste the error below to get the range for any of the {n_top:,} names that <code>from transformers import ...</code> has resolved between {R[0][0]} and {D["latest"]}: {n_top_now:,} import in {D["latest"]}, and {n_gone:,} are gone ({tf5 + flax5:,} of them are the TensorFlow and Flax classes that 5.0.0 removed).</p>
-<p class="meta">Published {PUB} &middot; Updated 2026-11-18: which versions of diffusers, peft, optimum and trl import a removed name &middot; Data as of {D["asof"]} &middot; transformers {R[0][0]} to {D["latest"]}, the first release of each of {N} minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published {PUB} &middot; Updated 2026-11-18: which versions of diffusers, peft, optimum and trl import a removed name &middot; Data as of {D["asof"]} &middot; transformers {R[0][0]} to {D["latest"]}, the first release of each of {N} minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected {MOD}</p>
+<p class="note"><strong>Corrected on {MOD}:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from transformers import Glm4Model</code> works from 4.51.3 ({PATCH_DATE["4.51.3"]}), not only from 4.52.1, and <code>Wav2Vec2ForCTC</code> from 4.3.1 ({PATCH_DATE["4.3.1"]}), not only from 4.4.0. Every release was then read once from PyPI: {len(PATCH)} names differ in some patch release from the first release of the same minor ({N_PATCH_TOP} at the top level, {N_PATCH_LATE} of them after 3.x). The lookup now gives those patch releases. The per-minor ranges and the tables are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The ImportError line, the import statement, or just the names</label>
@@ -364,7 +376,7 @@ page = f"""<!DOCTYPE html>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed. A name that the lists promise but whose module fails to import in some environment would still raise; a name added by a package's own patching is not seen.</li>
-<li>Only the first release of each minor version was read. A name that changed in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version. Every release was also read once ({D["patch_read"]} releases, from the wheels on PyPI, with the same rules): {len(PATCH)} names of <code>transformers</code>, <code>transformers.utils</code> and <code>transformers.file_utils</code> differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range. The 5.x alias rules and the six libraries were not read patch by patch.</li>
 <li>Submodule paths are not covered: <code>from transformers.models.bert import ...</code>, <code>transformers.generation</code>, <code>transformers.modeling_utils</code> and so on. A name that left the top level can still be importable from its submodule.</li>
 <li>Releases before 2.0.0 (pytorch-transformers, pytorch-pretrained-bert) are not covered.</li>
 <li>"Instead" is given only where the library's own deprecation message names a replacement, or for the whole groups described above. For other names the release notes of the release that dropped it are the place to look.</li>

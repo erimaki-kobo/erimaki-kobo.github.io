@@ -63,7 +63,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <p class="meta"><a href="/en/">Answers for LLM inference engineers</a></p>
 <h1>ImportError: cannot import name 'X' from 'transformers': which releases have each name</h1>
 <p class="lede"><strong>The installed transformers release does not export that name: it is either older than the release that added it or newer than the last release that had it.</strong> The fix is to install a release inside the range that has the name, or to import the replacement. Paste the error below to get the range for any of the 6,043 names that <code>from transformers import ...</code> has resolved between 2.0.0 and 5.26.0: 4,282 import in 5.26.0, and 1,619 are gone (640 of them are the TensorFlow and Flax classes that 5.0.0 removed).</p>
-<p class="meta">Published 2026-11-17 &middot; Updated 2026-11-18: which versions of diffusers, peft, optimum and trl import a removed name &middot; Data as of 2026-12-05 &middot; transformers 2.0.0 to 5.26.0, the first release of each of 103 minor versions &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>)</p>
+<p class="meta">Published 2026-11-17 &middot; Updated 2026-11-18: which versions of diffusers, peft, optimum and trl import a removed name &middot; Data as of 2026-12-05 &middot; transformers 2.0.0 to 5.26.0, the first release of each of 103 minor versions, with patch releases that differ noted &middot; read from the source of each release tag, nothing was installed or run (<a href="#how">how</a>, <a href="#limits">limits</a>) &middot; Corrected 2026-12-05</p>
+<p class="note"><strong>Corrected on 2026-12-05:</strong> this page read only the first release of each minor version, so a name added or removed in a patch release was dated to the next minor. For example, <code>from transformers import Glm4Model</code> works from 4.51.3 (2025-04-14), not only from 4.52.1, and <code>Wav2Vec2ForCTC</code> from 4.3.1 (2021-02-09), not only from 4.4.0. Every release was then read once from PyPI: 103 names differ in some patch release from the first release of the same minor (93 at the top level, 48 of them after 3.x). The lookup now gives those patch releases. The per-minor ranges and the tables are unchanged.</p>
 
 <div class="card" id="lookup">
 <label for="q">The ImportError line, the import statement, or just the names</label>
@@ -74,7 +75,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 </div>
 <p class="ex note">Examples: <button type="button" data-ex="ImportError: cannot import name &#x27;AdamW&#x27; from &#x27;transformers&#x27; (/usr/local/lib/python3.11/dist-packages/transformers/__init__.py)" data-v="">AdamW error</button><button type="button" data-ex="from transformers import TFBertModel, BertTokenizerFast, AutoModelWithLMHead" data-v="5.23.0">old tutorial on 5.23.0</button><button type="button" data-ex="cannot import name &#x27;is_torch_tpu_available&#x27; from &#x27;transformers.utils&#x27;" data-v="">transformers.utils</button><button type="button" data-ex="from transformers import ReactCodeAgent, Tool, load_tool" data-v="">agents</button><button type="button" data-ex="AutoModelForImageTextToText" data-v="4.44.2">newer name on an old install</button></p>
 <div id="res" aria-live="polite"></div>
-<p class="note">Runs in your browser on <a href="data.json">data.json</a> (350 KB); nothing you paste is sent anywhere. Covers <code>transformers</code>, <code>transformers.utils</code> and <code>transformers.file_utils</code>.</p>
+<p class="note">Runs in your browser on <a href="data.json">data.json</a> (356 KB); nothing you paste is sent anywhere. Covers <code>transformers</code>, <code>transformers.utils</code> and <code>transformers.file_utils</code>.</p>
 </div>
 
 <h2 id="common">Which release has the names people ask about most?</h2>
@@ -224,7 +225,7 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Nothing was installed. A name that the lists promise but whose module fails to import in some environment would still raise; a name added by a package's own patching is not seen.</li>
-<li>Only the first release of each minor version was read. A name that changed in a patch release is attributed to the next minor.</li>
+<li>The ranges use the first release of each minor version. Every release was also read once (245 releases, from the wheels on PyPI, with the same rules): 103 names of <code>transformers</code>, <code>transformers.utils</code> and <code>transformers.file_utils</code> differ in some patch release from the first release of their minor. The lookup prints those patch releases under the range. The 5.x alias rules and the six libraries were not read patch by patch.</li>
 <li>Submodule paths are not covered: <code>from transformers.models.bert import ...</code>, <code>transformers.generation</code>, <code>transformers.modeling_utils</code> and so on. A name that left the top level can still be importable from its submodule.</li>
 <li>Releases before 2.0.0 (pytorch-transformers, pytorch-pretrained-bert) are not covered.</li>
 <li>"Instead" is given only where the library's own deprecation message names a replacement, or for the whole groups described above. For other names the release notes of the release that dropped it are the place to look.</li>
@@ -364,11 +365,23 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
         (D.top[name] ? "The same name at the top level: " + pairs("top", name).map(rangeText).join("; ") + "." : "") + "</td></tr>";
     }
     var kinds = kind === "any" ? ["top", "utils", "file_utils"].filter(function (k) { return D[k][name]; }) : [kind];
+    if (kind === "any" && !kinds.length && D.patch)     // a name that only patch releases have
+      kinds = ["top", "utils", "file_utils"].filter(function (k) { return D.patch[k + ":" + name]; });
     if (kind === "any" && !kinds.length) kinds = ["top"];
     kinds.forEach(function (k) {
       var ps = pairs(k, name), cell, status;
       var alias = k === "top" ? D.alias[name] : null;
-      if (!ps && !alias) {
+      // patch releases where the name's presence differs from the first release of the minor (patch_check.py)
+      var pr = D.patch ? D.patch[k + ":" + name] : null, vraw = $("v").value.trim().replace(/^v/, ""), exact = null;
+      var prNote = pr ? "<br><span class=\"note\"><strong>Patch releases differ:</strong> " + pr.map(function (r) {
+        return esc(r[0]) + " (" + esc(r[1]) + ") " + (r[2] ? "has it" : "lacks it"); }).join(", ") +
+        "; the ranges above leave them out.</span>" : "";
+      (pr || []).forEach(function (r) { if (r[0] === vraw) exact = r[2]; });
+      if (!ps && !alias && pr) {
+        status = "<span class=\"s n\">patch releases only</span>";
+        cell = "No first release of a minor version from " + rel(0)[0] + " to " + D.latest + " has this name in <code>" + LABEL[k] + "</code>." + prNote;
+        if (mine !== null) cell += "<br><strong>Your " + esc($("v").value.trim()) + ": " + (exact ? "has it" : "does not have it") + ".</strong>";
+      } else if (!ps && !alias) {
         var also = ["top", "utils", "file_utils"].filter(function (o) { return o !== k && D[o][name]; });
         var nn = near(name, k);
         status = "<span class=\"s n\">never there</span>";
@@ -396,8 +409,9 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
           cell += "<br><span class=\"pin\">Needs: <code>pip install \"transformers&gt;=" + rel(last[0])[0] + "\"</code></span>";
         }
         if (k === "top" && ps.length) cell += "<br><span class=\"note\">" + (now ? "Lives in" : "Lived in") + " <code>transformers." + esc(D.modules[D.top[name][0]]) + "</code></span>";
+        cell += prNote;
         if (mine !== null) {
-          var has = inRange(ps, mine) || (k === "top" && aliasAt(name, mine));
+          var has = exact !== null ? exact : inRange(ps, mine) || (k === "top" && aliasAt(name, mine));
           cell += "<br><strong>Your " + esc($("v").value.trim()) + ": " + (has ? "has it" : "does not have it") + ".</strong>" +
             (has ? " If the error still names it, another copy of transformers is being imported: check <code>python -c \"import transformers; print(transformers.__version__, transformers.__file__)\"</code>." : "");
         }
@@ -419,7 +433,8 @@ dt{font-weight:600;margin-top:.8em}dd{margin:0}
     if (!qs.length) { $("res").innerHTML = "<p class=\"note\">Found no name. Paste the ImportError line, the import statement, or just the name.</p>"; return; }
     $("res").innerHTML = "<div class=\"tw\"><table><thead><tr><th>Name</th><th>Now</th><th>Releases that have it</th></tr></thead><tbody>" +
       qs.map(function (q) { return answer(q, mine); }).join("") + "</tbody></table></div>" +
-      "<p class=\"note\">Read at the first release of every minor version (" + D.releases.length + " releases, " + rel(0)[0] + " to " + D.latest + "); patch releases in between are assumed to keep the names.</p>";
+      "<p class=\"note\">Read at the first release of every minor version (" + D.releases.length + " releases, " + rel(0)[0] + " to " + D.latest + ")" +
+      (D.patch ? "; all " + D.patch_read + " releases were also read once from PyPI, and the patch releases that differ are shown.</p>" : "; patch releases in between are assumed to keep the names.</p>");
   }
 
   $("go").addEventListener("click", run);
